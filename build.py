@@ -10,6 +10,7 @@ and may use these tokens:
     {{f:key}}        any value in data/facts.json, so the site and the CV always show the same numbers
     {{inc:name}}     src/partials/<lang>/<name>.html (the flow diagrams, shared by the home and detail pages)
     {{pdf:cv}}       the CV PDF for the page's language ({{pdf:portfolio}} for the portfolio)
+A page that moved leaves a finished redirect page at its old address under src/moved/.
 The build stops on any check failure.
 """
 import hashlib
@@ -307,6 +308,10 @@ def build():
         if (SRC / f).exists():
             shutil.copyfile(SRC / f, DIST / f)
     (DIST / ".nojekyll").write_text("")
+    # pages that moved: src/moved holds small redirect pages at the old addresses, copied as they are
+    # (links already sent out keep working; they are not indexed and not in the sitemap)
+    if (SRC / "moved").exists():
+        shutil.copytree(SRC / "moved", DIST, dirs_exist_ok=True)
 
     pages = {}
     for lang in LANGS:
@@ -342,6 +347,8 @@ def build():
             alts = {k: url_for(k, rel) for k in LANGS if (k, rel) in pages}
         page = click_events(layout(lang, meta, body, path, alts, v))
         out = out_file(path)
+        if out.exists():
+            errors.append(f"{lang}/{rel}: its address {path} is also a redirect in src/moved")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
         if rel != "404.html":

@@ -1,11 +1,11 @@
-<!--meta {"title": "WJMaxゲームサーバー", "description": "コミュニティのリズムゲームWJMaxのサーバー・DB・セキュリティを担当し、FastAPI、EC2、RDSのMySQL、Cloudflareで構成して、アップデート時にアクセスが集中する実サービスとして運用したサイドプロジェクト。公開版で扱った問題も紹介します。", "nav": "systems"} -->
+<!--meta {"title": "コミュニティ制作リズムゲームのサーバー", "description": "コミュニティで作られたリズムゲームのサーバー・DB・セキュリティを担当し、FastAPI、EC2、RDSのMySQL、Cloudflareで構成して、アップデート時にアクセスが集中する実サービスとして運用したサイドプロジェクト。公開版で扱った問題も紹介します。", "nav": "systems"} -->
 <section class="d-hero hero" aria-labelledby="d-h">
   <div class="wrap">
-    <nav class="crumbs" aria-label="現在地"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/#systems">システム</a><span aria-hidden="true">/</span><span aria-current="page">WJMaxゲームサーバー</span></nav>
+    <nav class="crumbs" aria-label="現在地"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/#systems">システム</a><span aria-hidden="true">/</span><span aria-current="page">コミュニティ制作リズムゲームのサーバー</span></nav>
     <h1 id="d-h">コミュニティのリズムゲームのサーバー、<br>アップデート時にアクセスが集中する実サービス</h1>
-    <p class="hero-lede">2人で作ったコミュニティのリズムゲームWJMaxで、サーバー・DB・セキュリティを担当しました。ゲームクライアントはもう1人が開発しました。公開したサーバーコードでは、負荷・再送・入力検証の問題をテストで扱っています。</p>
+    <p class="hero-lede">2人で作ったコミュニティのリズムゲームで、サーバー・DB・セキュリティを担当しました。ゲームクライアントはもう1人が開発しました。公開したサーバーコードでは、負荷・再送・入力検証の問題をテストで扱っています。</p>
     <dl class="meta-grid">
-      <div><dt>期間</dt><dd>{{f:wjmax_period}}<small>コミット履歴に基づく</small></dd></div>
+      <div><dt>期間</dt><dd>{{f:game_server_period}}<small>コミット履歴に基づく</small></dd></div>
       <div><dt>形態</dt><dd>サイドプロジェクト<small>2人チーム</small></dd></div>
       <div><dt>役割</dt><dd>サーバー・DB・セキュリティを担当<small>ゲームクライアントは別の1人</small></dd></div>
       <div><dt>技術</dt><dd>FastAPI · Docker<small>AWS EC2 · RDS MySQL · Cloudflare</small></dd></div>
@@ -14,7 +14,7 @@
       <div class="kpi"><span class="kpi-src"><i aria-hidden="true"></i>運用</span><span class="kpi-val">実サービス</span><span class="kpi-label">アップデート時にアクセスが集中するゲームサーバー</span></div>
       <div class="kpi"><span class="kpi-src"><i aria-hidden="true"></i>CI</span><span class="kpi-val">自動テスト</span><span class="kpi-label">SQLite · MySQL 8.0 · 8.4で実行</span></div>
     </div>
-    <div class="d-actions"><a class="btn" href="https://github.com/zoocasso/wjmax-game-server" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>コード（GitHub）</a></div>
+    <div class="d-actions"><a class="btn" href="https://github.com/zoocasso/rhythm-game-server" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>コード（GitHub）</a></div>
   </div>
 </section>
 
@@ -32,7 +32,7 @@
       </div>
     </div>
     <div class="sys">
-      {{inc:flow-wjmax}}
+      {{inc:flow-game-server}}
       <div class="sys-outcome"><span class="k">結果</span><span>アップデート時にアクセスが集中する<b>実サービス</b>として運用</span><span>公開リポジトリは整理版（テスト付き）</span></div>
     </div>
   </section>

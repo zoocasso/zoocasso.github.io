@@ -90,9 +90,9 @@
         <span class="tab-name">ゲノム変異アノテーション・レポート</span>
         <span class="tab-metric">4段階のSQLアノテーション</span>
       </button>
-      <button class="tab" role="tab" id="tab-wjmax" aria-controls="sys-wjmax" aria-selected="false" tabindex="-1">
-        <span class="tab-top"><i class="dot idle" aria-hidden="true"></i>{{f:wjmax_period}}</span>
-        <span class="tab-name">WJMaxゲームサーバー</span>
+      <button class="tab" role="tab" id="tab-game-server" aria-controls="sys-game-server" aria-selected="false" tabindex="-1">
+        <span class="tab-top"><i class="dot idle" aria-hidden="true"></i>{{f:game_server_period}}</span>
+        <span class="tab-name">コミュニティ制作リズムゲームのサーバー</span>
         <span class="tab-metric">更新時のアクセス集中</span>
       </button>
     </div>
@@ -141,17 +141,17 @@
       <div class="sys-outcome"><span class="k">結果</span><span>本番サーバーにデプロイ後、<b>内部IP限定</b>で運用（公開サービスではない）</span><span>サービスのコードは整理して公開</span></div>
     </article>
 
-    <article class="sys" id="sys-wjmax" role="tabpanel" aria-labelledby="tab-wjmax">
+    <article class="sys" id="sys-game-server" role="tabpanel" aria-labelledby="tab-game-server">
       <header class="sys-head">
         <div>
-          <div class="sys-meta"><span>{{f:wjmax_period}}</span><span>サイドプロジェクト · 2人チーム</span></div>
-          <h3>WJMaxゲームサーバー · プレイログ収集API</h3>
+          <div class="sys-meta"><span>{{f:game_server_period}}</span><span>サイドプロジェクト · 2人チーム</span></div>
+          <h3>コミュニティ制作リズムゲームのサーバー · プレイログ収集API</h3>
           <div class="sys-role"><span class="pill me">サーバー・DB・セキュリティを担当</span><span class="pill">ゲームクライアントは別の1人が開発</span></div>
           <p class="sys-scope">コミュニティのリズムゲームのプレイ報告を受け取り、保存するサーバーです。アップデート時にアクセスが集中するサービスでした。</p>
         </div>
-        <div class="sys-links"><a class="btn" href="/ja/work/wjmax/">詳細を見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://github.com/zoocasso/wjmax-game-server" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>コード</a></div>
+        <div class="sys-links"><a class="btn" href="/ja/work/game-server/">詳細を見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://github.com/zoocasso/rhythm-game-server" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>コード</a></div>
       </header>
-      {{inc:flow-wjmax}}
+      {{inc:flow-game-server}}
       <div class="sys-outcome"><span class="k">結果</span><span>アップデート時にアクセスが集中する<b>実サービス</b>として運用</span><span>公開リポジトリは整理版（テスト付き）</span></div>
     </article>
   </div>
