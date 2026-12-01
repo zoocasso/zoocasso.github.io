@@ -336,6 +336,57 @@ addEventListener('load', drawAll);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
 openFromHash(location.hash);
 
+/* ── Header menu: in narrow windows the section links fold into a menu that opens under the header ── */
+(() => {
+  const btn = document.querySelector('[data-menu]');
+  const head = btn && btn.closest('.top');
+  const nav = btn && document.getElementById(btn.getAttribute('aria-controls'));
+  if (!head || !nav) return;
+  const isOpen = () => head.classList.contains('menu-open');
+  const setOpen = (open, focusBack) => {
+    head.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) { const first = nav.querySelector('a'); if (first) first.focus(); }
+    else if (focusBack) btn.focus();
+  };
+  btn.addEventListener('click', () => setOpen(!isOpen()));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a, button')) setOpen(false); });
+  document.addEventListener('click', (e) => { if (isOpen() && !head.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
+  // the menu belongs to narrow windows only: widening the window closes it (the links are back in the header)
+  const wide = matchMedia('(min-width: 1181px)');
+  const onWide = () => { if (wide.matches && isOpen()) setOpen(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
+})();
+
+/* ── Home: how far down visitors read. Each section sends one GoatCounter event the first time it comes into
+   view, once per page load (scroll-systems, scroll-research, scroll-work, scroll-history, scroll-contact).
+   A section counts once its top edge passes 70% of the window height, so the bottom edge of the first screen
+   does not count as reading. ── */
+(() => {
+  if (!/^\/(?:en\/|ja\/)?$/.test(location.pathname) || !('IntersectionObserver' in window)) return;
+  const waiting = [];
+  const send = (id) => {
+    const gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: 'scroll-' + id, title: 'Scroll ' + id, event: true });
+    else waiting.push(id);
+  };
+  // count.js loads on its own time: a section seen before it arrived is sent once the page has loaded
+  // (if it never arrives, blocked for example, nothing is sent and nothing breaks)
+  addEventListener('load', () => { waiting.splice(0).forEach(send); });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      send(en.target.id);
+    });
+  }, { rootMargin: '0px 0px -30% 0px' });
+  ['systems', 'research', 'work', 'history', 'contact'].forEach((id) => {
+    const s = document.getElementById(id);
+    if (s) io.observe(s);
+  });
+})();
+
 /* ── Language hint: a visitor whose browser prefers another language sees one quiet line offering it.
    Nothing redirects; closing it is remembered on this device. ── */
 (() => {

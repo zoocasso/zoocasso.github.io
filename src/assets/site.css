@@ -108,6 +108,12 @@ code { font-family: var(--mono-code); font-size: .88em; background: var(--surfac
 .nav a:hover { background: var(--other-soft); color: var(--ink); }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 650; background: var(--other-soft); }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+/* narrow windows: the section links fold into a menu under the header (the button shows only with JS) */
+.top .menu-btn, .nav .nav-copy { display: none; }
+.menu-btn svg path { transform-box: view-box; transform-origin: 8px 8px; transition: transform .15s, opacity .15s; }
+.menu-btn[aria-expanded="true"] .m1 { transform: rotate(45deg) translateY(3.5px); }
+.menu-btn[aria-expanded="true"] .m2 { opacity: 0; }
+.menu-btn[aria-expanded="true"] .m3 { transform: rotate(-45deg) translateY(-3.5px); }
 
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface-2); }
 .lang a, .lang span { font-family: var(--mono); font-size: 11.5px; text-decoration: none; color: var(--ink-3); padding: 3px 7px; border-radius: 6px; line-height: 1.4; }
@@ -241,6 +247,14 @@ html[lang=ja] .sec-head h2 { letter-spacing: -0.015em; }
 .tab-top .dot.idle { background: var(--line-2); }
 .tab-name { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; }
 .tab-metric { font-family: var(--mono); font-size: 13px; color: var(--me-2); font-weight: 600; }
+/* each tab card carries a link to its detail page; the links sit in their own row (a link cannot live inside a
+   tab button) and are drawn over the bottom of each card */
+.tabs:has(+ .tab-more) { margin-bottom: 0; }
+.tabs:has(+ .tab-more) .tab { padding-bottom: 42px; }
+.tab-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: -36px 0 24px; position: relative; pointer-events: none; }
+.tab-more a { pointer-events: auto; justify-self: start; margin-left: 15px; height: 26px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+.tab-more a:hover { color: var(--me-2); text-decoration: underline; }
+.tab-more svg { width: 13px; height: 13px; flex: none; }
 
 .sys { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-1); overflow: hidden; }
 .sys + .sys { margin-top: 16px; }
@@ -855,6 +869,14 @@ html.lab-fs { overflow: hidden; }
 }
 @media (max-width: 1180px) {
   .nav { display: none; }
+  .js .top .menu-btn { display: inline-flex; }
+  .js .top.menu-open .nav {
+    display: grid; position: absolute; top: 100%; left: 0; right: 0; margin: 0; gap: 2px; counter-reset: navn;
+    padding: 8px max(var(--gut), calc((100% - var(--wrap)) / 2 + var(--gut))) 14px;
+    background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-2);
+  }
+  .js .top.menu-open .nav a { display: flex; align-items: baseline; gap: 12px; padding: 11px 12px; font-size: 15.5px; color: var(--ink); }
+  .js .top.menu-open .nav a::before { counter-increment: navn; content: counter(navn, decimal-leading-zero); font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
 }
 @media (max-width: 1100px) {
   .lab-tools { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "steps steps steps" "pick pick fs"; gap: 6px 10px; padding: 6px 14px 10px; }
@@ -896,7 +918,7 @@ html.lab-fs { overflow: hidden; }
 
 /* phones and narrow windows: diagrams become readable steps */
 @media (max-width: 959px) {
-  .tabs { display: none; }
+  .tabs, .tab-more { display: none; }
   .sys[hidden] { display: block !important; }
   .flow { padding: 18px 16px 20px; background-image: none; }
   .flow-svg, .flow-labels, .lane-heads { display: none; }
@@ -1025,9 +1047,19 @@ html.lab-fs { overflow: hidden; }
      (the link still names itself) */
   .top-actions:has(.snd:not([hidden])) .btn-primary .lbl { display: none; }
   .top-actions:has(.snd:not([hidden])) .btn-primary { width: 34px; padding: 0; justify-content: center; }
+  /* phones: the email copy button moves from the header into the menu, so the header keeps its gutter */
+  .js .top .top-copy { display: none; }
+  .js .top.menu-open .nav .nav-copy {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 11px 12px; border: 1px solid var(--line-2); border-radius: 10px;
+    background: var(--surface); font-size: 15px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .nav .nav-copy svg { width: 16px; height: 16px; flex: none; }
 }
 @media (max-width: 380px) {
   .brand-name { font-size: 15px; }
+  .top .wrap { gap: 6px; }
+  .top-actions { gap: 4px; }
+  .lang a, .lang span { padding: 3px 4px; }
   .btn-primary .lbl { display: none; }
   .top .btn-primary { width: 34px; padding: 0; justify-content: center; }
 }

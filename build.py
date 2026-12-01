@@ -49,7 +49,7 @@ PDFS = {
 }
 
 UI = {
-    "ko": {"skip": "본문으로 건너뛰기", "sections": "섹션", "langs": "언어 선택", "home": "홈",
+    "ko": {"skip": "본문으로 건너뛰기", "sections": "섹션", "menu": "메뉴", "langs": "언어 선택", "home": "홈",
            "nav": (("systems", "시스템"), ("research", "연구"), ("work", "기타 작업"), ("history", "이력"), ("contact", "연락")),
            "cv": "이력서", "cvp": ("이력서", "·포트폴리오"),
            "copy": "이메일 주소 복사", "copy_short": "이메일 복사", "mail": "메일 쓰기", "copied": "이메일 주소를 복사했습니다",
@@ -57,7 +57,7 @@ UI = {
            "ct_k": "연락", "ct_h": "채용·협업 문의는 이메일로 받습니다.",
            "ct_p": "데이터 엔지니어링, 백엔드, 비전 데이터 파이프라인 직무를 찾고 있습니다.",
            "sound": ("소리 켜기", "소리 끄기"), "locale": "ko_KR", "site": "이형주", "aria_home": "이형주 홈"},
-    "en": {"skip": "Skip to content", "sections": "Sections", "langs": "Language", "home": "Home",
+    "en": {"skip": "Skip to content", "sections": "Sections", "menu": "Menu", "langs": "Language", "home": "Home",
            "nav": (("systems", "Systems"), ("research", "Research"), ("work", "Other work"), ("history", "History"), ("contact", "Contact")),
            "cv": "CV", "cvp": ("CV", " & portfolio"),
            "copy": "Copy email address", "copy_short": "Copy email", "mail": "Write an email", "copied": "Email address copied",
@@ -65,7 +65,7 @@ UI = {
            "ct_k": "Contact", "ct_h": "For roles and collaboration, please write by email.",
            "ct_p": "I am looking for roles in data engineering, backend development and vision data pipelines.",
            "sound": ("Sound on", "Sound off"), "locale": "en_US", "site": "Hyeongju Lee", "aria_home": "Hyeongju Lee, home"},
-    "ja": {"skip": "本文へ移動", "sections": "セクション", "langs": "言語", "home": "ホーム",
+    "ja": {"skip": "本文へ移動", "sections": "セクション", "menu": "メニュー", "langs": "言語", "home": "ホーム",
            "nav": (("systems", "システム"), ("research", "研究"), ("work", "その他"), ("history", "経歴"), ("contact", "連絡先")),
            "cv": "経歴", "cvp": ("経歴", "・ポートフォリオ"),
            "copy": "メールアドレスをコピー", "copy_short": "メールをコピー", "mail": "メールを書く", "copied": "メールアドレスをコピーしました",
@@ -97,6 +97,7 @@ SVG = {
     "copy": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>',
     "code": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>',
     "brand": '<svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0B0D12"/><path d="M6.5 17C10 17 9.5 9 13 9s3 8 6.5 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" fill="none"/><circle cx="6.5" cy="17" r="2.3" fill="#fff"/><circle cx="13" cy="9" r="2.3" fill="#7F9BFF"/><circle cx="19.5" cy="17" r="2.3" fill="#fff"/></svg>',
+    "menu": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M2.5 4.5h11"/><path class="m2" d="M2.5 8h11"/><path class="m3" d="M2.5 11.5h11"/></svg>',
     "sound": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path class="x" d="M17 9l5 6M22 9l-5 6" style="display:none"></path><path class="w" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"></path></svg>',
 }
 
@@ -231,13 +232,15 @@ def layout(lang, meta, body, path, alts_by_lang, v):
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{home}" aria-label="{e(t['aria_home'])}">{SVG['brand']}<span><span class="brand-name">{fact('name', lang)}</span> <span class="brand-sub">{fact('name_alt', lang)}</span></span></a>
-    <nav class="nav" aria-label="{t['sections']}">
+    <nav class="nav" id="site-nav" aria-label="{t['sections']}">
       {"".join(nav_item(k, label) for k, label in t["nav"])}
+      <button class="nav-copy" {copy_attrs}>{SVG['copy']}{e(t['copy'])}</button>
     </nav>
     <div class="top-actions">
       {sound_btn}<span class="lang" role="group" aria-label="{t['langs']}">{"".join(switch(k, label, full) for k, label, full in SWITCH)}</span>
       <a class="btn btn-primary" href="{home}cv/"{cv_cur} aria-label="{e(cv_full)}">{SVG['cv']}<span class="lbl">{e(t['cvp'][0])}<span class="lbl-long">{e(t['cvp'][1])}</span></span></a>
-      <button class="btn btn-icon" {copy_attrs} aria-label="{e(t['copy'])}" title="{e(t['copy'])}">{SVG['mail']}</button>
+      <button class="btn btn-icon top-copy" {copy_attrs} aria-label="{e(t['copy'])}" title="{e(t['copy'])}">{SVG['mail']}</button>
+      <button class="btn btn-icon menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="{e(t['menu'])}" title="{e(t['menu'])}">{SVG['menu']}</button>
     </div>
   </div>
 </header>
