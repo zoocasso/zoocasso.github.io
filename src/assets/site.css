@@ -162,6 +162,13 @@ html[lang=ja] .hero h1 { font-size: clamp(30px, 3.7vw, 48px); letter-spacing: -0
 .hero h1 .hl { color: var(--me); }
 .hero-lede { margin-top: 20px; font-size: 17.5px; line-height: 1.7; color: var(--ink-2); max-width: 640px; }
 .hero-lede strong { color: var(--ink); font-weight: 650; }
+/* highlighter mark for key phrases; colors come only from tokens so a palette change carries over */
+.mark {
+  font-weight: 600; color: var(--ink); padding: 0 1px;
+  background: linear-gradient(transparent 58%, var(--me-soft) 58%);
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--me) 22%, transparent) 58%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .hero-cta .more-link { margin-left: 6px; font-size: 14px; font-weight: 600; color: var(--me-2); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .hero-cta .more-link:hover { text-decoration: underline; }
@@ -180,6 +187,9 @@ a.kpi:hover { border-color: var(--me-line); box-shadow: var(--shadow-2); transfo
 .kpi-val { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .kpi-val small { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); margin-left: 3px; }
 .kpi-label { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.kpi.kpi-hi { border-color: var(--me-line); background: var(--me-soft); background: color-mix(in srgb, var(--me-soft) 70%, var(--surface)); }
+a.kpi.kpi-hi:hover { border-color: var(--me); }
+.kpi-hi .kpi-val { color: var(--me); }
 
 /* pipeline ribbon: the stack laid on the data path */
 .ribbon { margin-top: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-1); }
