@@ -912,8 +912,14 @@ html.lab-fs { overflow: hidden; }
   .lab .credit { left: 12px; right: 150px; top: 12px; bottom: auto; font-size: 11px; max-width: none; }
   .lab .credit:not([hidden]) ~ .figcap { display: none; }
 }
+/* small laptops: the number cards get a little more room, so their labels are never cut off */
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .hero-grid { grid-template-columns: minmax(0, 13fr) minmax(0, 10fr); gap: 32px; }
+  .hero .kpi { padding-left: 14px; padding-right: 14px; }
+}
 @media (max-width: 1023px) {
   :root { --gut: 24px; }
+  .kpi-src { white-space: normal; line-height: 1.35; align-items: flex-start; }  /* labels wrap instead of being cut off */
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
   .ribbon-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
   .ribbon-track { display: none; }
@@ -1075,6 +1081,12 @@ html.lab-fs { overflow: hidden; }
   .lang a, .lang span { padding: 3px 4px; }
   .btn-primary .lbl { display: none; }
   .top .btn-primary { width: 34px; padding: 0; justify-content: center; }
+}
+
+/* the smallest phones: on the research page, with the sound toggle in the header, the logo stands
+   alone so the header fits (the link keeps its name for screen readers) */
+@media (max-width: 359px) {
+  .top:has(.snd:not([hidden])) .brand > span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
