@@ -27,14 +27,11 @@ ROOT = Path(__file__).resolve().parent
 SRC, DIST = ROOT / "src", Path(os.environ.get("SITE_DIST", ROOT / "dist"))
 BASE = "https://zoocasso.github.io"
 FACTS = json.loads((ROOT / "data" / "facts.json").read_text(encoding="utf-8"))
-# Fonts, each pinned to an exact version: IBM Plex Sans KR (Korean and Latin, on Korean and English pages) or
-# IBM Plex Sans JP (Japanese pages), static files in four weights, and JetBrains Mono for numbers and labels.
-# The research page adds DotGothic16 for the lab robot's voice line, loaded without holding up the first paint.
-# site.css takes the mono labels' space and middle dot from the Plex latin files (see "Mono Gap"), so keep
-# its URLs on the same version as these.
-PLEX = {"ko": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-kr@5.3.0/{w}.css",
-        "ja": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-jp@5.3.0/{w}.css"}
-PLEX_WEIGHTS = (400, 500, 600, 700)
+# Fonts, each pinned to an exact version: Pretendard (Korean and Latin; its JP build on Japanese pages) and
+# JetBrains Mono for numbers and labels. The research page adds DotGothic16 for the lab robot's voice line,
+# loaded without holding up the first paint.
+PRETENDARD = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+PRETENDARD_JP = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css"
 MONO = "https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.1.1/index.css"
 DOT = "https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5.1.0/index.css"
 # visit counts (GoatCounter: no cookies, no stored IP addresses). count.js skips localhost on its own, and
@@ -52,24 +49,24 @@ PDFS = {
 }
 
 UI = {
-    "ko": {"skip": "본문으로 건너뛰기", "sections": "주요 페이지", "menu": "메뉴", "langs": "언어 선택", "home": "홈",
-           "nav": (("systems", "작업"), ("research", "연구")),
+    "ko": {"skip": "본문으로 건너뛰기", "sections": "섹션", "menu": "메뉴", "langs": "언어 선택", "home": "홈",
+           "nav": (("systems", "시스템"), ("research", "연구"), ("work", "기타 작업"), ("history", "이력"), ("contact", "연락")),
            "cv": "이력서", "cvp": ("이력서", "·포트폴리오"),
            "copy": "이메일 주소 복사", "copy_short": "이메일 복사", "mail": "메일 쓰기", "copied": "이메일 주소를 복사했습니다",
            "manual": "주소를 선택했습니다. 복사해 주세요",
            "ct_k": "연락", "ct_h": "채용·협업 문의는 이메일로 받습니다.",
            "ct_p": "데이터 엔지니어링, 백엔드, 비전 데이터 파이프라인 직무를 찾고 있습니다.",
            "sound": ("소리 켜기", "소리 끄기"), "locale": "ko_KR", "site": "이형주", "aria_home": "이형주 홈"},
-    "en": {"skip": "Skip to content", "sections": "Main pages", "menu": "Menu", "langs": "Language", "home": "Home",
-           "nav": (("systems", "Work"), ("research", "Research")),
+    "en": {"skip": "Skip to content", "sections": "Sections", "menu": "Menu", "langs": "Language", "home": "Home",
+           "nav": (("systems", "Systems"), ("research", "Research"), ("work", "Other work"), ("history", "History"), ("contact", "Contact")),
            "cv": "CV", "cvp": ("CV", " & portfolio"),
            "copy": "Copy email address", "copy_short": "Copy email", "mail": "Write an email", "copied": "Email address copied",
            "manual": "Address selected; please copy it",
            "ct_k": "Contact", "ct_h": "For roles and collaboration, please write by email.",
            "ct_p": "I am looking for roles in data engineering, backend development and vision data pipelines.",
            "sound": ("Sound on", "Sound off"), "locale": "en_US", "site": "Hyeongju Lee", "aria_home": "Hyeongju Lee, home"},
-    "ja": {"skip": "本文へ移動", "sections": "主なページ", "menu": "メニュー", "langs": "言語", "home": "ホーム",
-           "nav": (("systems", "実績"), ("research", "研究")),
+    "ja": {"skip": "本文へ移動", "sections": "セクション", "menu": "メニュー", "langs": "言語", "home": "ホーム",
+           "nav": (("systems", "システム"), ("research", "研究"), ("work", "その他"), ("history", "経歴"), ("contact", "連絡先")),
            "cv": "経歴", "cvp": ("経歴", "・ポートフォリオ"),
            "copy": "メールアドレスをコピー", "copy_short": "メールをコピー", "mail": "メールを書く", "copied": "メールアドレスをコピーしました",
            "manual": "アドレスを選択しました。コピーしてください",
@@ -99,7 +96,7 @@ SVG = {
     "mail": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 5 6-5"/></svg>',
     "copy": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>',
     "code": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>',
-    "brand": '<svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0F0F0F"/><path d="M6.5 17C10 17 9.5 9 13 9s3 8 6.5 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" fill="none"/><circle cx="6.5" cy="17" r="2.3" fill="#fff"/><circle cx="13" cy="9" r="2.3" fill="#EC8E9E"/><circle cx="19.5" cy="17" r="2.3" fill="#fff"/></svg>',
+    "brand": '<svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0B0D12"/><path d="M6.5 17C10 17 9.5 9 13 9s3 8 6.5 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" fill="none"/><circle cx="6.5" cy="17" r="2.3" fill="#fff"/><circle cx="13" cy="9" r="2.3" fill="#7F9BFF"/><circle cx="19.5" cy="17" r="2.3" fill="#fff"/></svg>',
     "menu": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M2.5 4.5h11"/><path class="m2" d="M2.5 8h11"/><path class="m3" d="M2.5 11.5h11"/></svg>',
     "sound": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path class="x" d="M17 9l5 6M22 9l-5 6" style="display:none"></path><path class="w" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"></path></svg>',
 }
@@ -156,12 +153,14 @@ def layout(lang, meta, body, path, alts_by_lang, v):
         alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{u}">\n' for k, u in alts_by_lang.items())
         alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts_by_lang.get("ko", path)}">\n'
 
-    # header links always open a page (never a scroll target), the same on every page; the CV is the button
-    page_of = {"systems": home + "work/", "research": home + "research/"}
+    # section links: on the home page they scroll to its sections; elsewhere research and history open their
+    # own pages, and contact goes to the contact card that closes every page
+    page_of = {"systems": home + "#systems", "research": home + "research/", "work": home + "#work",
+               "history": home + "cv/", "contact": "#contact"}
 
     def nav_item(key, label):
-        href = page_of[key]
-        cur = ' aria-current="page"' if nav == key else ""
+        href = f"#{key}" if is_home else page_of[key]
+        cur = ' aria-current="page"' if (nav == key or (nav == "cv" and key == "history")) else ""
         return f'<a href="{href}"{cur}>{e(label)}</a>'
 
     def switch(k, label, full):
@@ -181,9 +180,7 @@ def layout(lang, meta, body, path, alts_by_lang, v):
                   "award": "ICMV 2026 Best Poster Award"}
         jsonld = f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>\n'
     extra_head = meta.get("head", "").replace("{{v}}", v)
-    plex = PLEX["ja" if lang == "ja" else "ko"]
-    fonts = "".join(f'<link rel="stylesheet" href="{plex.format(w=w)}">\n' for w in PLEX_WEIGHTS)
-    fonts += f'<link rel="stylesheet" href="{MONO}">\n'
+    fonts = f'<link rel="stylesheet" href="{PRETENDARD_JP if lang == "ja" else PRETENDARD}">\n<link rel="stylesheet" href="{MONO}">\n'
     if meta.get("lab"):
         # the robot's lines appear only once the lab has started, so their font does not hold up the first paint
         fonts += (f'<link rel="preload" as="style" href="{DOT}" onload="this.onload=null;this.rel=\'stylesheet\'">\n'
@@ -220,7 +217,7 @@ def layout(lang, meta, body, path, alts_by_lang, v):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{t['locale']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F3F4F7">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

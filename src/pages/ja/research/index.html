@@ -1,11 +1,11 @@
-<!--meta {"title": "研究", "description": "光学計算だけで、レンズアレイ画像を並べ替えて3次元に再構成する研究。ブラウザで試せるレンズアレイ実験室、国際会議の筆頭著者論文4本、ICMV 2026 最優秀ポスター賞。", "nav": "research", "lab": true, "head": "<script src=\"/assets/lab.js?v={{v}}\" defer></script>\n"} -->
+<!--meta {"title": "研究", "description": "学習を使わず幾何光学だけで、レンズアレイ画像を並べ替えて3次元に再構成する研究。ブラウザで試せるレンズアレイ実験室、国際会議の筆頭著者論文4本、ICMV 2026 最優秀ポスター賞。", "nav": "research", "lab": true, "head": "<script src=\"/assets/lab.js?v={{v}}\" defer></script>\n"} -->
 <section class="r-hero" aria-labelledby="r-h">
   <div class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">研究</span></nav>
     <div class="r-hero-row">
       <div>
         <div class="sec-kicker rs"><b>研究</b> 九州工業大学大学院 情報創成工学専攻 博士前期課程 · 指導教員 Min-Chul Lee</div>
-        <h1 id="r-h">光学計算だけでレンズアレイ画像を3次元に再構成します</h1>
+        <h1 id="r-h">学習を使わず、幾何光学でレンズアレイ画像を3次元に再構成します</h1>
       </div>
       <div class="badges"><span class="pill gold"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="6" r="4"/><path d="M5.5 9.2L4.5 15l3.5-2 3.5 2-1-5.8"/></svg>ICMV 2026 最優秀ポスター賞</span><span class="pill rs">国際会議 {{f:papers}}</span></div>
     </div>
@@ -30,7 +30,7 @@
     <div class="mvtag far" data-mv="far" aria-hidden="true">奥・少しずれる</div>
     <div class="robot" aria-hidden="true"><canvas width="216" height="132"></canvas></div>
     <figure class="raybox cams" aria-hidden="true" hidden><svg viewBox="0 0 360 214"><text x="180" y="14" text-anchor="middle">物体</text><rect class="far" x="163" y="22" width="34" height="34"/><circle class="near" cx="180" cy="60" r="11"/><line class="arr" x1="70" y1="114" x2="300" y2="114"/><text x="10" y="118">レンズアレイ</text><g class="c c1"><path class="sight" d="M100 104 L176 66"/><rect class="body" x="86" y="104" width="28" height="19" rx="3"/><circle class="lensc" cx="100" cy="104" r="5"/></g><g class="c c2"><path class="sight" d="M180 104 L180 71"/><rect class="body" x="166" y="104" width="28" height="19" rx="3"/><circle class="lensc" cx="180" cy="104" r="5"/></g><g class="c c3"><path class="sight" d="M260 104 L184 66"/><rect class="body" x="246" y="104" width="28" height="19" rx="3"/><circle class="lensc" cx="260" cy="104" r="5"/></g><text x="10" y="155">写った画像</text><g class="p p1"><rect class="photo" x="77" y="136" width="46" height="34"/><rect class="pfar" x="93" y="146" width="14" height="14"/><circle class="pnear" cx="107" cy="157" r="6"/></g><g class="p p2"><rect class="photo" x="157" y="136" width="46" height="34"/><rect class="pfar" x="173" y="146" width="14" height="14"/><circle class="pnear" cx="180" cy="157" r="6"/></g><g class="p p3"><rect class="photo" x="237" y="136" width="46" height="34"/><rect class="pfar" x="253" y="146" width="14" height="14"/><circle class="pnear" cx="253" cy="157" r="6"/></g><text x="10" y="192">レンズ一つひとつが、小さなカメラです。</text><text x="10" y="207">位置ごとに、手前の球が写る場所が変わります。</text></svg></figure>
-    <figure class="lfzoom" aria-hidden="true" hidden><span class="badge">実測・デコード済みのレンズレット画像</span><canvas width="640" height="480"></canvas><figcaption>Lytro Illumのレンズレット画像（Lytroのソフトウェアでデコード）。レンズ1個あたり14×14画素で、中央の8×8（内側の枠）が8×8枚の視点画像になります。</figcaption></figure>
+    <figure class="lfzoom" aria-hidden="true" hidden><span class="badge">実測・デコード済みのレンズレット画像</span><canvas width="640" height="480"></canvas><figcaption>Lytro Illumのレンズレット画像（Lytroのソフトウェアでデコード）。レンズ1個あたり14×14画素で、中央の8×8（黄色）が8×8枚の視点画像になります。</figcaption></figure>
     <p class="laynote" data-laynote hidden><b>推定</b> · 64枚の視点画像が奥行き（面）ごとにどれだけ一致するかを層で表しています。実測の3Dではなく、奥行きの軸はメートルではなく視差（px/視点）です。薄く広がった部分は、視点が一つの奥行きに定まらない場所です。</p>
     <figure class="pxcard" aria-hidden="true" hidden><figcaption><span class="badge">たとえ</span>首を動かすと</figcaption><svg viewBox="0 0 240 152"><defs><clipPath id="px-clip"><rect width="240" height="118" rx="7"/></clipPath></defs><g clip-path="url(#px-clip)"><rect class="sky" width="240" height="118"/><circle class="star" cx="24" cy="18" r="1.2"/><circle class="star" cx="62" cy="36" r=".9"/><circle class="star" cx="188" cy="16" r="1.1"/><circle class="star" cx="222" cy="58" r=".9"/><circle class="star" cx="176" cy="84" r="1"/><circle class="star" cx="34" cy="78" r=".8"/><g class="ghost"><g transform="translate(30 0)"><path class="pencil-tip" d="M78 58l6-18 6 18z"/><rect class="pencil" x="78" y="58" width="12" height="86"/></g><path class="arrow" d="M106 92H76M81 88l-5 4 5 4"/></g><g data-px="moon"><circle class="halo" cx="124" cy="46" r="17"/><circle class="moon" cx="124" cy="46" r="10"/></g><g data-px="finger"><path class="pencil-tip" d="M78 58l6-18 6 18z"/><path class="pencil-lead" d="M82 46l2-6 2 6z"/><rect class="pencil" x="78" y="58" width="12" height="70"/><path class="pencil-edge" d="M82 58v70M86 58v70"/><rect class="pencil-band" x="77" y="128" width="14" height="6"/><rect class="pencil-eraser" x="77" y="134" width="14" height="10" rx="3"/></g></g><text class="lbl" x="150" y="50">奥・少しずれる</text><text class="lbl" x="232" y="110" text-anchor="end">手前・大きくずれる</text><path class="track" d="M68 136H172"/><g class="ghost"><path class="eye" d="M94 136q12-9 24 0q-12 9-24 0z"/><path class="arrow" d="M110 148h20M126 145.5l4 2.5-4 2.5"/></g><g data-px="eye"><path class="eye" d="M108 136q12-9 24 0q-12 9-24 0z"/><circle class="pupil" cx="120" cy="136" r="3"/></g></svg></figure>
     <div class="vmap" aria-hidden="true" hidden data-label="現在の視点"></div>
@@ -126,7 +126,7 @@
       <div class="topic-img"><img src="/img/vcr-fixed.webp" width="640" height="640" alt="固定した原点で再構成した解像度チャート" loading="lazy"><img src="/img/vcr-proposed.webp" width="640" height="640" alt="最適化した原点で再構成した解像度チャート" loading="lazy"></div>
       <div class="topic-body">
         <span class="k">ITC-CSCC 2025 ポスター · ITC-CSCC 2026 口頭発表 · コード公開</span>
-        <h3>原点最適化：3次元再構成を、より鮮明に、より速く</h3>
+        <h3>原点最適化：体積計算再構成を、より鮮明に、より速く</h3>
         <p>体積計算再構成（VCR）の量子化誤差を原点最適化で減らし、その原点を反復探索なしでカメラパラメータから計算します。</p>
         <span class="key">論文の実験で画質を保ったまま処理時間を大幅に短縮</span>
       </div>

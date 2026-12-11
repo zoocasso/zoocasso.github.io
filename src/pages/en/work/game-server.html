@@ -2,7 +2,7 @@
 <section class="d-hero hero" aria-labelledby="d-h">
   <div class="wrap">
     <nav class="crumbs" aria-label="You are here"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Community rhythm game server</span></nav>
-    <h1 id="d-h">Ran the server for a rhythm game<br>with traffic surges on every update</h1>
+    <h1 id="d-h">A community rhythm game's server:<br>live through traffic surges on update days</h1>
     <p class="hero-lede">On a community rhythm game made by two people, I handled the server, database and security; the other member built the game client. In the published server code, load, retries and input checks are covered by tests.</p>
     <dl class="meta-grid">
       <div><dt>Period</dt><dd>{{f:game_server_period}}<small>By commit history</small></dd></div>
@@ -38,7 +38,7 @@
   </section>
 
   <section class="d-section" id="rewrite" aria-labelledby="rw-h">
-    <h2 id="rw-h">Problems fixed in the public code</h2>
+    <h2 id="rw-h">Problems handled in the public version</h2>
     <p class="sec-desc">The request the game client sends stays as it was; the server-side problems were pinned down one by one with tests.</p>
     <ol class="decisions">
       <li><h3>Requests failing when many players send at once</h3>
@@ -47,7 +47,7 @@
         <dl class="dl"><dt>Problem</dt><dd>When a connection drops and the same report arrives again, its play counts can be added twice.</dd><dt>Fix</dt><dd>A report that carries a number (a report id) is stored only once per number. Two copies arriving at the same moment are still stored once, and the same number with different contents is refused. The released game sends no number, though, so its retries are still stored as separate reports.</dd></dl></li>
       <li><h3>Song titles merging</h3>
         <dl class="dl"><dt>Problem</dt><dd>By default MySQL does not tell upper from lower case or hiragana from katakana, so it treats “Glory” and “GLORY”, or “ゆめ” and “ユメ”, as the same song.</dd><dt>Fix</dt><dd>Titles and ids are compared exactly as written, character for character, and CI checks it.</dd></dl></li>
-      <li><h3>Anyone could send requests without authentication</h3>
+      <li><h3>Input anyone can send</h3>
         <dl class="dl"><dt>Problem</dt><dd>The released game sends its reports without any login, so anyone who knows the server's address can send one.</dd><dt>Fix</dt><dd>The server checks the format before it reads the contents and turns away malformed input and oversized requests right away; Cloudflare in front also helps hold off abuse. The README also states the limit: a report does not prove that a play actually happened.</dd></dl></li>
     </ol>
     <p class="note">GitHub Actions runs the tests on SQLite and on MySQL 8.0 and 8.4, and checks that the database definition (<code>schema.sql</code>) matches the code.</p>
