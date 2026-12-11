@@ -52,24 +52,24 @@ PDFS = {
 }
 
 UI = {
-    "ko": {"skip": "본문으로 건너뛰기", "sections": "섹션", "menu": "메뉴", "langs": "언어 선택", "home": "홈",
-           "nav": (("systems", "시스템"), ("research", "연구"), ("work", "기타 작업"), ("history", "이력"), ("contact", "연락")),
+    "ko": {"skip": "본문으로 건너뛰기", "sections": "주요 페이지", "menu": "메뉴", "langs": "언어 선택", "home": "홈",
+           "nav": (("systems", "작업"), ("research", "연구")),
            "cv": "이력서", "cvp": ("이력서", "·포트폴리오"),
            "copy": "이메일 주소 복사", "copy_short": "이메일 복사", "mail": "메일 쓰기", "copied": "이메일 주소를 복사했습니다",
            "manual": "주소를 선택했습니다. 복사해 주세요",
            "ct_k": "연락", "ct_h": "채용·협업 문의는 이메일로 받습니다.",
            "ct_p": "데이터 엔지니어링, 백엔드, 비전 데이터 파이프라인 직무를 찾고 있습니다.",
            "sound": ("소리 켜기", "소리 끄기"), "locale": "ko_KR", "site": "이형주", "aria_home": "이형주 홈"},
-    "en": {"skip": "Skip to content", "sections": "Sections", "menu": "Menu", "langs": "Language", "home": "Home",
-           "nav": (("systems", "Systems"), ("research", "Research"), ("work", "Other work"), ("history", "History"), ("contact", "Contact")),
+    "en": {"skip": "Skip to content", "sections": "Main pages", "menu": "Menu", "langs": "Language", "home": "Home",
+           "nav": (("systems", "Work"), ("research", "Research")),
            "cv": "CV", "cvp": ("CV", " & portfolio"),
            "copy": "Copy email address", "copy_short": "Copy email", "mail": "Write an email", "copied": "Email address copied",
            "manual": "Address selected; please copy it",
            "ct_k": "Contact", "ct_h": "For roles and collaboration, please write by email.",
            "ct_p": "I am looking for roles in data engineering, backend development and vision data pipelines.",
            "sound": ("Sound on", "Sound off"), "locale": "en_US", "site": "Hyeongju Lee", "aria_home": "Hyeongju Lee, home"},
-    "ja": {"skip": "本文へ移動", "sections": "セクション", "menu": "メニュー", "langs": "言語", "home": "ホーム",
-           "nav": (("systems", "システム"), ("research", "研究"), ("work", "その他"), ("history", "経歴"), ("contact", "連絡先")),
+    "ja": {"skip": "本文へ移動", "sections": "主なページ", "menu": "メニュー", "langs": "言語", "home": "ホーム",
+           "nav": (("systems", "実績"), ("research", "研究")),
            "cv": "経歴", "cvp": ("経歴", "・ポートフォリオ"),
            "copy": "メールアドレスをコピー", "copy_short": "メールをコピー", "mail": "メールを書く", "copied": "メールアドレスをコピーしました",
            "manual": "アドレスを選択しました。コピーしてください",
@@ -156,14 +156,12 @@ def layout(lang, meta, body, path, alts_by_lang, v):
         alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{u}">\n' for k, u in alts_by_lang.items())
         alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts_by_lang.get("ko", path)}">\n'
 
-    # section links: on the home page they scroll to its sections; elsewhere research and history open their
-    # own pages, and contact goes to the contact card that closes every page
-    page_of = {"systems": home + "#systems", "research": home + "research/", "work": home + "#work",
-               "history": home + "cv/", "contact": "#contact"}
+    # header links always open a page (never a scroll target), the same on every page; the CV is the button
+    page_of = {"systems": home + "work/", "research": home + "research/"}
 
     def nav_item(key, label):
-        href = f"#{key}" if is_home else page_of[key]
-        cur = ' aria-current="page"' if (nav == key or (nav == "cv" and key == "history")) else ""
+        href = page_of[key]
+        cur = ' aria-current="page"' if nav == key else ""
         return f'<a href="{href}"{cur}>{e(label)}</a>'
 
     def switch(k, label, full):

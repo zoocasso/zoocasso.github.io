@@ -354,7 +354,7 @@ openFromHash(location.hash);
   document.addEventListener('click', (e) => { if (isOpen() && !head.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
   // the menu belongs to narrow windows only: widening the window closes it (the links are back in the header)
-  const wide = matchMedia('(min-width: 1181px)');
+  const wide = matchMedia('(min-width: 601px)');
   const onWide = () => { if (wide.matches && isOpen()) setOpen(false); };
   if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
 })();
