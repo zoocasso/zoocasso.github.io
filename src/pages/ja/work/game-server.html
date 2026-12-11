@@ -2,7 +2,7 @@
 <section class="d-hero hero" aria-labelledby="d-h">
   <div class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/work/">実績</a><span aria-hidden="true">/</span><span aria-current="page">コミュニティ制作リズムゲームのサーバー</span></nav>
-    <h1 id="d-h">コミュニティのリズムゲームのサーバー、<br>アップデート時にアクセスが集中する実サービス</h1>
+    <h1 id="d-h">アップデートのたびにアクセスが集中する<br>リズムゲームのサーバーを担当しました</h1>
     <p class="hero-lede">2人で作ったコミュニティのリズムゲームで、サーバー・DB・セキュリティを担当しました。ゲームクライアントはもう1人が開発しました。公開したサーバーコードでは、負荷・再送・入力検証の問題をテストで扱っています。</p>
     <dl class="meta-grid">
       <div><dt>期間</dt><dd>{{f:game_server_period}}<small>コミット履歴に基づく</small></dd></div>
@@ -38,7 +38,7 @@
   </section>
 
   <section class="d-section" id="rewrite" aria-labelledby="rw-h">
-    <h2 id="rw-h">公開版で扱った問題</h2>
+    <h2 id="rw-h">公開コードで直した問題</h2>
     <p class="sec-desc">ゲームクライアントが送るリクエストはそのままにして、サーバー側の問題を一つずつテストで固定しました。</p>
     <ol class="decisions">
       <li><h3>同時接続が集中するとリクエストが失敗する問題</h3>
@@ -47,7 +47,7 @@
         <dl class="dl"><dt>問題</dt><dd>接続が切れて同じ報告が再送されると、プレイ回数が二重に加算されるおそれがあります。</dd><dt>解決</dt><dd>報告に番号（報告ID）が付いていれば、同じ番号は一度だけ保存します。同じ報告が2件同時に届いても保存は1件だけで、番号が同じなのに内容が違う場合は拒否します。ただし配布済みのゲームはこの番号を送らないため、その再送は今も別の報告として保存されます。</dd></dl></li>
       <li><h3>曲名どうしが統合されてしまう問題</h3>
         <dl class="dl"><dt>問題</dt><dd>MySQLは初期設定のままだと大文字と小文字、ひらがなとカタカナを区別しないため、「Glory」と「GLORY」、「ゆめ」と「ユメ」を同じ曲とみなします。</dd><dt>解決</dt><dd>曲名とIDは一文字ずつそのまま比較するように設定を変え、CIでそれを確認しています。</dd></dl></li>
-      <li><h3>誰でも送れる入力</h3>
+      <li><h3>認証なしで誰でもリクエストを送れる問題</h3>
         <dl class="dl"><dt>問題</dt><dd>配布済みのゲームはログインなどの認証なしで報告を送るため、サーバーのアドレスを知っていれば誰でも報告を送れます。</dd><dt>解決</dt><dd>サーバーが中身を読む前に形式を検証し、不正な入力と大きすぎるリクエストはすぐに拒否します。前段のCloudflareも濫用を防ぎます。報告が実際のプレイの証明にはならないという限界も、READMEに記載しました。</dd></dl></li>
     </ol>
     <p class="note">テストはGitHub ActionsでSQLiteとMySQL 8.0・8.4に対して実行し、データベース定義（<code>schema.sql</code>）がコードと一致しているかも確認しています。</p>

@@ -3,7 +3,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><a href="/ja/research/">研究</a><span aria-hidden="true">/</span><span aria-current="page">原点最適化</span></nav>
     <div class="badges"><span class="pill rs">ITC-CSCC 2026 口頭発表 · バンコク</span><span class="pill">ITC-CSCC 2025 ポスター · ソウル</span><span class="pill">コード公開 · MIT</span></div>
-    <h1 id="d-h">原点最適化で体積計算再構成を<br>より鮮明に、より速く</h1>
+    <h1 id="d-h">原点最適化で<br>3次元再構成をより鮮明に、より速く</h1>
     <p class="authors"><b>Hyeongju Lee</b>, Myungjin Cho, Min-Chul Lee（2025年の論文はGilsu Yeoを含む） · 九州工業大学、韓京国立大学校</p>
     <div class="kpis row three" aria-label="主な数値">
       <div class="kpi"><span class="kpi-src"><i class="rs" aria-hidden="true"></i>9×9の要素画像</span><span class="kpi-val">81 → 1<small>回</small></span><span class="kpi-label">原点を選ぶための再構成の回数</span></div>
@@ -49,7 +49,7 @@
 
   <section class="d-section" id="method" aria-labelledby="m-h">
     <h2 id="m-h">方法</h2>
-    <p class="sec-desc">候補の原点ごとに再構成していた反復を、パラメータによる1回の計算に置き換えました。</p>
+    <p class="sec-desc">候補の原点ごとに再構成を繰り返す代わりに、カメラパラメータから一度で計算するようにしました。</p>
     <div class="method">
       <div>
         <h3>従来：反復探索</h3>
