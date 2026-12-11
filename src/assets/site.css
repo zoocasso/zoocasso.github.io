@@ -193,8 +193,12 @@ a.kpi.kpi-hi:hover { box-shadow: inset 0 2px 0 var(--me), var(--shadow-2); }
 .ribbon-title { font-size: 14px; font-weight: 600; }
 .ribbon-note { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
 .ribbon-body { position: relative; padding: 14px 20px 18px; }
-.ribbon-track { position: absolute; left: 26px; right: 26px; top: 26px; height: 1px; background: var(--line); overflow: hidden; }
-.ribbon-track .pkt { display: none; }
+.ribbon-track { position: absolute; left: 26px; right: 26px; top: 26px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+/* packets of data running along the stages, left to right */
+.ribbon-track .pkt { position: absolute; top: 0; left: -40px; width: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--me)); animation: pkt 5.6s linear infinite; }
+.ribbon-track .pkt:nth-child(2) { animation-delay: 1.9s; }
+.ribbon-track .pkt:nth-child(3) { animation-delay: 3.7s; }
+@keyframes pkt { from { left: -40px; } to { left: 100%; } }
 .ribbon-stages { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .rstage { min-width: 0; }
 .rstage-h { display: flex; align-items: center; gap: 8px; height: 26px; }
@@ -1076,6 +1080,7 @@ html.lab-fs { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ribbon-track .pkt { display: none; }
   .edge-flow { display: none; }
 }
 
