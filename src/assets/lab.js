@@ -7,6 +7,8 @@ if (!root) return;
 const q = (s) => root.querySelector(s);
 const stage = q('.stage'), canvas = q('canvas.gl'), dialogEl = q('.dialog');
 const lang = ['en', 'ja'].includes(document.documentElement.lang) ? document.documentElement.lang : 'ko';
+// the stage's accent color, from --bench-hi in site.css, for what is drawn on canvases
+const STAGE_HI = getComputedStyle(document.documentElement).getPropertyValue('--bench-hi').trim() || '#EC8E9E';
 const NP = 8, W = 2.0, ZS = 0.3;
 const small = Math.min(window.innerWidth, screen.width || 9999) < 640;
 // the viewpoint follows a mouse; on phones and tablets it follows the device's tilt instead
@@ -217,8 +219,8 @@ const Face = (() => {
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const lit = rows[y][x] === '#';
       g.beginPath(); g.arc((x + 0.5) * cw, (y + 0.5) * chh, r, 0, Math.PI * 2);
-      g.fillStyle = lit ? '#C9B8FF' : 'rgba(233,235,242,0.07)';
-      g.shadowColor = lit ? 'rgba(185,164,255,0.85)' : 'transparent';
+      g.fillStyle = lit ? STAGE_HI : 'rgba(233,235,242,0.07)';
+      g.shadowColor = lit ? STAGE_HI : 'transparent';
       g.shadowBlur = lit ? r * 1.6 : 0;
       g.fill();
     }
@@ -1322,7 +1324,7 @@ function lfDraw(t) {
     g.drawImage(lfImgs.zoom, 0, 0, zw * 14, zh * 14, (zx - x) * s, (zy - y) * s, zw * s, zh * s);
     g.globalAlpha = 1;
   }
-  g.lineWidth = 2; g.strokeStyle = '#e3c27f';
+  g.lineWidth = 2; g.strokeStyle = STAGE_HI;
   if (w > 150) g.strokeRect((cx0 - x) * s, (cy0 - y) * s, cn * s, cn * s);
   else if (w > 16) g.strokeRect((R2[0] - x) * s, (R2[1] - y) * s, 10 * s, 10 / asp * s);
   if (t > .85) {
@@ -1330,7 +1332,7 @@ function lfDraw(t) {
     const a = Math.min(1, (t - .85) / .08);
     g.globalAlpha = a; g.lineWidth = 1.5; g.strokeStyle = '#ece8df';
     g.strokeRect((lx - x) * s, (ly - y) * s, s, s);
-    g.strokeStyle = '#e3c27f'; g.lineWidth = 2;
+    g.strokeStyle = STAGE_HI; g.lineWidth = 2;
     g.strokeRect((lx - x + 3 / 14) * s, (ly - y + 3 / 14) * s, 8 / 14 * s, 8 / 14 * s);
     g.globalAlpha = 1;
   }
