@@ -870,3 +870,7 @@ a.inl { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(-
 .bar .me { margin-right: 16px; }   /* keeps the name apart from the switch on narrow phones (JA name is wide) */
 @media (max-width: 400px) { .bar { padding-left: 16px; padding-right: 16px; } .bar nav { gap: 12px; } .bar .langs a, .bar .langs span { padding: 2px 3px; } .bar .me { margin-right: 10px; } }
 @media (max-width: 340px) { .bar nav { gap: 8px; } .bar nav > a { font-size: 13px; } .bar .me { margin-right: 6px; } }
+/* figure legend swatch (12/16): 「빨간 틀 = 제가 만든 부분」 on the work pages, same mark as the XR page */
+figcaption .k-mine { display: inline-block; width: 14px; height: 10px; margin-right: 8px; vertical-align: -1px; border: 1.5px solid var(--me); box-shadow: inset 2px 0 0 var(--me); }
+/* Japanese headings break at phrase boundaries where supported (Chrome/Edge); Safari keeps the default */
+html:lang(ja) h1, html:lang(ja) h2 { word-break: auto-phrase; text-wrap: balance; }

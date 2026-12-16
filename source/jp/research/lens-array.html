@@ -20,7 +20,7 @@
     <div>
       <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / 02 · レンズアレイ3D映像の研究</p>
       <h1>レンズアレイで撮った写真1枚から、より鮮明に、より速く3D映像を再構成します</h1>
-      <p class="what">レンズアレイカメラは、1枚の写真に複数の方向から見た姿をまとめて記録します。この写真から3D映像を再構成する処理を、より鮮明に、より速くする方法を研究しています。</p>
+      <p class="what">レンズアレイカメラは、1枚の写真に複数の方向から見た像をまとめて記録します。この写真から3D映像を再構成する処理を、より鮮明に、より速くする方法を研究しています。</p>
       <dl class="kv">
         <div><dt>所属</dt><dd>九州工業大学大学院 修士課程</dd></div>
         <div><dt>期間</dt><dd>2025.04 – 現在</dd></div>
@@ -32,7 +32,7 @@
       <canvas id="cv" role="img" width="1120" height="1120" aria-label="レンズアレイカメラで撮った写真1枚。焦点が手前の草と奥の標識の間をゆっくり行き来する"></canvas>
       <div class="meter"><span>近く</span><span class="track"><span class="dot" id="dot"></span></span><span>遠く</span></div>
       <div class="cvfoot">
-        <p class="cap">撮影した後で焦点を移しています。1枚の写真に収められた64の視点を重ねた結果です。</p>
+        <p class="cap">1枚の写真の64視点を重ね、撮影後に焦点を移動</p>
         <a class="trylab" href="lab.html">焦点を自分で動かしてみる →</a>
       </div>
     </div>
@@ -58,6 +58,7 @@
     <ul class="pp">
       <li><p class="pp-v">ICMV 2026 · ブダペスト · ポスター <em>最優秀ポスター賞</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
     </ul>
+    <p class="rl-code">公開コード：<a href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">ray-based-inverse-mapping ↗</a> この手法と03のiRIMを、テスト付きで整理して公開しました。</p>
   </div>
 </div></section>
 
@@ -96,9 +97,9 @@
 </div></section>
 
 <section class="sec rl" id="next-step"><div class="in">
-  <div><p class="rl-k">進行中 · 修士論文</p><h2>レンズアレイ画像から、物体と物体ごとの深度を同時に求める</h2><p class="lead">論文誌への投稿を準備しています。</p></div>
+  <div><p class="rl-k">進行中 · 修士論文</p><h2>レンズアレイ画像から、物体の検出と物体ごとの深度推定を同時に行う</h2><p class="lead">論文誌への投稿を準備しています。</p></div>
   <div>
-    <p class="body">前処理したレンズアレイ画像から、物体と物体ごとの深度をデスクトップGPUでリアルタイムに推定します。距離ごとに焦点を合わせて何度も探す代わりに、物体を一度だけ検出し、その枠の中だけで焦点を合わせ直します。</p>
+    <p class="body">前処理したレンズアレイ画像から、物体を検出し、物体ごとの深度をデスクトップGPUでリアルタイムに推定します。距離ごとに焦点を合わせて何度も探す代わりに、物体を一度だけ検出し、その枠の中だけで焦点を合わせ直します。</p>
     <figure class="rl-fig rl-gif"><img src="../../img/research-refocus-ja.gif" alt="レンズアレイの写真1枚で、焦点が近くから遠くへ移った後、物体ごとに枠と深度の値が表示される" data-full><figcaption>1枚の写真で焦点を動かした後、物体ごとに枠と深度を表示します。公開データ：Stanford Lytro Light Field Archive、occlusions_25（Raj ほか, 2016）</figcaption></figure>
   </div>
 </div></section>

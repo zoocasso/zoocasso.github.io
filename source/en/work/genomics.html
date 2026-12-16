@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="A service that joins a genome file with four public databases (dbSNP, GWAS Catalog, 1000 Genomes, UniProt) in SQL to show disease risk and the papers behind it. I implemented the pipeline, backend and screens, and deployed it with Docker.">
+<meta name="description" content="A service that joins a genome file with four public databases (dbSNP, GWAS Catalog, 1000 Genomes, UniProt) in SQL to show disease risk and the papers behind it. I implemented the pipeline, backend and UI, and deployed it with Docker.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genomic variant report — Hyeongju Lee</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -19,17 +19,17 @@
 <header class="w-head">
   <p class="crumb mono"><a href="../index.html#work">Work and research</a> / 07 · Genomic variant report</p>
   <h1>I implemented a service that links genome files to public research data and shows disease risk with its evidence</h1>
-  <p class="what">The company&#39;s system in a joint project between Kyung Hee University&#39;s College of Korean Medicine and a Canadian bio research lab. Upload a genome file (VCF or chip) and it is matched against four public databases to show risk by disease and trait, the papers behind it, and related drugs and herbal medicines.</p>
+  <p class="what">The system my company built for a joint project between Kyung Hee University&#39;s College of Korean Medicine and a Canadian bio research lab. Upload a genome file (VCF or chip) and it is matched against four public databases to show risk by disease and trait, the papers behind it, and related drugs and herbal medicines.</p>
   <dl class="kv">
-    <div><dt>Company</dt><dd>Vision Inside</dd></div>
+    <div><dt>Affiliation</dt><dd>Vision Inside</dd></div>
     <div><dt>Period</dt><dd>2022.08 – 2023.09</dd></div>
-    <div><dt>Role</dt><dd>Pipeline, backend and screens; technical contact between the Korean and Canadian teams</dd></div>
+    <div><dt>Role</dt><dd>Pipeline, backend and UI; technical contact between the Korean and Canadian teams</dd></div>
     <div><dt>Public code</dt><dd><a href="https://github.com/zoocasso/bio_fastapi" target="_blank" rel="noopener">bio_fastapi ↗</a></dd></div>
   </dl>
 </header>
 
 <div class="stage"><div class="in">
-  <figure class="pgm wide even" aria-label="Data flow: a user&#39;s genome file and four public databases go through variant calling, loading, SQL joins and an API to become the report screens">
+  <figure class="pgm wide even" aria-label="Data flow: a user&#39;s genome file and four public databases go through variant calling, loading, SQL joins and an API to become the report pages">
     <div class="pgm-grid">
       <div class="pgm-side">
         <p class="pgm-h">In</p>
@@ -40,19 +40,19 @@
       <div class="pgm-main">
         <p class="pgm-h mine">Built by me</p>
         <ol class="pgm-steps four">
-          <li><i>Input</i><b>Variant calling · file reading</b><span>Finds variants in raw sequencing data (GATK and others) and brings file formats into one</span></li>
+          <li><i>Input</i><b>Variant calling · file reading</b><span>Finds variants in raw sequencing data (GATK and others) and normalizes the input formats</span></li>
           <li><i>Load</i><b>MySQL</b><span>Large public datasets split and loaded by chromosome</span></li>
           <li><i>Annotate</i><b>4-stage SQL join</b><span>Attaches public data by position and allele or by variant ID, and computes risk scores</span></li>
-          <li><i>Serve</i><b>FastAPI · screens</b><span>JSON API and screens, deployed with Docker to the company&#39;s production server</span></li>
+          <li><i>Serve</i><b>FastAPI · UI</b><span>JSON API and UI, deployed with Docker to the company&#39;s production server</span></li>
         </ol>
       </div>
       <div class="pgm-arrow" aria-hidden="true"></div>
       <div class="pgm-side">
         <p class="pgm-h">Out</p>
-        <div class="pgm-box out"><b>Report screens</b><span>Risk by disease and trait, supporting papers, drugs and herbal medicines. Internal IPs only</span></div>
+        <div class="pgm-box out"><b>Report pages</b><span>Risk by disease and trait, supporting papers, drugs and herbal medicines. Internal IPs only</span></div>
       </div>
     </div>
-    <figcaption>My part is inside the red frame.</figcaption>
+    <figcaption><span class="k-mine"></span>Red frame = my part</figcaption>
   </figure>
 </div></div>
 
@@ -97,8 +97,8 @@
   <div>
     <dl class="ops">
       <div><dt>Loading</dt><dd>Large public datasets such as dbSNP and 1000 Genomes were split by chromosome and loaded into MySQL a little at a time with pandas. The joins also ran per chromosome table.</dd></div>
-      <div><dt>Deployment</dt><dd>I pushed Docker images to a Harbor registry I set up myself and deployed them to a production server at an IDC. I added a domain and HTTPS (Let's Encrypt) and opened access to internal IPs only. I also set up a Kubernetes test environment with the same registry.</dd></div>
-      <div><dt>API split</dt><dd>I split the screens the server used to render into a JSON API that the frontend reads on its own (2023.09).</dd></div>
+      <div><dt>Deployment</dt><dd>I pushed Docker images to a Harbor registry I set up myself and deployed them to a production server in a data center. I added a domain and HTTPS (Let's Encrypt) and opened access to internal IPs only. I also tried setting up a Kubernetes test environment with the same registry.</dd></div>
+      <div><dt>API split</dt><dd>I split the pages the server used to render into a JSON API that the frontend reads on its own (2023.09).</dd></div>
     </dl>
   </div>
 </div></section>

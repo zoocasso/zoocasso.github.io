@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="A play-record collection server for a community rhythm game. I built and ran the server, database and security with FastAPI, MySQL and Cloudflare, and in 2026 rewrote it with tests and made it public.">
+<meta name="description" content="A play-record collection server for a community rhythm game. I built and ran the server, database and security with FastAPI, MySQL and Cloudflare, and in 2026 rewrote it, added tests, and open-sourced it.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Community rhythm game server — Hyeongju Lee</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -60,7 +60,7 @@
 </div></div>
 
 <section class="sec"><div class="in">
-  <div><h2>Added when I rewrote it as public code</h2><p class="lead">In 2026 I rewrote the server I had run, with tests, and made it public. The four points below were added then; each has tests that CI keeps checking.</p></div>
+  <div><h2>Added when I rewrote it as public code</h2><p class="lead">In 2026 I rewrote the server I had operated, added tests, and open-sourced it. All four were added then, each covered by tests that CI keeps running.</p></div>
   <div class="fix">
     <ul class="fix-list">
       <li><b>Every request answered under load</b><p>Each request holds a DB connection only for the moment it is needed, so a burst of requests does not fail waiting for a connection. A concurrency test keeps checking this in CI.</p></li>

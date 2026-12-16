@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="コミュニティ制作のリズムゲームで、プレイ記録を集めるサーバー。FastAPI・MySQL・Cloudflareでサーバー・DB・セキュリティを作って運用し、2026年にテスト付きで整理し直して公開しました。">
+<meta name="description" content="コミュニティのリズムゲームで、プレイ記録を集めるサーバー。FastAPI・MySQL・Cloudflareでサーバー・DB・セキュリティを作って運用し、2026年にテスト付きで整理し直して公開しました。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>コミュニティ制作リズムゲームのサーバー — イ・ヒョンジュ</title>
+<title>コミュニティのリズムゲーム用サーバー — イ・ヒョンジュ</title>
 <link rel="canonical" href="https://zoocasso.github.io/jp/work/game-server/">
 <meta property="og:url" content="https://zoocasso.github.io/jp/work/game-server/">
 <link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/work/game-server/">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="イ・ヒョンジュ">
-<meta property="og:title" content="コミュニティ制作リズムゲームのサーバー — イ・ヒョンジュ">
-<meta property="og:description" content="コミュニティ制作のリズムゲームで、プレイ記録を集めるサーバー。FastAPI・MySQL・Cloudflareでサーバー・DB・セキュリティを作って運用し、2026年にテスト付きで整理し直して公開しました。">
+<meta property="og:title" content="コミュニティのリズムゲーム用サーバー — イ・ヒョンジュ">
+<meta property="og:description" content="コミュニティのリズムゲームで、プレイ記録を集めるサーバー。FastAPI・MySQL・Cloudflareでサーバー・DB・セキュリティを作って運用し、2026年にテスト付きで整理し直して公開しました。">
 <meta property="og:image" content="https://zoocasso.github.io/img/og-ja-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,9 +37,9 @@
 <span id="main" tabindex="-1" class="anchor-alias"></span>
 
 <header class="w-head">
-  <p class="crumb mono"><a href="/jp/#work">仕事・研究</a> / 06 · コミュニティ制作リズムゲームのサーバー</p>
+  <p class="crumb mono"><a href="/jp/#work">仕事・研究</a> / 06 · コミュニティのリズムゲーム用サーバー</p>
   <h1>更新のたびにアクセスが集中するリズムゲームで、サーバーを担当しました</h1>
-  <p class="what">コミュニティ制作のリズムゲームで、プレイ記録を集めるサーバーです。サーバー・データベース・セキュリティを自ら作り、実際のサービスとして運用しました。</p>
+  <p class="what">コミュニティのリズムゲームで、プレイ記録を集めるサーバーです。サーバー・データベース・セキュリティを自ら作り、実際のサービスとして運用しました。</p>
   <dl class="kv">
     <div><dt>形態</dt><dd>有志2人のサイドプロジェクト</dd></div>
     <div><dt>運用期間</dt><dd>2023.08 – 2024.02</dd></div>
@@ -80,7 +80,7 @@
 </div></div>
 
 <section class="sec"><div class="in">
-  <div><h2>公開コードとして整理し直す際に加えたこと</h2><p class="lead">運用していたサーバーを、2026年にテスト付きで整理し直して公開しました。次の4点はその際に加えたもので、それぞれテストがあり、CIが継続して確認しています。</p></div>
+  <div><h2>公開コードとして整理し直す際に加えたこと</h2><p class="lead">運用していたサーバーを、2026年にテスト付きで整理し直して公開しました。いずれもその際に追加し、それぞれのテストをCIで継続的に確認しています。</p></div>
   <div class="fix">
     <ul class="fix-list">
       <li><b>集中しても、すべてに応答</b><p>リクエストごとのDB接続を本当に必要な間だけ確保するようにし、リクエストが一度に集中しても、接続待ちで失敗しません。同時リクエストのテストをCIで継続して確認しています。</p></li>

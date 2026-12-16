@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Research on rebuilding 3D images from a single lens array photo, sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
+<meta name="description" content="Research on reconstructing 3D images from a single lens array photo, sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lens array 3D imaging research — Hyeongju Lee</title>
 <link rel="canonical" href="https://zoocasso.github.io/en/research/lens-array/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hyeongju Lee">
 <meta property="og:title" content="Lens array 3D imaging research — Hyeongju Lee">
-<meta property="og:description" content="Research on rebuilding 3D images from a single lens array photo, sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
+<meta property="og:description" content="Research on reconstructing 3D images from a single lens array photo, sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
 <meta property="og:image" content="https://zoocasso.github.io/img/og-en-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,12 +39,12 @@
   <div class="in">
     <div>
       <p class="crumb mono"><a href="/en/#work">Work and research</a> / 02 · Lens array 3D imaging research</p>
-      <h1>I rebuild a single lens array photo in 3D, sharper and faster</h1>
-      <p class="what">A lens array camera records a scene from many directions in a single photo. I research ways to make rebuilding a 3D image from that photo sharper and faster.</p>
+      <h1>I reconstruct 3D images from a single lens array photo — sharper and faster</h1>
+      <p class="what">A lens array camera records a scene from many directions in a single photo. I develop methods that make 3D reconstruction from that photo sharper and faster.</p>
       <dl class="kv">
         <div><dt>Affiliation</dt><dd>Master&#39;s program, Kyushu Institute of Technology</dd></div>
         <div><dt>Period</dt><dd>2025.04 – present</dd></div>
-        <div><dt>Papers</dt><dd>4 first-author, international conferences</dd></div>
+        <div><dt>Papers</dt><dd>4 first-author international conference papers</dd></div>
         <div><dt>Award</dt><dd>ICMV 2026 Best Poster Award</dd></div>
       </dl>
     </div>
@@ -52,7 +52,7 @@
       <canvas id="cv" role="img" width="1120" height="1120" aria-label="One photo taken with a lens array camera. The focus moves slowly between the plant in front and the sign behind"></canvas>
       <div class="meter"><span>Near</span><span class="track"><span class="dot" id="dot"></span></span><span>Far</span></div>
       <div class="cvfoot">
-        <p class="cap">Refocusing after the shot, by overlaying the 64 viewpoints in one photo.</p>
+        <p class="cap">64 views from one photo, overlaid to refocus after the shot</p>
         <a class="trylab" href="/en/research/lab/">Refocus it yourself →</a>
       </div>
     </div>
@@ -70,21 +70,22 @@
 </div></section>
 
 <section class="sec rl" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
-  <div><p class="rl-k">01 · Sharper</p><h2>Turning direction information into resolution</h2></div>
+  <div><p class="rl-k">01 · Sharper</p><h2>Turning angular information into spatial resolution</h2></div>
   <div>
-    <p class="body">A lens array camera captures many directions in one shot, so each view (②) has low resolution. I built a method (RIM) that rearranges the pixels one to one, with none dropped or overlapped, turning direction information into resolution. It uses optics calculations only, with no training.</p>
+    <p class="body">A lens array camera captures many directions in one shot, so each view (②) has low resolution. I built a method (RIM) that rearranges the pixels one to one, with none dropped or overlapped, turning angular information into spatial resolution. It uses optics calculations only, with no training.</p>
     <p class="rl-res">On seven public Lytro scenes, it improved both image quality and object detection.</p>
     <figure class="rl-fig"><img src="/img/rim-usaf-panels.webp" alt="A resolution chart shown three ways: the left is smeared, and the proposed method in the middle is close to the reference on the right" data-full><figcaption>Synthetic resolution chart. Left: the small picture from one lens. Middle: a view made with the proposed method. Right: the reference image for the same direction. (Figure from the ICMV 2026 paper)</figcaption></figure>
     <ul class="pp">
       <li><p class="pp-v">ICMV 2026 · Budapest · poster <em>Best Poster Award</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
     </ul>
+    <p class="rl-code">Public code: <a data-goatcounter-click="github-ray-based-inverse-mapping" href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">ray-based-inverse-mapping ↗</a> This method and iRIM (03), published with tests.</p>
   </div>
 </div></section>
 
 <section class="sec rl"><div class="in">
   <div><p class="rl-k">02 · Faster</p><h2>Finding the origin point in one calculation</h2></div>
   <div>
-    <p class="body">In ③, the point the views are overlaid around (the origin point) changes the quality of the 3D image. I first presented a method that moves this point to raise image quality in my undergraduate lab, and refined it in my master&#39;s program. Then I replaced the search for the best point, which repeated the reconstruction many times, with a direct calculation from the camera settings.</p>
+    <p class="body">In ③, the point the views are overlaid around (the origin point) changes the quality of the 3D image. In my undergraduate lab, I first presented a method that moves this point to raise image quality, and refined it in my master&#39;s program. Then I replaced the search for the best point, which repeated the reconstruction many times, with a direct calculation from the camera settings.</p>
     <figure class="rl-fig rl-pair"><div><img src="/img/vcr-fixed.webp" width="640" height="640" alt="Resolution chart reconstructed with a fixed origin point: the small bar groups in the middle are smeared" data-full><p><b>Fixed origin point</b></p></div><div><img src="/img/vcr-proposed.webp" width="640" height="640" alt="Resolution chart reconstructed with the optimized origin point: the same bar groups have clear edges" data-full><p><b>Optimized origin point</b></p></div><figcaption>1951 USAF resolution chart reconstructed from a 9×9 lens array image (ITC-CSCC 2026 paper, Fig. 6 (a) and (d))</figcaption></figure>
     <div class="tries" role="img" aria-label="The previous method reconstructs 81 times, once per candidate point; the proposed method calculates the point and reconstructs once">
       <div class="tr"><span class="tr-l">Previous</span><span class="tr-bar" id="tr81"></span><span class="tr-n">81 reconstructions</span></div>
@@ -116,9 +117,9 @@
 </div></section>
 
 <section class="sec rl" id="next-step"><div class="in">
-  <div><p class="rl-k">In progress · master&#39;s thesis</p><h2>Finding objects and the depth of each in a lens array image</h2><p class="lead">A journal submission is in preparation.</p></div>
+  <div><p class="rl-k">In progress · master&#39;s thesis</p><h2>Detecting objects and estimating each one&#39;s depth in a lens array image</h2><p class="lead">A journal submission is in preparation.</p></div>
   <div>
-    <p class="body">It estimates objects and the depth of each in real time on a desktop GPU, from preprocessed lens array images. Instead of searching again at every focus distance, it finds the objects once and refocuses only inside each box.</p>
+    <p class="body">It detects objects and estimates each one&#39;s depth in real time on a desktop GPU, from preprocessed lens array images. Instead of searching again at every focus distance, it finds the objects once and refocuses only inside each box.</p>
     <figure class="rl-fig rl-gif"><img src="/img/research-refocus-en.gif" alt="In one lens array photo the focus moves from near to far, then a box and a depth value appear on each object" data-full><figcaption>Refocusing within one photo, then a box and a depth for each object. Public data: Stanford Lytro Light Field Archive, occlusions_25 (Raj et al., 2016)</figcaption></figure>
   </div>
 </div></section>

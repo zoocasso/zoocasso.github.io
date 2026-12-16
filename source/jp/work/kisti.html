@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="KISTI発注の公共R&amp;Dプラットフォームで、データの収集・蓄積・提供を専任で担当し、分析モデル3つを自ら開発して運用しました。プロジェクトは後続の本事業契約につながりました。">
+<meta name="description" content="KISTI発注の公共R&amp;Dプラットフォームで、データの収集・蓄積・API提供を専任で担当し、分析モデル3つを自ら開発して運用しました。プロジェクトは後続の本事業契約につながりました。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KISTI発注案件 — イ・ヒョンジュ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -18,12 +18,12 @@
 
 <header class="w-head">
   <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / 05 · KISTI発注案件</p>
-  <h1>公共R&amp;Dプラットフォームのデータを、収集から分析モデルとサービスまで担当しました</h1>
-  <p class="what">KISTI（韓国科学技術情報研究院）が発注した「人工知能を用いた公共R&amp;D価値創出プラットフォーム」（のちのSMART K2C）です。受注側のデータエンジニアとして収集・蓄積・提供を専任で担当し、プロジェクトは後続の本事業契約につながりました。</p>
+  <h1><span class="nw">公共R&amp;D</span><wbr><span class="nw">プラットフォーム</span>のデータを、収集から分析モデルとサービスまで担当しました</h1>
+  <p class="what">KISTI（韓国科学技術情報研究院）が発注した「人工知能を用いた公共R&amp;D価値創出プラットフォーム」（のちのSMART K2C）です。受注側のデータエンジニアとして収集・蓄積・API提供を専任で担当しました。プロジェクトは後続の本事業契約につながりました。</p>
   <dl class="kv">
     <div><dt>所属</dt><dd>Vision Inside · 受託開発</dd></div>
     <div><dt>期間</dt><dd>2022.08 – 2024.11</dd></div>
-    <div><dt>役割</dt><dd>データエンジニア（収集・蓄積・提供を専任）</dd></div>
+    <div><dt>役割</dt><dd>データエンジニア（収集・蓄積・API提供を専任）</dd></div>
     <div><dt>発注</dt><dd>KISTI</dd></div>
   </dl>
 </header>
@@ -44,16 +44,16 @@
           <li><i>蓄積</i><b>中央のMySQL</b><span>形式の異なるデータを一か所に整理</span></li>
           <li><i>分析</i><b>分析モデル3つ</b><span>自ら開発</span>
             <ul class="pgm-chips"><li>研究課題と企業のキーワード連結</li><li>価格帯別の商品クラスタリング</li><li>レビューの品質キーワード · 毎日</li></ul></li>
-          <li><i>提供</i><b>FastAPIサービス · 管理画面</b><span>絞り込み、モデルの順次実行、Excel出力</span></li>
+          <li><i>API提供</i><b>FastAPIサービス · 管理画面</b><span>絞り込み、モデルの順次実行、Excel出力</span></li>
         </ol>
       </div>
       <div class="pgm-arrow" aria-hidden="true"></div>
       <div class="pgm-side">
-        <p class="pgm-h">使う人</p>
-        <div class="pgm-box out"><b>KISTIの研究者</b><span>定例の技術会議で結果を自ら発表</span></div>
+        <p class="pgm-h">利用者</p>
+        <div class="pgm-box out"><b>KISTIの研究者</b><span>定例の技術会議で私が結果を報告</span></div>
       </div>
     </div>
-    <figcaption>会社と発注元の資産のため、画面・コード・データの代わりに構成だけを描いています。赤い枠の中が私の担当部分です。</figcaption>
+    <figcaption><span class="k-mine"></span>赤枠＝私の担当部分 · 画面・コード・データは会社と発注元の資産</figcaption>
   </figure>
 </div></div>
 
@@ -73,7 +73,7 @@
       <div><dt>収集</dt><dd>ショッピングサイトはブロックを避けるため複数台のノートPCに分けてクローリングし、その後、発注元の要望に合わせてAPIでの収集に切り替えました。</dd></div>
       <div><dt>重複の整理</dt><dd>同じ商品が複数のカテゴリに同時に載り、重複していました。Amazonの商品番号（ASIN）が同じものは一つにまとめました。</dd></div>
       <div><dt>プロトタイプのWeb</dt><dd>Java SpringのプロトタイプWebで、DBスキーマ・バックエンド連携・フロントエンドとの接続を担当しました。プロトタイプを社内サーバーに移し、Dockerの実行環境も構築しました。</dd></div>
-      <div><dt>研究者とともに</dt><dd>定例の技術会議で結果を発表し、データの依頼に対応しました。発注元・協業先・社内と要件を整理し、スケジュールを見積もりました。現地での設置・デモ・利用者向け説明、運用マニュアルの作成、納品後の保守まで行いました。</dd></div>
+      <div><dt>研究者とともに</dt><dd>定例の技術会議で結果を発表し、データの依頼に対応しました。発注元・協業先・社内と要件を整理し、スケジュールを見積もりました。現地での設置・デモ・利用者向けの操作研修、運用マニュアルの作成、納品後の保守まで行いました。</dd></div>
     </dl>
   </div>
 </div></section>
@@ -86,7 +86,7 @@
 
 <nav class="next"><div class="in">
   <a href="../research/xr-headset.html">← 前へ<b>XRヘッドセットの映像改善</b></a>
-  <a href="game-server.html" style="text-align:right">次へ →<b>コミュニティ制作リズムゲームのサーバー</b></a>
+  <a href="game-server.html" style="text-align:right">次へ →<b>コミュニティのリズムゲーム用サーバー</b></a>
 </div></nav>
 <div class="draft">v2 試作 · 05 KISTI</div>
 <script src="../../lb.js"></script>

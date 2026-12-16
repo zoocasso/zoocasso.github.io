@@ -42,7 +42,7 @@
   <p class="what">The program captures images with several machine-vision cameras and turns them into datasets for AI training. I inherited code that was hard to maintain, rewrote it from scratch, and made it a single executable that runs from a GUI.</p>
   <dl class="kv">
     <div><dt>Role</dt><dd>Research assistant, Kyutech lab (part-time)</dd></div>
-    <div><dt>Period</dt><dd>2025.04 – now</dd></div>
+    <div><dt>Period</dt><dd>2025.04 – present</dd></div>
     <div><dt>My part</dt><dd>Design · implementation · deployment · handover</dd></div>
     <div><dt>On site</dt><dd>Netherlands · 2026.09 – 10</dd></div>
   </dl>
@@ -60,7 +60,7 @@
       <div class="pgm-arrow" aria-hidden="true"></div>
       <div class="pgm-main">
         <p class="pgm-h mine">The program I built · one executable</p>
-        <div class="pgm-ui"><b>PyQt GUI</b><span>Runs from the screen, no code opened</span></div>
+        <div class="pgm-ui"><b>PyQt GUI</b><span>Runs from the GUI — no need to open the code</span></div>
         <ol class="pgm-steps">
           <li><i>1</i><b>Camera control · capture</b><span>Several cameras under the same settings, through the recommended SDK (PySpin)</span></li>
           <li><i>2</i><b>Measurement · analysis</b><span>Extracts the values needed from each capture</span></li>
@@ -73,7 +73,7 @@
         <div class="pgm-box out"><b>Training dataset</b><span>Sample images paired with reference labels</span></div>
       </div>
     </div>
-    <figcaption>The screens and samples are confidential to the joint research, so only the structure is drawn. My part is inside the red frame.</figcaption>
+    <figcaption><span class="k-mine"></span>Red frame = my part · screens and samples are confidential (joint research)</figcaption>
   </figure>
 </div></div>
 
@@ -90,12 +90,12 @@
 </div></section>
 
 <section class="sec"><div class="in">
-  <div><h2>Before and after</h2><p class="lead">Compared with the code I inherited in April 2025.</p></div>
+  <div><h2>Before and after</h2></div>
   <table class="cmp">
-    <thead><tr><th scope="col"></th><th scope="col">When I took it over</th><th scope="col">After the rebuild</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">When I took it over (2025.04)</th><th scope="col">After the rebuild</th></tr></thead>
     <tbody>
       <tr><th scope="row">Capture</th><td>Only the first frame of a dark video</td><td>High-quality stills at the right brightness, one at a time</td></tr>
-      <tr><th scope="row">Camera control</th><td>A home-made C++ layer</td><td>The recommended SDK (PySpin), several cameras under the same settings</td></tr>
+      <tr><th scope="row">Camera control</th><td>A custom in-house C++ layer</td><td>The recommended SDK (PySpin), several cameras under the same settings</td></tr>
       <tr><th scope="row">Code</th><td>Every fix broke something else</td><td>Capture, measurement and preprocessing in one Python pipeline</td></tr>
       <tr><th scope="row">Users</th><td>A developer had to sit beside every run</td><td>Non-developer researchers run the executable themselves</td></tr>
     </tbody>
@@ -108,7 +108,7 @@
     <div><dt>From scratch</dt><dd>Patching broke something else with every fix, so I rebuilt the structure from the ground up.</dd></div>
     <div><dt>Step by step</dt><dd>Instead of swapping everything at once, I fed the same input to the new and old code, checked that the values matched, and replaced one stage at a time, so results could not change unnoticed.</dd></div>
     <div><dt>Executable</dt><dd>I added a PyQt GUI and packaged it with PyInstaller, so researchers run a single executable without opening the code.</dd></div>
-    <div><dt>Handover</dt><dd>So the project would not stop without me, I handed it to two junior researchers: not just the code, but why it is split the way it is.</dd></div>
+    <div><dt>Handover</dt><dd>So the project would not stop without me, I handed it to the two researchers taking over from me: not just the code, but why it is split the way it is.</dd></div>
   </dl>
 </div></section>
 

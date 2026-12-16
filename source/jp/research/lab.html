@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="レンズアレイカメラで撮った写真1枚で、押した場所に焦点を移してみる実験室。64枚が最もよく重なる距離を探す過程をグラフで示します。">
+<meta name="description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。64枚が最もよく重なる距離を探す過程をグラフで示します。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>実験室 — イ・ヒョンジュ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -18,17 +18,17 @@
 
 <header class="w-head">
   <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / <a href="lens-array.html">レンズアレイ3D映像の研究</a> / 実験室</p>
-  <h1>撮影の後から、押した場所に焦点を移してみてください</h1>
-  <p class="what">レンズアレイカメラで撮った公開写真1枚です。写真を押すと、その位置で64枚が最もよく重なる距離を探し、焦点を移します。</p>
+  <h1>撮影後でも、<span class="nw">クリックした</span>場所に焦点を合わせてみてください</h1>
+  <p class="what">レンズアレイカメラで撮った公開写真1枚です。写真をクリック（タップ）すると、その位置で64枚が最もよく重なる距離を探し、焦点を移します。</p>
 </header>
 
 <div class="lf-band"><div class="in">
   <div class="lf" id="lab">
     <figure class="lf-main">
       <div class="lf-photo">
-        <canvas id="lf-cv" role="img" width="640" height="640" aria-label="レンズアレイの写真。押した場所に焦点が合います"></canvas>
+        <canvas id="lf-cv" role="img" width="640" height="640" aria-label="レンズアレイの写真。クリックした場所に焦点が合います"></canvas>
         <span class="lf-mode" id="lf-mode">64枚を重ねた写真</span>
-        <span class="lf-hint" id="lf-hint">草や標識を押してみてください</span>
+        <span class="lf-hint" id="lf-hint">草や標識をクリックしてみてください</span>
         <span class="lf-ring" id="lf-ring" hidden></span>
       </div>
       <div class="lf-focus">
@@ -37,9 +37,9 @@
         <span>遠く</span>
       </div>
       <div class="lf-curve" id="lf-curve">
-        <div class="lf-plot"><svg id="lf-svg" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true"></svg><span class="lf-empty" aria-hidden="true">写真を押すと、ここにグラフが描かれます</span></div>
-        <p class="lf-curve-h">グラフ：押した場所で64枚がずれる度合い <span>低いほどよく重なる · 横軸は上のバーと同じ</span></p>
-        <p class="lf-curve-t" id="lf-curve-t">写真を押すと、距離を37段階で変えながら重ねてみて、その結果を上に描きます。</p>
+        <div class="lf-plot"><svg id="lf-svg" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true"></svg><span class="lf-empty" aria-hidden="true">写真をクリックすると、ここにグラフが描かれます</span></div>
+        <p class="lf-curve-h">グラフ：クリックした場所で64枚がずれる度合い <span>低いほどよく重なる · 横軸は上のバーと同じ</span></p>
+        <p class="lf-curve-t" id="lf-curve-t">写真をクリックすると、距離を37段階で変えながら重ねてみて、その結果を上に描きます。</p>
       </div>
       <p class="lf-fallback" id="lf-fallback" hidden>このブラウザではWebGLが使えないため、焦点を変えられません。右の64枚はそのまま見られます。</p>
     </figure>
@@ -49,17 +49,17 @@
         <img id="lf-atlas" src="../../img/lytro-views-128.webp" width="1024" height="1024" alt="同じシーンを、8×8の少しずつ違う位置から見た小さな写真64枚">
         <span class="lf-cell" id="lf-cell" hidden></span>
       </div>
-      <p class="lf-tip">小さな写真にマウスを重ねると（スマートフォンでは押すと）、大きな写真の枠にその1枚だけが表示されます。隣の枠に移ると、手前の草が奥の標識より大きく動きます。近いものほど大きく動く、この差が距離を教えてくれます。</p>
+      <p class="lf-tip">小さな写真にマウスを重ねると（スマートフォンではタップすると）、大きな写真の枠にその1枚だけが表示されます。隣の枠に移ると、手前の草が奥の標識より大きく動きます。近いものほど大きく動く、この差が距離を教えてくれます。</p>
     </aside>
   </div>
   <p class="lf-credit">写真：Stanford Lytro Light Field Archive、occlusions_26（Raj ほか, 2016） · 一部を切り出して非商用のデモに使用</p>
 </div></div>
 
 <section class="sec"><div class="in">
-  <div><h2>押すと起きること</h2></div>
+  <div><h2>クリックすると起きること</h2></div>
   <ol class="lf-how">
     <li><b>64枚を少しずつずらして重ねます。</b> ずらした量に合う距離の物体だけがぴったり重なって鮮明になり、ほかはぼけます。近く・遠くのバーが、このずらす量です。</li>
-    <li><b>押した場所の周りで、64枚がどれだけずれているかを測ります。</b> ずらす量を37段階で変えながら測り、グラフに描きます。</li>
+    <li><b>クリックした場所の周りで、64枚がどれだけずれているかを測ります。</b> ずらす量を37段階で変えながら測り、グラフに描きます。</li>
     <li><b>最もずれの小さい距離に焦点を移します。</b> 空や壁のように模様のない場所はグラフが平らになるため、距離を選びません。</li>
   </ol>
 </div></section>
@@ -68,7 +68,7 @@
   <div><h2>私の研究とのつながり</h2></div>
   <ul class="rows">
     <li><a class="k" href="lens-array.html#papers">より鮮明に</a><span class="ar">→</span><span class="v">右の64枚は、1枚の大きさがレンズの数と同じため小さくなります。この解像度を高める方法（RIM）が、ICMV 2026 最優秀ポスター賞の論文です。</span></li>
-    <li><a class="k" href="lens-array.html#next-step">進行中</a><span class="ar">→</span><span class="v">この実験室は、押した1か所の距離だけを求めます。修士論文では、写真の中の物体を先に検出し、物体の枠ごとに焦点を合わせ直して、物体ごとの深度を求めます。</span></li>
+    <li><a class="k" href="lens-array.html#next-step">進行中</a><span class="ar">→</span><span class="v">この実験室は、クリックした1か所の距離だけを求めます。修士論文では、写真の中の物体を先に検出し、物体の枠ごとに焦点を合わせ直して、物体ごとの深度を求めます。</span></li>
   </ul>
 </div></section>
 
@@ -209,7 +209,7 @@ cv.addEventListener('click', (e) => {
   ring.classList.remove('on'); void ring.offsetWidth; ring.classList.add('on');
   const t = focusAt(u, v);
   if (t !== null) go(t);
-  else { hint.textContent = 'ここは模様がなく、距離を求めにくい場所です。草や標識を押してみてください'; hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { hint.hidden = true; }, 2600); }
+  else { hint.textContent = 'ここは模様がなく、距離を求めにくい場所です。草や標識をクリックしてみてください'; hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { hint.hidden = true; }, 2600); }
 });
 let hintT = 0;
 range.addEventListener('input', () => { hint.hidden = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } target = s = toS(+range.value); draw(); });
