@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A service that joins a genome file with four public databases (dbSNP, GWAS Catalog, 1000 Genomes, UniProt) in SQL to show disease risk and the papers behind it. I implemented the pipeline, backend and screens, and deployed it with Docker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genomic variant report — Hyeongju Lee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar">
+  <a class="me" href="../index.html">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="../../work/genomics.html" hreflang="ko" lang="ko" title="한국어">KR</a><a href="../../jp/work/genomics.html" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">Work and research</a> / 07 · Genomic variant report</p>
+  <h1>I implemented a service that links genome files to public research data and shows disease risk with its evidence</h1>
+  <p class="what">The company&#39;s system in a joint project between Kyung Hee University&#39;s College of Korean Medicine and a Canadian bio research lab. Upload a genome file (VCF or chip) and it is matched against four public databases to show risk by disease and trait, the papers behind it, and related drugs and herbal medicines.</p>
+  <dl class="kv">
+    <div><dt>Company</dt><dd>Vision Inside</dd></div>
+    <div><dt>Period</dt><dd>2022.08 – 2023.09</dd></div>
+    <div><dt>Role</dt><dd>Pipeline, backend and screens; technical contact between the Korean and Canadian teams</dd></div>
+    <div><dt>Public code</dt><dd><a href="https://github.com/zoocasso/bio_fastapi" target="_blank" rel="noopener">bio_fastapi ↗</a></dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <figure class="pgm wide even" aria-label="Data flow: a user&#39;s genome file and four public databases go through variant calling, loading, SQL joins and an API to become the report screens">
+    <div class="pgm-grid">
+      <div class="pgm-side">
+        <p class="pgm-h">In</p>
+        <div class="pgm-box other"><b>User genome file</b><span>VCF or chip file, or raw sequencing data (FASTQ)</span></div>
+        <div class="pgm-box other"><b>Four public databases</b><span>dbSNP · GWAS Catalog · 1000 Genomes · UniProt</span></div>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-main">
+        <p class="pgm-h mine">Built by me</p>
+        <ol class="pgm-steps four">
+          <li><i>Input</i><b>Variant calling · file reading</b><span>Finds variants in raw sequencing data (GATK and others) and brings file formats into one</span></li>
+          <li><i>Load</i><b>MySQL</b><span>Large public datasets split and loaded by chromosome</span></li>
+          <li><i>Annotate</i><b>4-stage SQL join</b><span>Attaches public data by position and allele or by variant ID, and computes risk scores</span></li>
+          <li><i>Serve</i><b>FastAPI · screens</b><span>JSON API and screens, deployed with Docker to the company&#39;s production server</span></li>
+        </ol>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-side">
+        <p class="pgm-h">Out</p>
+        <div class="pgm-box out"><b>Report screens</b><span>Risk by disease and trait, supporting papers, drugs and herbal medicines. Internal IPs only</span></div>
+      </div>
+    </div>
+    <figcaption>My part is inside the red frame.</figcaption>
+  </figure>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>The order in which the four databases are joined</h2><p class="lead">Public data is attached to the uploaded variants one source at a time. Each stage writes a table, and the next stage reads it.</p></div>
+  <div>
+    <ol class="chain">
+      <li class="chain-h" aria-hidden="true"><span></span><span>Public data</span><span>Joined on</span><span>Adds</span></li>
+      <li><span class="mono">1</span><b>dbSNP</b><span>Position · allele</span><span>Variant ID (rsID)</span></li>
+      <li><span class="mono">2</span><b>GWAS Catalog</b><span>Variant ID · allele</span><span>Disease or trait, effect size, supporting papers → risk score</span></li>
+      <li><span class="mono">3</span><b>1000 Genomes</b><span>Position · allele</span><span>Frequency in each of 26 populations</span></li>
+      <li><span class="mono">4</span><b>UniProt</b><span>Variant ID · allele</span><span>Gene name, amino acid change</span></li>
+    </ol>
+    <p class="chain-note">The risk score turns the effect size (odds ratio) in GWAS papers into a score by fixed rules, so every score traces back to its papers. It is not a machine-learning prediction. Population frequencies are a comparison with public statistics and do not estimate a person&#39;s ancestry.</p>
+  </div>
+</div></section>
+
+<div class="stage"><div class="in">
+  <p class="stage-h">Service screens (2023 · redrawn)</p>
+  <div class="walk" id="walk">
+    <ol class="walk-list">
+      <li><button type="button" data-i="0" aria-pressed="true"><span class="mono">1</span>Upload</button></li>
+      <li><button type="button" data-i="1" aria-pressed="false"><span class="mono">2</span>Diseases and traits</button></li>
+      <li><button type="button" data-i="2" aria-pressed="false"><span class="mono">3</span>Overview</button></li>
+      <li><button type="button" data-i="3" aria-pressed="false"><span class="mono">4</span>Supporting papers</button></li>
+      <li><button type="button" data-i="4" aria-pressed="false"><span class="mono">5</span>Population frequencies</button></li>
+      <li><button type="button" data-i="5" aria-pressed="false"><span class="mono">6</span>Herbal medicine sources</button></li>
+    </ol>
+    <div class="walk-view">
+      <figure data-i="0" class="on"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="Redrawn upload screen"><div class="rs-up"><b>Upload VCF file</b><span class="rs-file"><span class="rs-btn">Choose file</span><span class="rs-dim">No file chosen</span></span><span class="rs-btn me">Submit</span></div><div class="rs-up"><b>Upload array file</b><span class="rs-file"><span class="rs-btn">Choose file</span><span class="rs-dim">No file chosen</span></span><span class="rs-btn me">Submit</span></div><p class="rs-h">User list</p><div class="rs-users"><span class="rs-chip">SRR062634</span><span class="rs-chip off">Name · removed</span></div></div></div><figcaption><b><span class="mono">1</span> Upload</b>Uploading a VCF or chip file runs the analysis and adds that person to the list below.<a class="rs-orig" href="../../img/s01-upload.png" target="_blank" rel="noopener">Original 2023 screen ↗</a></figcaption></figure>
+      <figure data-i="1"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="Redrawn disease and trait list screen"><div class="rs-search"><span class="rs-k">DISEASE_TRAIT</span><span class="rs-in">Search</span></div><ul class="rs-list"><li>Bone mineral density (hip)</li><li>Lipoprotein-associated phospholipase A2 activity and mass</li><li>C-reactive protein</li><li>Blood pressure</li><li>Endometriosis</li><li>Lentiform nucleus volume</li><li>Life threatening arrhythmia</li><li>IgE grass sensitization</li><li>Airflow obstruction</li><li>Axial length</li><li>Multiple sclerosis</li><li>Smoking behavior</li></ul><p class="rs-pager"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Next</span><span>Last</span></p></div></div><figcaption><b><span class="mono">2</span> Diseases and traits</b>The diseases and traits linked to that person&#39;s variants, with a search box.<a class="rs-orig" href="../../img/s02-list.png" target="_blank" rel="noopener">Original 2023 screen ↗</a></figcaption></figure>
+      <figure data-i="2"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="Redrawn overview screen"><p class="rs-tabs"><b>Overview</b><span>Scientific Detail</span></p><p class="rs-title">Asthma</p><p class="rs-sum">What is asthma? Asthma is a chronic (long-term) lung disease. …</p><p class="rs-h">Risk by variant</p><table class="rs-t mask-cols"><thead><tr><th>SNP</th><th>risk_score · risk_level</th></tr></thead><tbody><tr><td><span class="m">rs20541</span></td><td><span class="rs-mask">Personal result · removed</span></td></tr><tr><td><span class="m">rs3894194</span></td><td><span class="rs-mask">Personal result · removed</span></td></tr><tr><td><span class="m">rs2305479</span></td><td><span class="rs-mask">Personal result · removed</span></td></tr><tr><td><span class="m">rs12123821</span></td><td><span class="rs-mask">Personal result · removed</span></td></tr><tr><td><span class="m">rs4129267</span></td><td><span class="rs-mask">Personal result · removed</span></td></tr></tbody></table><div class="rs-two"><div><p class="rs-h">MedlinePlus</p><ul class="rs-mini"><li>Lung Function Tests</li><li>Spirometry for Asthma: When You Need the Test — and Why</li><li>Inhaled Asthma Medications</li><li>Asthma Management Guidelines and Your Care</li></ul></div><div><p class="rs-h">Related herbal medicines</p><ul class="rs-mini"><li>Farfarae Flos · coltsfoot flower</li><li>Raphani Semen · radish seed</li><li>Ephedrae Herba · ephedra</li><li>Belamcandae Rhizoma · blackberry lily</li><li>Armeniacae Semen · apricot kernel</li></ul></div></div></div></div><figcaption><b><span class="mono">3</span> Overview</b>Description, risk by variant, references, and related herbal medicines and drugs on one screen.<a class="rs-orig" href="../../img/s03-overview.png" target="_blank" rel="noopener">Original 2023 screen ↗</a></figcaption></figure>
+      <figure data-i="3"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="Redrawn supporting-papers screen"><p class="rs-tabs"><span>Overview</span><b>Scientific Detail</b></p><p class="rs-title">Asthma</p><table class="rs-t "><thead><tr><th>SNP</th><th>Amino acid change</th><th>Gene</th><th>Type</th></tr></thead><tbody><tr><td><span class="m">rs20541</span></td><td><span class="m">p.Gln144Arg</span></td><td>IL13</td><td>missense</td></tr><tr><td><span class="m">rs3894194</span></td><td><span class="m">p.Arg18Gln</span></td><td>GSDMA</td><td>missense</td></tr><tr><td><span class="m">rs2305479</span></td><td><span class="m">p.Gly282Arg +3</span></td><td>GSDMB</td><td>missense</td></tr><tr><td><span class="m">rs12123821</span></td><td><span class="m"></span></td><td></td><td>intron</td></tr></tbody></table><p class="rs-h">Supporting papers <span class="rs-dim">PubMed</span></p><table class="rs-t refs"><thead><tr><th>PMID</th><th>Author</th><th>Journal</th><th>Title</th></tr></thead><tbody><tr><td><span class="m">29273806</span></td><td>Demenais F</td><td>Nat Genet</td><td>Multiancestry association study identifies new asthma risk loci …</td></tr><tr><td><span class="m">20860503</span></td><td>Moffatt MF</td><td>N Engl J Med</td><td>A large-scale, consortium-based genomewide association study of asthma.</td></tr><tr><td><span class="m">30929738</span></td><td>Ferreira MAR</td><td>Am J Hum Genet</td><td>Genetic Architectures of Childhood- and Adult-Onset Asthma Are Partly Distinct.</td></tr><tr><td><span class="m">17611496</span></td><td>Moffatt MF</td><td>Nature</td><td>Genetic variants regulating ORMDL3 expression contribute to the risk of childhood asthma.</td></tr></tbody></table></div></div><figcaption><b><span class="mono">4</span> Supporting papers</b>For each variant: the gene, the amino acid change and the papers behind it.<a class="rs-orig" href="../../img/s06-detail-table.png" target="_blank" rel="noopener">Original 2023 screen ↗</a></figcaption></figure>
+      <figure data-i="4"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="Redrawn population frequency screen"><p class="rs-h">1000 Genomes · share by population</p><ul class="rs-pop"><li><span class="m">ACB</span><span class="rs-sp">AFR</span><span class="rs-pn">African Caribbean</span><span class="rs-bar"><i style="width:80%"></i></span><span class="m v">80%</span></li><li><span class="m">ASW</span><span class="rs-sp">AFR</span><span class="rs-pn">African Ancestry SW</span><span class="rs-bar"><i style="width:81%"></i></span><span class="m v">81%</span></li><li><span class="m">BEB</span><span class="rs-sp">SAS</span><span class="rs-pn">Bengali</span><span class="rs-bar"><i style="width:74%"></i></span><span class="m v">74%</span></li><li><span class="m">CDX</span><span class="rs-sp">EAS</span><span class="rs-pn">Dai Chinese</span><span class="rs-bar"><i style="width:59%"></i></span><span class="m v">59%</span></li><li><span class="m">CEU</span><span class="rs-sp">EUR</span><span class="rs-pn">CEPH</span><span class="rs-bar"><i style="width:77%"></i></span><span class="m v">77%</span></li><li><span class="m">CHB</span><span class="rs-sp">EAS</span><span class="rs-pn">Han Chinese</span><span class="rs-bar"><i style="width:67%"></i></span><span class="m v">67%</span></li><li><span class="m">CHS</span><span class="rs-sp">EAS</span><span class="rs-pn">Southern Han Chinese</span><span class="rs-bar"><i style="width:60%"></i></span><span class="m v">60%</span></li><li><span class="m">CLM</span><span class="rs-sp">AMR</span><span class="rs-pn">Colombian</span><span class="rs-bar"><i style="width:69%"></i></span><span class="m v">69%</span></li><li><span class="m">ESN</span><span class="rs-sp">AFR</span><span class="rs-pn">Esan</span><span class="rs-bar"><i style="width:79%"></i></span><span class="m v">79%</span></li><li><span class="m">FIN</span><span class="rs-sp">EUR</span><span class="rs-pn">Finnish</span><span class="rs-bar"><i style="width:66%"></i></span><span class="m v">66%</span></li><li><span class="m">GBR</span><span class="rs-sp">EUR</span><span class="rs-pn">British</span><span class="rs-bar"><i style="width:84%"></i></span><span class="m v">84%</span></li><li><span class="m">GIH</span><span class="rs-sp">SAS</span><span class="rs-pn">Gujarati</span><span class="rs-bar"><i style="width:79%"></i></span><span class="m v">79%</span></li><li><span class="m">GWD</span><span class="rs-sp">AFR</span><span class="rs-pn">Gambian Mandinka</span><span class="rs-bar"><i style="width:80%"></i></span><span class="m v">80%</span></li></ul><p class="rs-pager"><span class="on">1</span><span>2</span><span>Next</span><span>Last</span><em class="rs-dim">First page of 26 populations</em></p></div></div><figcaption><b><span class="mono">5</span> Population frequencies</b>How common the same variant is in each of the 26 populations of 1000 Genomes.<a class="rs-orig" href="../../img/s04-populations.png" target="_blank" rel="noopener">Original 2023 screen ↗</a></figcaption></figure>
+      <figure data-i="5"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="Redrawn herbal medicine sources screen"><p class="rs-title">Farfarae Flos <span class="rs-dim">coltsfoot flower · TKM038</span></p><p class="rs-h">Preclinical studies <span class="rs-dim">OASIS</span></p><table class="rs-t "><thead><tr><th>Target</th><th>Model</th><th>Effect</th></tr></thead><tbody><tr><td>Tuberculosis</td><td><span class="m">in vitro</span> · <i>Mycobacterium tuberculosis</i></td><td>Anti-tubercular activity</td></tr></tbody></table><p class="rs-h">References</p><ol class="rs-refs"><li>Korean Pharmacopoeia, 11th edition</li><li>Taiwan Herbal Pharmacopeia</li><li>Flora of China, 77(1):93-4.</li><li>Illustrated guide to herbal medicine identification · Korea Food and Drug Administration</li><li>Donguibogam</li></ol></div></div><figcaption><b><span class="mono">6</span> Herbal medicine sources</b>Each herbal medicine leads on to its preclinical studies and references.<a class="rs-orig" href="../../img/s05-herb.png" target="_blank" rel="noopener">Original 2023 screen ↗</a></figcaption></figure>
+    </div>
+  </div>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>Building and running it</h2></div>
+  <div>
+    <dl class="ops">
+      <div><dt>Loading</dt><dd>Large public datasets such as dbSNP and 1000 Genomes were split by chromosome and loaded into MySQL a little at a time with pandas. The joins also ran per chromosome table.</dd></div>
+      <div><dt>Deployment</dt><dd>I pushed Docker images to a Harbor registry I set up myself and deployed them to a production server at an IDC. I added a domain and HTTPS (Let's Encrypt) and opened access to internal IPs only. I also set up a Kubernetes test environment with the same registry.</dd></div>
+      <div><dt>API split</dt><dd>I split the screens the server used to render into a JSON API that the frontend reads on its own (2023.09).</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>Stack</h2></div>
+  <div><p class="body">Python · SQL · MySQL · pandas · SQLAlchemy · PyVCF · FastAPI · BWA · samtools · Picard · GATK · <span class="nw">Docker · Harbor</span></p><p class="rl-code">Public code: <a href="https://github.com/zoocasso/bio_fastapi" target="_blank" rel="noopener">bio_fastapi ↗</a> The backend, rewritten with tests in 2026.</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="game-server.html">← Previous<b>Community rhythm game server</b></a>
+  <a href="../index.html#work" style="text-align:right">Contents →<b>Work and research</b></a>
+</div></nav>
+<div class="draft">v2 draft · 07 Genomics</div>
+<script src="../../lb.js"></script>
+<script>
+(function(){
+  var w=document.getElementById('walk'); if(!w) return;
+  var bs=w.querySelectorAll('.walk-list button'), fs=w.querySelectorAll('.walk-view figure');
+  bs.forEach(function(b){ b.addEventListener('click', function(){
+    var i=b.getAttribute('data-i');
+    bs.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false'); });
+    fs.forEach(function(f){ f.classList.toggle('on', f.getAttribute('data-i')===i); });
+  }); });
+})();
+</script>
+</body>
+</html>

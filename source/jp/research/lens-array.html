@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="レンズアレイカメラの写真1枚から、3D映像をより鮮明に、より速く再構成する研究。ICMV 2026 最優秀ポスター賞、国際会議の筆頭著者論文4本。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レンズアレイ3D映像の研究 — イ・ヒョンジュ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar dark">
+  <a class="me" href="../index.html">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="../../research/lens-array.html" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="../../en/research/lens-array.html" hreflang="en" lang="en" title="English">EN</a></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">英文CV ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<div class="rstage">
+  <div class="in">
+    <div>
+      <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / 02 · レンズアレイ3D映像の研究</p>
+      <h1>レンズアレイで撮った写真1枚から、より鮮明に、より速く3D映像を再構成します</h1>
+      <p class="what">レンズアレイカメラは、1枚の写真に複数の方向から見た姿をまとめて記録します。この写真から3D映像を再構成する処理を、より鮮明に、より速くする方法を研究しています。</p>
+      <dl class="kv">
+        <div><dt>所属</dt><dd>九州工業大学大学院 修士課程</dd></div>
+        <div><dt>期間</dt><dd>2025.04 – 現在</dd></div>
+        <div><dt>論文</dt><dd>国際会議 筆頭著者論文4本</dd></div>
+        <div><dt>受賞</dt><dd>ICMV 2026 最優秀ポスター賞</dd></div>
+      </dl>
+    </div>
+    <div>
+      <canvas id="cv" role="img" width="1120" height="1120" aria-label="レンズアレイカメラで撮った写真1枚。焦点が手前の草と奥の標識の間をゆっくり行き来する"></canvas>
+      <div class="meter"><span>近く</span><span class="track"><span class="dot" id="dot"></span></span><span>遠く</span></div>
+      <div class="cvfoot">
+        <p class="cap">撮影した後で焦点を移しています。1枚の写真に収められた64の視点を重ねた結果です。</p>
+        <a class="trylab" href="lab.html">焦点を自分で動かしてみる →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="lf-sec"><div class="in">
+  <h2>1枚の写真に入っているもの</h2>
+  <ol class="lf-steps">
+    <li><div class="lf-img"><img src="../../img/lf-raw-crop.webp" alt="レンズアレイカメラの元画像を拡大したもの。小さな丸い像が密に並んでいる" class="px"></div><p><b>① カメラが撮った元画像</b>レンズごとに、小さな丸い像が一つずつ写ります（拡大）。</p></li>
+    <li><div class="lf-img"><img src="../../img/lf-views-512.webp" alt="同じシーンを少しずつ違う方向から見た写真64枚が、8行8列に並んでいる"></div><p><b>② 方向ごとの写真64枚</b>各レンズの同じ位置を集めると、少しずつ違う方向から見た写真になります。</p></li>
+    <li class="pair"><div class="lf-img two"><figure><img src="../../img/lf-focus-near.webp" alt="手前の草に焦点が合い、奥の標識がぼけた画像"><figcaption>手前に合わせる</figcaption></figure><figure><img src="../../img/lf-focus-far.webp" alt="奥の標識に焦点が合い、手前の草がぼけた画像"><figcaption>奥に合わせる</figcaption></figure></div><p><b>③ 重ねて3Dに再構成</b>64枚を距離に合わせてずらして重ねると、狙った距離に焦点が合います。</p></li>
+  </ol>
+  <p class="lf-note">私の研究は、②と③をより鮮明に、より速くする方法です。図はすべて公開データです：Stanford Lytro Light Field Archive、occlusions_26（Raj ほか, 2016）、一部を切り出して非商用のデモに使用。</p>
+</div></section>
+
+<section class="sec rl" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
+  <div><p class="rl-k">01 · より鮮明に</p><h2>1枚に収められた方向の情報を、解像度に変える</h2></div>
+  <div>
+    <p class="body">レンズアレイカメラは1枚に複数の方向を収める代わりに、方向ごとの写真（②）1枚の解像度が低くなります。画素を捨てたり重ねたりせず1対1で並べ直し、方向の情報を解像度に変える方法（RIM）を作りました。学習は使わず、光学的な計算だけで行います。</p>
+    <p class="rl-res">公開されているLytroの7シーンで、画質と物体検出の性能をともに高めました。</p>
+    <figure class="rl-fig"><img src="../../img/rim-usaf-panels.webp" alt="解像度チャートを3通りで示した図。左はつぶれており、中央の提案手法は右の基準画像に近い" data-full><figcaption>合成した解像度チャート。左：レンズ1つが写した小さな像。中央：提案手法で作った方向ごとの写真。右：同じ方向の基準画像。（ICMV 2026 論文の図）</figcaption></figure>
+    <ul class="pp">
+      <li><p class="pp-v">ICMV 2026 · ブダペスト · ポスター <em>最優秀ポスター賞</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><p class="rl-k">02 · より速く</p><h2>重ねる基準点を、1回の計算で求める</h2></div>
+  <div>
+    <p class="body">③で写真をどの点を基準に重ねるかによって、3D映像の画質が変わります。学部の研究室で、この基準点を動かして画質を高める方法を初めて発表し、修士課程で改良しました。その後、最適な基準点を求めるために再構成を何度も繰り返していた処理を、カメラの設定値から直接計算する方式に変えました。</p>
+    <figure class="rl-fig rl-pair"><div><img src="../../img/vcr-fixed.webp" width="640" height="640" alt="固定した基準点で再生した解像度チャート。中央の小さな線の組がつぶれている" data-full><p><b>固定した基準点</b></p></div><div><img src="../../img/vcr-proposed.webp" width="640" height="640" alt="最適化した基準点で再生した解像度チャート。同じ線の組の境界がはっきりしている" data-full><p><b>最適化した基準点</b></p></div><figcaption>1951 USAF解像度チャートを、9×9のレンズアレイ画像から再生した結果（ITC-CSCC 2026 論文の図6 (a)と(d)）</figcaption></figure>
+    <div class="tries" role="img" aria-label="従来手法は基準点の候補ごとに再構成を81回行い、提案手法は計算で基準点を求めて再構成を1回行う">
+      <div class="tr"><span class="tr-l">従来手法</span><span class="tr-bar" id="tr81"></span><span class="tr-n">再構成81回</span></div>
+      <div class="tr me"><span class="tr-l">提案手法</span><span class="tr-bar"><i></i></span><span class="tr-n">計算後に再構成1回</span></div>
+    </div>
+    <p class="rl-res">再構成を81回から1回に減らしました。論文の実験では、選ばれた基準点と画質は繰り返し方式と同じでした。</p>
+    <ul class="pp">
+      <li><p class="pp-v">ITC-CSCC 2026 · バンコク · 口頭発表</p><p class="pp-t" lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><p class="pp-v">ITC-CSCC 2025 · ソウル · ポスター</p><p class="pp-t" lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><p class="pp-v">Photonics Conference 2024 · 韓国国内 · ポスター（学部の研究室）</p><p class="pp-t ko">原点最適化を用いたボリューム計算再構成の画質向上（韓国語論文）</p></li>
+    </ul>
+    <p class="rl-code">公開コード：<a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a> 二つのITC-CSCC論文の手法を、テスト付きで整理して公開しました。</p>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><p class="rl-k">03 · ほかの写真からも</p><h2>一般的なカメラ複数台の写真を、レンズアレイ画像に</h2></div>
+  <div>
+    <p class="body">メガネなしで見る3次元ディスプレイ（レンズアレイディスプレイ）には、①と同じ形式の画像が必要です。複数の位置から撮った一般的な写真を並べ直し、仮想のレンズアレイ画像を作る方法（iRIM）を作りました。論文では3DCGで作ったシーンで検証し、その後、実際のレンズアレイディスプレイに表示する実験も行いました。</p>
+    <figure class="rl-fig rl-pair">
+      <div><img src="../../img/sai-camera.webp" alt="レンズアレイカメラで撮ったと仮定して作った、方向ごとの写真36枚。端のマスほど暗く欠ける" data-full><p><b>レンズアレイカメラで撮ったと仮定した場合</b>端の方向ほど、暗く欠けます。</p></div>
+      <div><img src="../../img/sai-irim.webp" alt="提案手法で作った、方向ごとの写真36枚。すべてのマスが均等に明るい" data-full><p><b>提案手法（iRIM）で作った場合</b>すべての方向が均等に収まります。</p></div>
+      <figcaption>同じ3DCGシーンの、方向ごとの写真36枚を並べたものです。（ICCAS 2026 論文の図）</figcaption>
+    </figure>
+    <ul class="pp">
+      <li><p class="pp-v">ICCAS 2026 · 札幌 · ポスター</p><p class="pp-t" lang="en">Virtual Lens Array Synthesis from Multi-View Images via iRIM</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl" id="next-step"><div class="in">
+  <div><p class="rl-k">進行中 · 修士論文</p><h2>レンズアレイ画像から、物体と物体ごとの深度を同時に求める</h2><p class="lead">論文誌への投稿を準備しています。</p></div>
+  <div>
+    <p class="body">前処理したレンズアレイ画像から、物体と物体ごとの深度をデスクトップGPUでリアルタイムに推定します。距離ごとに焦点を合わせて何度も探す代わりに、物体を一度だけ検出し、その枠の中だけで焦点を合わせ直します。</p>
+    <figure class="rl-fig rl-gif"><img src="../../img/research-refocus-ja.gif" alt="レンズアレイの写真1枚で、焦点が近くから遠くへ移った後、物体ごとに枠と深度の値が表示される" data-full><figcaption>1枚の写真で焦点を動かした後、物体ごとに枠と深度を表示します。公開データ：Stanford Lytro Light Field Archive、occlusions_25（Raj ほか, 2016）</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>技術</h2></div>
+  <div><p class="body">Python · NumPy · CuPy · PyTorch · OpenCV · MATLAB · Blender</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="../work/hitachi.html">← 前へ<b>日立グループとの共同研究</b></a>
+  <a href="enhancement.html" style="text-align:right">次へ →<b>低照度・霧の画質改善</b></a>
+</div></nav>
+<div class="draft">v2 試作 · 02 レンズアレイの研究</div>
+<script>
+const cv = document.getElementById('cv'), dot = document.getElementById('dot');
+const gl = cv.getContext('webgl', { premultipliedAlpha: false });
+const VS = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
+const FS = `precision highp float; varying vec2 uv; uniform sampler2D t; uniform float s;
+void main(){ vec3 c = vec3(0.); float h = .5 / 128.;
+  for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) {
+    vec2 off = vec2(float(j) - 3.5, float(i) - 3.5) * s / 128.;
+    vec2 q = clamp(uv * .92 + .04 + off, h, 1. - h);
+    c += texture2D(t, (vec2(float(j), float(i)) + q) / 8.).rgb; }
+  gl_FragColor = vec4(c / 64., 1.); }`;
+function sh(type, src){ const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const uS = gl.getUniformLocation(pr, 's');
+const S_NEAR = -0.45, S_FAR = 0.25;        // plant in front (-0.45) … STOP sign (+0.2): something is always sharp
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ready = false, t0 = performance.now();
+function frame(now){
+  // slow sweep near → far → near, 9 s per cycle; holds a moment at each end
+  const ph = ((now - t0) / 9000) % 1, f = still ? .5 : Math.min(1, Math.max(0, .5 - .62 * Math.cos(ph * 2 * Math.PI)));
+  if (ready) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(uS, S_NEAR + (S_FAR - S_NEAR) * f); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  dot.style.left = (f * 100) + '%';
+  if (!still && !document.hidden) requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+const img = new Image();
+img.onload = () => { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  ready = true; requestAnimationFrame(frame); };
+img.src = '../../img/lytro-views-128.webp';
+const t81 = document.getElementById('tr81'); if (t81) t81.innerHTML = '<i></i>'.repeat(81);
+</script>
+<script src="../../lb.js"></script>
+<script>
+// the header is dark while it sits over the dark photo stage, white below it
+(function(){ var b = document.querySelector('.bar'), st = document.querySelector('.rstage');
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){ b.classList.toggle('dark', e[0].isIntersecting); }, { rootMargin: '-62px 0px 0px 0px' }).observe(st); })();
+</script>
+</body>
+</html>

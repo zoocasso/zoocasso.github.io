@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Research on rebuilding 3D images from a single lens array photo, sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens array 3D imaging research — Hyeongju Lee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar dark">
+  <a class="me" href="../index.html">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="../../research/lens-array.html" hreflang="ko" lang="ko" title="한국어">KR</a><a href="../../jp/research/lens-array.html" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<div class="rstage">
+  <div class="in">
+    <div>
+      <p class="crumb mono"><a href="../index.html#work">Work and research</a> / 02 · Lens array 3D imaging research</p>
+      <h1>I rebuild a single lens array photo in 3D, sharper and faster</h1>
+      <p class="what">A lens array camera records a scene from many directions in a single photo. I research ways to make rebuilding a 3D image from that photo sharper and faster.</p>
+      <dl class="kv">
+        <div><dt>Affiliation</dt><dd>Master&#39;s program, Kyushu Institute of Technology</dd></div>
+        <div><dt>Period</dt><dd>2025.04 – present</dd></div>
+        <div><dt>Papers</dt><dd>4 first-author, international conferences</dd></div>
+        <div><dt>Award</dt><dd>ICMV 2026 Best Poster Award</dd></div>
+      </dl>
+    </div>
+    <div>
+      <canvas id="cv" role="img" width="1120" height="1120" aria-label="One photo taken with a lens array camera. The focus moves slowly between the plant in front and the sign behind"></canvas>
+      <div class="meter"><span>Near</span><span class="track"><span class="dot" id="dot"></span></span><span>Far</span></div>
+      <div class="cvfoot">
+        <p class="cap">Refocusing after the shot, by overlaying the 64 viewpoints in one photo.</p>
+        <a class="trylab" href="lab.html">Refocus it yourself →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="lf-sec"><div class="in">
+  <h2>What one photo holds</h2>
+  <ol class="lf-steps">
+    <li><div class="lf-img"><img src="../../img/lf-raw-crop.webp" alt="Close-up of a raw lens array image: rows of small round pictures" class="px"></div><p><b>① The raw image</b>Each lens records one small round picture (enlarged).</p></li>
+    <li><div class="lf-img"><img src="../../img/lf-views-512.webp" alt="64 views of the same scene from slightly different directions, in an 8 by 8 grid"></div><p><b>② 64 views</b>Taking the same spot from every lens gives a view from a slightly different direction.</p></li>
+    <li class="pair"><div class="lf-img two"><figure><img src="../../img/lf-focus-near.webp" alt="The plant in front is sharp and the sign behind is blurred"><figcaption>Focused near</figcaption></figure><figure><img src="../../img/lf-focus-far.webp" alt="The sign behind is sharp and the plant in front is blurred"><figcaption>Focused far</figcaption></figure></div><p><b>③ Overlay to rebuild in 3D</b>Shifting the 64 views for a given distance and overlaying them brings that distance into focus.</p></li>
+  </ol>
+  <p class="lf-note">My research makes ② and ③ sharper and faster. All images are public data: Stanford Lytro Light Field Archive, occlusions_26 (Raj et al., 2016), cropped for non-commercial demonstration.</p>
+</div></section>
+
+<section class="sec rl" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
+  <div><p class="rl-k">01 · Sharper</p><h2>Turning direction information into resolution</h2></div>
+  <div>
+    <p class="body">A lens array camera captures many directions in one shot, so each view (②) has low resolution. I built a method (RIM) that rearranges the pixels one to one, with none dropped or overlapped, turning direction information into resolution. It uses optics calculations only, with no training.</p>
+    <p class="rl-res">On seven public Lytro scenes, it improved both image quality and object detection.</p>
+    <figure class="rl-fig"><img src="../../img/rim-usaf-panels.webp" alt="A resolution chart shown three ways: the left is smeared, and the proposed method in the middle is close to the reference on the right" data-full><figcaption>Synthetic resolution chart. Left: the small picture from one lens. Middle: a view made with the proposed method. Right: the reference image for the same direction. (Figure from the ICMV 2026 paper)</figcaption></figure>
+    <ul class="pp">
+      <li><p class="pp-v">ICMV 2026 · Budapest · poster <em>Best Poster Award</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><p class="rl-k">02 · Faster</p><h2>Finding the origin point in one calculation</h2></div>
+  <div>
+    <p class="body">In ③, the point the views are overlaid around (the origin point) changes the quality of the 3D image. I first presented a method that moves this point to raise image quality in my undergraduate lab, and refined it in my master&#39;s program. Then I replaced the search for the best point, which repeated the reconstruction many times, with a direct calculation from the camera settings.</p>
+    <figure class="rl-fig rl-pair"><div><img src="../../img/vcr-fixed.webp" width="640" height="640" alt="Resolution chart reconstructed with a fixed origin point: the small bar groups in the middle are smeared" data-full><p><b>Fixed origin point</b></p></div><div><img src="../../img/vcr-proposed.webp" width="640" height="640" alt="Resolution chart reconstructed with the optimized origin point: the same bar groups have clear edges" data-full><p><b>Optimized origin point</b></p></div><figcaption>1951 USAF resolution chart reconstructed from a 9×9 lens array image (ITC-CSCC 2026 paper, Fig. 6 (a) and (d))</figcaption></figure>
+    <div class="tries" role="img" aria-label="The previous method reconstructs 81 times, once per candidate point; the proposed method calculates the point and reconstructs once">
+      <div class="tr"><span class="tr-l">Previous</span><span class="tr-bar" id="tr81"></span><span class="tr-n">81 reconstructions</span></div>
+      <div class="tr me"><span class="tr-l">Proposed</span><span class="tr-bar"><i></i></span><span class="tr-n">Calculate, then reconstruct once</span></div>
+    </div>
+    <p class="rl-res">Reconstructions went from 81 to 1. In the paper&#39;s experiments, the chosen point and the image quality matched the iterative method.</p>
+    <ul class="pp">
+      <li><p class="pp-v">ITC-CSCC 2026 · Bangkok · oral</p><p class="pp-t" lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><p class="pp-v">ITC-CSCC 2025 · Seoul · poster</p><p class="pp-t" lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><p class="pp-v">Photonics Conference 2024 · Korea · poster (undergraduate lab)</p><p class="pp-t">Image enhancement of volumetric computational reconstruction using origin point optimization <span class="pp-o">(in Korean)</span></p></li>
+    </ul>
+    <p class="rl-code">Public code: <a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a> The methods of both ITC-CSCC papers, published with tests.</p>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><p class="rl-k">03 · From other photos</p><h2>Turning photos from ordinary cameras into a lens array image</h2></div>
+  <div>
+    <p class="body">A glasses-free 3D display (lens array display) needs images in the same format as ①. I built a method (iRIM) that rearranges ordinary photos taken from several positions into a virtual lens array image. The paper validated it on 3D graphics scenes, and I later ran it on a real lens array display.</p>
+    <figure class="rl-fig rl-pair">
+      <div><img src="../../img/sai-camera.webp" alt="36 views made as if shot with a lens array camera: the cells darken and clip toward the edges" data-full><p><b>As if shot with a lens array camera</b>Views toward the edges darken and clip.</p></div>
+      <div><img src="../../img/sai-irim.webp" alt="36 views made with the proposed method: every cell is evenly bright" data-full><p><b>Made with the proposed method (iRIM)</b>Every direction comes through evenly.</p></div>
+      <figcaption>36 views of the same 3D graphics scene. (Figure from the ICCAS 2026 paper)</figcaption>
+    </figure>
+    <ul class="pp">
+      <li><p class="pp-v">ICCAS 2026 · Sapporo · poster</p><p class="pp-t" lang="en">Virtual Lens Array Synthesis from Multi-View Images via iRIM</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl" id="next-step"><div class="in">
+  <div><p class="rl-k">In progress · master&#39;s thesis</p><h2>Finding objects and the depth of each in a lens array image</h2><p class="lead">A journal submission is in preparation.</p></div>
+  <div>
+    <p class="body">It estimates objects and the depth of each in real time on a desktop GPU, from preprocessed lens array images. Instead of searching again at every focus distance, it finds the objects once and refocuses only inside each box.</p>
+    <figure class="rl-fig rl-gif"><img src="../../img/research-refocus-en.gif" alt="In one lens array photo the focus moves from near to far, then a box and a depth value appear on each object" data-full><figcaption>Refocusing within one photo, then a box and a depth for each object. Public data: Stanford Lytro Light Field Archive, occlusions_25 (Raj et al., 2016)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>Stack</h2></div>
+  <div><p class="body">Python · NumPy · CuPy · PyTorch · OpenCV · MATLAB · Blender</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="../work/hitachi.html">← Previous<b>Joint research with Hitachi</b></a>
+  <a href="enhancement.html" style="text-align:right">Next →<b>Low-light and fog enhancement</b></a>
+</div></nav>
+<div class="draft">v2 draft · 02 Lens array research</div>
+<script>
+const cv = document.getElementById('cv'), dot = document.getElementById('dot');
+const gl = cv.getContext('webgl', { premultipliedAlpha: false });
+const VS = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
+const FS = `precision highp float; varying vec2 uv; uniform sampler2D t; uniform float s;
+void main(){ vec3 c = vec3(0.); float h = .5 / 128.;
+  for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) {
+    vec2 off = vec2(float(j) - 3.5, float(i) - 3.5) * s / 128.;
+    vec2 q = clamp(uv * .92 + .04 + off, h, 1. - h);
+    c += texture2D(t, (vec2(float(j), float(i)) + q) / 8.).rgb; }
+  gl_FragColor = vec4(c / 64., 1.); }`;
+function sh(type, src){ const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const uS = gl.getUniformLocation(pr, 's');
+const S_NEAR = -0.45, S_FAR = 0.25;        // plant in front (-0.45) … STOP sign (+0.2): something is always sharp
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ready = false, t0 = performance.now();
+function frame(now){
+  // slow sweep near → far → near, 9 s per cycle; holds a moment at each end
+  const ph = ((now - t0) / 9000) % 1, f = still ? .5 : Math.min(1, Math.max(0, .5 - .62 * Math.cos(ph * 2 * Math.PI)));
+  if (ready) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(uS, S_NEAR + (S_FAR - S_NEAR) * f); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  dot.style.left = (f * 100) + '%';
+  if (!still && !document.hidden) requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+const img = new Image();
+img.onload = () => { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  ready = true; requestAnimationFrame(frame); };
+img.src = '../../img/lytro-views-128.webp';
+const t81 = document.getElementById('tr81'); if (t81) t81.innerHTML = '<i></i>'.repeat(81);
+</script>
+<script src="../../lb.js"></script>
+<script>
+// the header is dark while it sits over the dark photo stage, white below it
+(function(){ var b = document.querySelector('.bar'), st = document.querySelector('.rstage');
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){ b.classList.toggle('dark', e[0].isIntersecting); }, { rootMargin: '-62px 0px 0px 0px' }).observe(st); })();
+</script>
+</body>
+</html>
