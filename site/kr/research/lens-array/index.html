@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="렌즈 배열 카메라 사진 한 장으로 3D 영상을 더 선명하고 빠르게 다시 만드는 연구. ICMV 2026 최우수 포스터상, 국제학회 1저자 논문 4편.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>렌즈 배열 3D 영상 연구 — 이형주</title>
+<link rel="canonical" href="https://zoocasso.github.io/kr/research/lens-array/">
+<meta property="og:url" content="https://zoocasso.github.io/kr/research/lens-array/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/lens-array/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/lens-array/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/lens-array/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이형주">
+<meta property="og:title" content="렌즈 배열 3D 영상 연구 — 이형주">
+<meta property="og:description" content="렌즈 배열 카메라 사진 한 장으로 3D 영상을 더 선명하고 빠르게 다시 만드는 연구. ICMV 2026 최우수 포스터상, 국제학회 1저자 논문 4편.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ko-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="bar dark">
+  <a class="me" href="/kr/">이형주</a>
+  <nav><span class="langs" role="group" aria-label="언어"><span aria-current="true" lang="ko" title="한국어">KR</span><a href="/jp/research/lens-array/" hreflang="ja" lang="ja" title="日本語">JP</a><a href="/en/research/lens-array/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_Resume_KR" class="cv" href="/files/HyeongjuLee_Resume_KR.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<div class="rstage">
+  <div class="in">
+    <div>
+      <p class="crumb mono"><a href="/kr/#work">작업·연구</a> / 02 · 렌즈 배열 3D 영상 연구</p>
+      <h1>렌즈 배열로 찍은 사진 한 장을, 더 선명하고 빠르게 3D로 다시 만듭니다</h1>
+      <p class="what">렌즈 배열 카메라는 사진 한 장에 여러 방향에서 본 모습을 함께 담습니다. 이 사진으로 3D 영상을 다시 만드는 과정을 더 선명하게, 더 빠르게 하는 방법을 연구합니다.</p>
+      <dl class="kv">
+        <div><dt>소속</dt><dd>규슈공업대학교 대학원 석사과정</dd></div>
+        <div><dt>기간</dt><dd>2025.04 – 현재</dd></div>
+        <div><dt>논문</dt><dd>국제학회 1저자 4편</dd></div>
+        <div><dt>수상</dt><dd>ICMV 2026 최우수 포스터상</dd></div>
+      </dl>
+    </div>
+    <div>
+      <canvas id="cv" role="img" width="1120" height="1120" aria-label="렌즈 배열 카메라로 찍은 사진 한 장. 초점이 앞의 풀과 뒤의 표지판 사이를 천천히 오간다"></canvas>
+      <div class="meter"><span>가까이</span><span class="track"><span class="dot" id="dot"></span></span><span>멀리</span></div>
+      <div class="cvfoot">
+        <p class="cap">찍은 뒤에 초점을 옮기고 있습니다. 사진 한 장에 담긴 64개 시점을 겹친 결과입니다.</p>
+        <a class="trylab" href="/kr/research/lab/">직접 초점 옮겨 보기 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="lf-sec"><div class="in">
+  <h2>사진 한 장에 든 것</h2>
+  <ol class="lf-steps">
+    <li><div class="lf-img"><img src="/img/lf-raw-crop.webp" alt="렌즈 배열 카메라 원본을 확대한 모습. 작은 둥근 그림이 촘촘히 늘어서 있다" class="px"></div><p><b>① 카메라가 찍은 원본</b>렌즈마다 작은 둥근 그림이 하나씩 찍힙니다 (확대).</p></li>
+    <li><div class="lf-img"><img src="/img/lf-views-512.webp" alt="같은 장면을 조금씩 다른 방향에서 본 사진 64장이 8줄 8칸으로 늘어서 있다"></div><p><b>② 방향별 사진 64장</b>각 렌즈에서 같은 자리를 모으면, 조금씩 다른 방향에서 본 사진이 됩니다.</p></li>
+    <li class="pair"><div class="lf-img two"><figure><img src="/img/lf-focus-near.webp" alt="앞의 풀에 초점이 맞고 뒤의 표지판은 흐린 영상"><figcaption>앞에 맞춤</figcaption></figure><figure><img src="/img/lf-focus-far.webp" alt="뒤의 표지판에 초점이 맞고 앞의 풀은 흐린 영상"><figcaption>뒤에 맞춤</figcaption></figure></div><p><b>③ 겹쳐서 3D로 다시 만들기</b>64장을 거리에 맞춰 밀어 겹치면, 원하는 거리에 초점이 맞습니다.</p></li>
+  </ol>
+  <p class="lf-note">제 연구는 ②와 ③을 더 선명하게, 더 빠르게 만드는 방법입니다. 그림은 모두 공개 데이터입니다: Stanford Lytro Light Field Archive, occlusions_26 (Raj 외, 2016), 일부만 잘라 비상업적 시연에 사용.</p>
+</div></section>
+
+<section class="sec rl" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
+  <div><p class="rl-k">01 · 더 선명하게</p><h2>한 장에 담긴 방향 정보를 해상도로 바꾸기</h2></div>
+  <div>
+    <p class="body">렌즈 배열 카메라는 한 장에 여러 방향을 담는 대신, 방향별 사진(②) 한 장의 해상도가 낮습니다. 화소를 버리거나 겹치지 않게 1:1로 다시 배치해, 방향 정보를 해상도로 바꾸는 방법(RIM)을 만들었습니다. 학습 없이 광학 계산만 씁니다.</p>
+    <p class="rl-res">공개 Lytro 영상 7개 장면에서 화질과 물체 검출 성능을 함께 높였습니다.</p>
+    <figure class="rl-fig"><img src="/img/rim-usaf-panels.webp" alt="해상도 차트를 세 가지로 보여 주는 그림. 왼쪽은 뭉개져 있고, 가운데 제안 방식은 오른쪽 기준 영상에 가깝다" data-full><figcaption>합성 해상도 차트. 왼쪽: 렌즈 하나가 찍은 작은 그림. 가운데: 제안 방식으로 만든 방향별 사진. 오른쪽: 같은 방향의 기준 영상. (ICMV 2026 논문 그림)</figcaption></figure>
+    <ul class="pp">
+      <li><p class="pp-v">ICMV 2026 · 부다페스트 · 포스터 <em>최우수 포스터상</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><p class="rl-k">02 · 더 빠르게</p><h2>겹치는 기준점을 계산 한 번으로 찾기</h2></div>
+  <div>
+    <p class="body">③에서 사진들을 어느 점을 기준으로 겹치느냐에 따라 3D 영상의 화질이 달라집니다. 학부 연구실에서 이 기준점을 옮겨 화질을 높이는 방법을 처음 발표했고, 석사과정에서 다듬었습니다. 그다음, 가장 좋은 기준점을 찾으려고 재구성을 여러 번 반복하던 과정을 카메라 설정값으로 바로 계산하는 방식으로 바꿨습니다.</p>
+    <figure class="rl-fig rl-pair"><div><img src="/img/vcr-fixed.webp" width="640" height="640" alt="고정 기준점으로 재생한 해상도 차트. 가운데 작은 막대 묶음이 뭉개져 있다" data-full><p><b>고정 기준점</b></p></div><div><img src="/img/vcr-proposed.webp" width="640" height="640" alt="최적화한 기준점으로 재생한 해상도 차트. 같은 막대 묶음의 경계가 또렷하다" data-full><p><b>최적화한 기준점</b></p></div><figcaption>1951 USAF 해상도 차트를 9×9 렌즈 배열 영상으로 재생한 결과 (ITC-CSCC 2026 논문 그림 6의 (a)와 (d))</figcaption></figure>
+    <div class="tries" role="img" aria-label="기존 방식은 기준점 후보마다 재구성을 81번 하고, 제안 방식은 계산으로 기준점을 구해 재구성을 1번 한다">
+      <div class="tr"><span class="tr-l">기존 방식</span><span class="tr-bar" id="tr81"></span><span class="tr-n">재구성 81번</span></div>
+      <div class="tr me"><span class="tr-l">제안 방식</span><span class="tr-bar"><i></i></span><span class="tr-n">계산 후 재구성 1번</span></div>
+    </div>
+    <p class="rl-res">재구성을 81번에서 1번으로 줄였고, 논문 실험에서 고른 기준점과 화질은 반복 방식과 같았습니다.</p>
+    <ul class="pp">
+      <li><p class="pp-v">ITC-CSCC 2026 · 방콕 · 구두 발표</p><p class="pp-t" lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><p class="pp-v">ITC-CSCC 2025 · 서울 · 포스터</p><p class="pp-t" lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><p class="pp-v">Photonics Conference 2024 · 국내 · 포스터 (학부 연구실)</p><p class="pp-t ko">원점 최적화를 이용한 체적 컴퓨터 재생의 이미지 향상</p></li>
+    </ul>
+    <p class="rl-code">공개 코드: <a data-goatcounter-click="github-origin-point-optimization-vcr" href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a> 두 ITC-CSCC 논문의 방법을 테스트와 함께 정리해 공개했습니다.</p>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><p class="rl-k">03 · 다른 사진에서도</p><h2>일반 카메라 여러 대의 사진을 렌즈 배열 영상으로</h2></div>
+  <div>
+    <p class="body">안경 없이 보는 3차원 디스플레이(렌즈 배열 디스플레이)에는 ①과 같은 형식의 영상이 필요합니다. 여러 위치에서 찍은 일반 사진들을 다시 배치해, 가상의 렌즈 배열 영상을 만드는 방법(iRIM)을 만들었습니다. 논문은 3D 그래픽으로 만든 장면으로 검증했고, 그 뒤 실제 렌즈 배열 디스플레이에 띄우는 실험도 했습니다.</p>
+    <figure class="rl-fig rl-pair">
+      <div><img src="/img/sai-camera.webp" alt="렌즈 배열 카메라로 찍었다고 가정하고 만든 방향별 사진 36장. 가장자리 칸으로 갈수록 어둡게 잘린다" data-full><p><b>렌즈 배열 카메라로 찍었다고 가정한 경우</b>가장자리 방향일수록 어둡게 잘립니다.</p></div>
+      <div><img src="/img/sai-irim.webp" alt="제안 방식으로 만든 방향별 사진 36장. 모든 칸이 고르게 밝다" data-full><p><b>제안 방식(iRIM)으로 만든 경우</b>모든 방향이 고르게 담깁니다.</p></div>
+      <figcaption>같은 3D 그래픽 장면의 방향별 사진 36장을 늘어놓은 것입니다. (ICCAS 2026 논문 그림)</figcaption>
+    </figure>
+    <ul class="pp">
+      <li><p class="pp-v">ICCAS 2026 · 삿포로 · 포스터</p><p class="pp-t" lang="en">Virtual Lens Array Synthesis from Multi-View Images via iRIM</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl" id="next-step"><div class="in">
+  <div><p class="rl-k">진행 중 · 석사 학위논문</p><h2>렌즈 배열 영상에서 물체와 물체별 깊이를 함께 찾기</h2><p class="lead">저널 투고를 준비하고 있습니다.</p></div>
+  <div>
+    <p class="body">전처리된 렌즈 배열 영상에서 물체와 물체별 깊이를 데스크톱 GPU로 실시간 추정합니다. 거리마다 초점을 맞춰 가며 여러 번 찾는 대신 물체를 한 번만 찾고, 그 상자 안에서만 초점을 다시 맞춥니다.</p>
+    <figure class="rl-fig rl-gif"><img src="/img/research-refocus-ko.gif" alt="렌즈 배열 사진 한 장에서 초점이 가까운 곳에서 먼 곳으로 옮겨 간 뒤, 물체마다 상자와 깊이 값이 표시된다" data-full><figcaption>사진 한 장에서 초점을 옮겨 본 뒤, 물체마다 상자와 깊이를 표시합니다. 공개 데이터: Stanford Lytro Light Field Archive, occlusions_25 (Raj 외, 2016)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>기술</h2></div>
+  <div><p class="body">Python · NumPy · CuPy · PyTorch · OpenCV · MATLAB · Blender</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/kr/work/hitachi/">← 이전<b>히타치 공동연구</b></a>
+  <a href="/kr/research/enhancement/" style="text-align:right">다음 →<b>저조도·안개 화질 개선</b></a>
+</div></nav>
+<script>
+const cv = document.getElementById('cv'), dot = document.getElementById('dot');
+const gl = cv.getContext('webgl', { premultipliedAlpha: false });
+const VS = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
+const FS = `precision highp float; varying vec2 uv; uniform sampler2D t; uniform float s;
+void main(){ vec3 c = vec3(0.); float h = .5 / 128.;
+  for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) {
+    vec2 off = vec2(float(j) - 3.5, float(i) - 3.5) * s / 128.;
+    vec2 q = clamp(uv * .92 + .04 + off, h, 1. - h);
+    c += texture2D(t, (vec2(float(j), float(i)) + q) / 8.).rgb; }
+  gl_FragColor = vec4(c / 64., 1.); }`;
+function sh(type, src){ const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const uS = gl.getUniformLocation(pr, 's');
+const S_NEAR = -0.45, S_FAR = 0.25;        // plant in front (-0.45) … STOP sign (+0.2): something is always sharp
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ready = false, t0 = performance.now();
+function frame(now){
+  // slow sweep near → far → near, 9 s per cycle; holds a moment at each end
+  const ph = ((now - t0) / 9000) % 1, f = still ? .5 : Math.min(1, Math.max(0, .5 - .62 * Math.cos(ph * 2 * Math.PI)));
+  if (ready) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(uS, S_NEAR + (S_FAR - S_NEAR) * f); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  dot.style.left = (f * 100) + '%';
+  if (!still && !document.hidden) requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+const img = new Image();
+img.onload = () => { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  ready = true; requestAnimationFrame(frame); };
+img.src = '/img/lytro-views-128.webp';
+const t81 = document.getElementById('tr81'); if (t81) t81.innerHTML = '<i></i>'.repeat(81);
+</script>
+<script src="/assets/lb.js"></script>
+<script>
+// the header is dark while it sits over the dark photo stage, white below it
+(function(){ var b = document.querySelector('.bar'), st = document.querySelector('.rstage');
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){ b.classList.toggle('dark', e[0].isIntersecting); }, { rootMargin: '-62px 0px 0px 0px' }).observe(st); })();
+</script>
+</body>
+</html>

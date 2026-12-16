@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="어둡거나 안개 낀 영상을 또렷하게 만드는 방법을 대학원에서 처음부터 직접 개발하고 있습니다. 공개 사진에 적용한 결과를 원본과 비교해 볼 수 있습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저조도·안개 화질 개선 — 이형주</title>
+<link rel="canonical" href="https://zoocasso.github.io/kr/research/enhancement/">
+<meta property="og:url" content="https://zoocasso.github.io/kr/research/enhancement/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/enhancement/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/enhancement/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/enhancement/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이형주">
+<meta property="og:title" content="저조도·안개 화질 개선 — 이형주">
+<meta property="og:description" content="어둡거나 안개 낀 영상을 또렷하게 만드는 방법을 대학원에서 처음부터 직접 개발하고 있습니다. 공개 사진에 적용한 결과를 원본과 비교해 볼 수 있습니다.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ko-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="bar">
+  <a class="me" href="/kr/">이형주</a>
+  <nav><span class="langs" role="group" aria-label="언어"><span aria-current="true" lang="ko" title="한국어">KR</span><a href="/jp/research/enhancement/" hreflang="ja" lang="ja" title="日本語">JP</a><a href="/en/research/enhancement/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_Resume_KR" class="cv" href="/files/HyeongjuLee_Resume_KR.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head">
+  <p class="crumb mono"><a href="/kr/#work">작업·연구</a> / 03 · 저조도·안개 화질 개선</p>
+  <h1>어둡거나 안개 낀 영상을 또렷하게 만드는 방법을, 대학원에서 처음부터 직접 개발하고 있습니다</h1>
+  <p class="what">발표된 방법을 가져다 쓰는 것이 아니라, 화질을 높이는 방법 자체를 새로 만드는 연구입니다. 여기에는 공개 사진에 적용한 결과만 싣습니다.</p>
+  <dl class="kv">
+    <div><dt>소속</dt><dd>규슈공업대학교 대학원</dd></div>
+    <div><dt>기간</dt><dd>2025.04 – 현재</dd></div>
+    <div><dt>맡은 일</dt><dd>방법 개발 · 구현</dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <p class="stage-h">공개 사진에 적용한 결과</p>
+  <div class="ba-pair">
+    <figure class="ba">
+      <div class="ba-box" style="--x:50%">
+        <img class="ba-out" src="/img/enh-fog-out.webp" alt="같은 사진을 처리해 동상과 나무가 또렷해진 결과">
+        <img class="ba-in" src="/img/enh-fog-in.webp" alt="안개 낀 공원 사진">
+        <span class="ba-l">원본</span><span class="ba-r">결과</span>
+        <i class="ba-line" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="50" aria-label="안개: 원본과 결과를 나누는 위치">
+      </div>
+      <figcaption><b>안개</b>O-HAZE (Ancuti et al., CVPRW 2018)</figcaption>
+    </figure>
+    <figure class="ba">
+      <div class="ba-box" style="--x:50%">
+        <img class="ba-out" src="/img/enh-dark-out.webp" alt="같은 사진을 처리해 사람과 장비가 보이는 결과">
+        <img class="ba-in" src="/img/enh-dark-in.webp" alt="거의 검게 보이는 어두운 실내 사진">
+        <span class="ba-l">원본</span><span class="ba-r">결과</span>
+        <i class="ba-line" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="50" aria-label="어둠: 원본과 결과를 나누는 위치">
+      </div>
+      <figcaption><b>어둠</b>SI-HDR (Hanji et al., SIGGRAPH 2022, CC BY 4.0)</figcaption>
+    </figure>
+  </div>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>학부 때 XR 작업과 다른 점</h2><p class="lead">주제는 같은 안개·저조도지만, 하는 일이 다릅니다.</p></div>
+  <div>
+    <table class="cmp vs">
+      <thead><tr><th scope="col"></th><th scope="col">학부 · 2024 · <a href="/kr/research/xr-headset/">XR 헤드셋</a></th><th scope="col">대학원 · 2025 – 현재</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">방법</th><td>발표된 방법을 가져다 씀</td><td>처음부터 직접 만듦</td></tr>
+        <tr><th scope="row">집중한 것</th><td>헤드셋 안에서 실시간으로 돌리기</td><td>결과 화질</td></tr>
+        <tr><th scope="row">맡은 일</th><td>C++로 옮겨 기기에 올리고 무대에서 시연</td><td>방법을 만들고 구현해 결과를 검증</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/kr/research/lens-array/">← 이전<b>렌즈 배열 3D 영상 연구</b></a>
+  <a href="/kr/research/xr-headset/" style="text-align:right">다음 →<b>XR 헤드셋 영상 개선</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+<script>
+document.querySelectorAll('.ba-box').forEach(function(b){
+  var r=b.querySelector('input');
+  r.addEventListener('input', function(){ b.style.setProperty('--x', r.value + '%'); });
+});
+</script>
+</body>
+</html>

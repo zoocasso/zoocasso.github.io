@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="논문 속 안개·저조도 개선 방법을 XR 헤드셋 안에서 실시간으로 돌아가는 앱으로 만들어, 2024 XR 디바이스 콘텐츠 메이커톤 본선에서 시연했습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR 헤드셋 영상 개선 — 이형주</title>
+<link rel="canonical" href="https://zoocasso.github.io/kr/research/xr-headset/">
+<meta property="og:url" content="https://zoocasso.github.io/kr/research/xr-headset/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/xr-headset/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/xr-headset/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/xr-headset/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이형주">
+<meta property="og:title" content="XR 헤드셋 영상 개선 — 이형주">
+<meta property="og:description" content="논문 속 안개·저조도 개선 방법을 XR 헤드셋 안에서 실시간으로 돌아가는 앱으로 만들어, 2024 XR 디바이스 콘텐츠 메이커톤 본선에서 시연했습니다.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ko-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="bar">
+  <a class="me" href="/kr/">이형주</a>
+  <nav><span class="langs" role="group" aria-label="언어"><span aria-current="true" lang="ko" title="한국어">KR</span><a href="/jp/research/xr-headset/" hreflang="ja" lang="ja" title="日本語">JP</a><a href="/en/research/xr-headset/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_Resume_KR" class="cv" href="/files/HyeongjuLee_Resume_KR.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head">
+  <p class="crumb mono"><a href="/kr/#work">작업·연구</a> / 04 · XR 헤드셋 영상 개선</p>
+  <h1>논문 속 안개·저조도 개선 방법을, XR 헤드셋 안에서 돌아가는 앱으로 만들었습니다</h1>
+  <p class="what">헤드셋 카메라 영상을 헤드셋 안에서 실시간으로 처리해 바로 화면에 띄웁니다. 메이커톤 본선 무대에서 헤드셋을 쓰고 직접 시연했습니다.</p>
+  <dl class="kv">
+    <div><dt>소속</dt><dd>학부 연구실 · 팀 3DOS</dd></div>
+    <div><dt>행사</dt><dd>2024 XR 디바이스 콘텐츠 메이커톤 본선</dd></div>
+    <div><dt>발표</dt><dd>2024.11.22 · 판교</dd></div>
+    <div><dt>맡은 일</dt><dd>개발 · 발표 · 무대 시연 전담</dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <figure class="dev" aria-label="헤드셋 안의 처리 구조: 카메라 영상을 Unity 앱이 받아 C++ 플러그인에서 안개 제거나 저조도 복원을 하고, 양쪽 눈 화면에 띄운다">
+    <div class="dev-box">
+      <p class="dev-tag">XR 헤드셋 (Metalens 2) 안</p>
+      <div class="dev-row">
+        <div class="dev-n hw"><b>헤드셋 카메라</b><span>기기에 달린 카메라만</span></div>
+        <span class="dev-ar" aria-hidden="true">→</span>
+        <div class="dev-n mine"><b>Unity 앱</b><span>IL2CPP 빌드. 프레임마다 플러그인을 부르고, 버튼으로 보정을 켜고 끔</span></div>
+        <span class="dev-ar two" aria-hidden="true">⇄</span>
+        <div class="dev-n mine wide"><b>C++ / OpenCV 플러그인</b><span>Android arm64용 .so</span>
+          <ul class="dev-chips"><li>안개 제거<small>Fourier peplography</small></li><li>저조도 복원<small>photon counting</small></li></ul>
+        </div>
+        <span class="dev-ar" aria-hidden="true">→</span>
+        <div class="dev-n hw out"><img src="/img/xr-09-stereo-view-chair.webp" alt="헤드셋 화면을 녹화한 모습. 같은 장면이 양쪽 눈 화면에 하나씩 나온다" data-full><b>양쪽 눈 화면</b><span>헤드셋 화면 녹화</span></div>
+      </div>
+    </div>
+    <figcaption><span class="k-mine"></span>빨간 틀 = 제가 만든 부분.</figcaption>
+  </figure>
+  <figure class="xr-demo">
+    <img src="/img/xr-demo.webp" width="720" height="559" loading="lazy" alt="헤드셋 안에서 녹화한 화면. 손으로 앱 버튼을 누르자 어두운 방이 거칠지만 보이는 영상으로 바뀌고, 이어서 안개 낀 수조가 더 또렷해진다" data-full>
+    <figcaption><b>헤드셋 안에서 실시간으로 돌아가는 모습</b>헤드셋을 쓴 채 녹화한 화면(왼쪽 눈)입니다. 손으로 앱 버튼을 눌러 어두운 방에서 저조도 복원을, 안개 낀 수조에서 안개 제거를 켭니다. 짧은 행사 기간 안에 헤드셋 안에서 도는 실시간 처리까지 만들었습니다.</figcaption>
+  </figure>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>기기에 올린 과정</h2><p class="lead">팀 3DOS에는 학부 연구실 다섯 명이 등록했고, 개발은 처음부터 끝까지 제가 혼자 했습니다.</p></div>
+  <div class="port">
+    <ol class="port-steps">
+      <li><b>C++로 다시 구현</b>두 방법을 OpenCV 기반 C++ 코드로 새로 짰습니다.</li>
+      <li><b>헤드셋용으로 빌드</b>Android arm64-v8a 네이티브 라이브러리(.so)로 만들었습니다.</li>
+      <li><b>Unity 앱에 연결</b>IL2CPP로 빌드한 앱이 카메라 프레임마다 플러그인을 불러 처리하고, 결과를 헤드셋 화면에 띄웁니다.</li>
+      <li><b>본선 무대 시연</b>헤드셋을 쓴 채 버튼으로 두 보정을 켜고 끄며 시연했습니다.</li>
+    </ol>
+    <figure class="port-photo"><img src="/img/xr-on-stage.webp" alt="본선 무대에서 발표 제목 화면 앞에 서서 발표하는 모습" data-full><figcaption>본선 무대, 판교 메타버스 허브</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>이어지는 연구</h2></div>
+  <div><p class="body">대학원에서는 같은 안개·저조도 주제를, 발표된 방법을 옮기는 대신 방법 자체를 처음부터 만드는 연구로 이어 가고 있습니다. <a class="inl" href="/kr/research/enhancement/">저조도·안개 화질 개선 →</a></p></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>기술 · 자료</h2></div>
+  <div><p class="body">C++ · OpenCV · Android 네이티브 플러그인(arm64) · Unity(IL2CPP) · Metalens 2</p><p class="rl-code">헤드셋 녹화 화면과 발표자료: <a data-goatcounter-click="github-realtime-vision-xr-device" href="https://github.com/zoocasso/realtime-vision-xr-device" target="_blank" rel="noopener">realtime-vision-xr-device ↗</a></p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/kr/research/enhancement/">← 이전<b>저조도·안개 화질 개선</b></a>
+  <a href="/kr/work/kisti/" style="text-align:right">다음 →<b>KISTI 발주 과제</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+</body>
+</html>

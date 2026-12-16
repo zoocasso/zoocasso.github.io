@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이형주 · Hyeongju Lee · イ・ヒョンジュ</title>
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/">
+<script>
+(function () {
+  var langs = navigator.languages || [navigator.language || ''], to = '/en/';
+  for (var i = 0; i < langs.length; i++) {
+    var l = (langs[i] || '').toLowerCase();
+    if (l.indexOf('ko') === 0) { to = '/kr/'; break; }
+    if (l.indexOf('ja') === 0) { to = '/jp/'; break; }
+    if (l.indexOf('en') === 0) { to = '/en/'; break; }
+  }
+  location.replace(to + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/kr/"></noscript>
+<style>body{margin:0;padding:48px 16px;font:16px/1.8 system-ui,sans-serif;color:#0F0F0F;background:#FFFFFF}a{color:#A4243B;margin-right:20px}</style>
+</head>
+<body>
+<p><a href="/kr/" lang="ko">한국어</a><a href="/en/" lang="en">English</a><a href="/jp/" lang="ja">日本語</a></p>
+</body>
+</html>

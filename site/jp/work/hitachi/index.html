@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="研究員が開発者なしで動かせるデータセット作成プログラムを新たに作り、2026年9〜10月にオランダの現地に導入しました。日立グループの担当者が自らデータを作成しました。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日立グループとの共同研究 — イ・ヒョンジュ</title>
+<link rel="canonical" href="https://zoocasso.github.io/jp/work/hitachi/">
+<meta property="og:url" content="https://zoocasso.github.io/jp/work/hitachi/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/work/hitachi/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/work/hitachi/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/work/hitachi/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="イ・ヒョンジュ">
+<meta property="og:title" content="日立グループとの共同研究 — イ・ヒョンジュ">
+<meta property="og:description" content="研究員が開発者なしで動かせるデータセット作成プログラムを新たに作り、2026年9〜10月にオランダの現地に導入しました。日立グループの担当者が自らデータを作成しました。">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ja-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar">
+  <a class="me" href="/jp/">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="/kr/work/hitachi/" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="/en/work/hitachi/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_CV_EN" class="cv" href="/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">英文CV ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head">
+  <p class="crumb mono"><a href="/jp/#work">仕事・研究</a> / 01 · 日立グループとの共同研究</p>
+  <h1>研究員が開発者なしで動かせるデータセット作成プログラムを新たに作り、オランダの現地まで導入しました</h1>
+  <p class="what">マシンビジョンカメラ複数台で撮影し、AI学習用のデータセットを作るプログラムです。保守が難しくなっていたコードを引き継ぎ、一から作り直して、画面からそのまま動かせる実行ファイル1つにまとめました。</p>
+  <dl class="kv">
+    <div><dt>所属</dt><dd>九州工業大学の研究室 · 支援研究員（非常勤）</dd></div>
+    <div><dt>期間</dt><dd>2025.04 – 現在</dd></div>
+    <div><dt>担当</dt><dd>設計 · 実装 · 導入 · 引き継ぎ</dd></div>
+    <div><dt>現地導入</dt><dd>オランダ · 2026.09 – 10</dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <figure class="pgm" aria-label="プログラムの構成：カメラと正解データを受け取り、私が作った実行ファイル1つが撮影・計測・前処理を経て学習用データセットを作る">
+    <div class="pgm-grid">
+      <div class="pgm-who"><b>使う人</b> 研究室の研究員（開発者ではない）、オランダ現地の日立グループの担当者</div>
+      <div class="pgm-side">
+        <p class="pgm-h">入力</p>
+        <div class="pgm-box other"><b>マシンビジョンカメラ複数台</b><span>USB3</span></div>
+        <div class="pgm-box other"><b>サンプルと基準判定</b><span>学習データの正解</span></div>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-main">
+        <p class="pgm-h mine">私が作ったプログラム · 実行ファイル1つ</p>
+        <div class="pgm-ui"><b>PyQt画面</b><span>コードを開かず、画面からそのまま実行</span></div>
+        <ol class="pgm-steps">
+          <li><i>1</i><b>カメラ制御 · 撮影</b><span>推奨SDK（PySpin）で複数台を同じ条件で撮影</span></li>
+          <li><i>2</i><b>計測 · 解析</b><span>撮影結果から必要な値を抽出</span></li>
+          <li><i>3</i><b>データセット前処理</b><span>整えて学習用の形式にする</span></li>
+        </ol>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-side">
+        <p class="pgm-h">出力</p>
+        <div class="pgm-box out"><b>学習用データセット</b><span>サンプル画像と基準判定をまとめたもの</span></div>
+      </div>
+    </div>
+    <figcaption>共同研究の機密のため、画面と試料の代わりに構成だけを描いています。赤い枠の中が私が作った部分です。</figcaption>
+  </figure>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>オランダの現地で</h2></div>
+  <div>
+    <dl class="ops">
+      <div><dt>直接使用</dt><dd>日立グループの担当者が、このプログラムで実際のデータを自ら作成しました。</dd></div>
+      <div><dt>デモ</dt><dd>プロジェクトパートナーの研究者の前でデモを行いました。</dd></div>
+      <div><dt>評価</dt><dd>日立グループの担当者とパートナーの研究者の双方から、よい評価を得ました。</dd></div>
+      <div><dt>業務言語</dt><dd>現地では日本語と英語で業務を行いました。</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>引き継いだ時と、作り直した後</h2><p class="lead">2025年4月に引き継いだコードとの比較です。</p></div>
+  <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">引き継いだ時</th><th scope="col">作り直した後</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">撮影</th><td>暗い動画の最初のフレームだけを使用</td><td>適切な明るさの高画質な静止画を1枚ずつ</td></tr>
+      <tr><th scope="row">カメラ制御</th><td>自作のC++層</td><td>推奨SDK（PySpin）で複数台を同じ条件で</td></tr>
+      <tr><th scope="row">コード</th><td>直すたびに別の箇所が壊れる</td><td>撮影・計測・前処理を一つのPythonパイプラインに</td></tr>
+      <tr><th scope="row">使う人</th><td>データを作るたびに開発者の付き添いが必要</td><td>開発者ではない研究員が、実行ファイルで自ら</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>進め方</h2></div>
+  <dl class="ops">
+    <div><dt>一から作り直す</dt><dd>部分的な修正では直すたびに別の箇所が壊れるため、構造から作り直しました。</dd></div>
+    <div><dt>段階的な置き換え</dt><dd>一度に入れ替えず、同じ入力を新旧のコードに与えて値が一致するかを確かめながら、段階ごとに置き換えました。結果が気づかないうちに変わらないようにするためです。</dd></div>
+    <div><dt>実行ファイル</dt><dd>PyQtの画面を付けてPyInstallerでまとめ、研究員がコードを開かずに実行ファイル1つで動かせるようにしました。</dd></div>
+    <div><dt>引き継ぎ</dt><dd>私が抜けてもプロジェクトが止まらないよう、研究室の後輩2名に、コードだけでなく、なぜこのように分けたのかまで引き継ぎました。</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>技術</h2></div>
+  <div><p class="body">Python · Spinnaker SDK（PySpin） · PyQt · PyInstaller。コードは共同研究の機密のため非公開です。</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/jp/#work">← 目次<b>仕事と研究</b></a>
+  <a href="/jp/research/lens-array/" style="text-align:right">次へ →<b>レンズアレイ3D映像の研究</b></a>
+</div></nav>
+</body>
+</html>

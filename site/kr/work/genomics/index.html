@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="유전체 파일을 공개 데이터 네 곳(dbSNP·GWAS Catalog·1000 Genomes·UniProt)과 SQL로 이어 질병별 위험도와 근거 논문을 보여 주는 서비스. 파이프라인·백엔드·화면을 구현하고 Docker로 배포했습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유전체 변이 리포트 — 이형주</title>
+<link rel="canonical" href="https://zoocasso.github.io/kr/work/genomics/">
+<meta property="og:url" content="https://zoocasso.github.io/kr/work/genomics/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/work/genomics/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/work/genomics/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/work/genomics/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이형주">
+<meta property="og:title" content="유전체 변이 리포트 — 이형주">
+<meta property="og:description" content="유전체 파일을 공개 데이터 네 곳(dbSNP·GWAS Catalog·1000 Genomes·UniProt)과 SQL로 이어 질병별 위험도와 근거 논문을 보여 주는 서비스. 파이프라인·백엔드·화면을 구현하고 Docker로 배포했습니다.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ko-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="bar">
+  <a class="me" href="/kr/">이형주</a>
+  <nav><span class="langs" role="group" aria-label="언어"><span aria-current="true" lang="ko" title="한국어">KR</span><a href="/jp/work/genomics/" hreflang="ja" lang="ja" title="日本語">JP</a><a href="/en/work/genomics/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_Resume_KR" class="cv" href="/files/HyeongjuLee_Resume_KR.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head">
+  <p class="crumb mono"><a href="/kr/#work">작업·연구</a> / 07 · 유전체 변이 리포트</p>
+  <h1>유전체 파일을 공개 연구 데이터와 이어, 질병별 위험도와 근거를 보여 주는 서비스를 구현했습니다</h1>
+  <p class="what">경희대 한의대와 캐나다 바이오 연구소의 공동 과제에서 회사가 맡은 시스템입니다. 유전체 파일(VCF·칩)을 올리면 공개 데이터베이스 네 곳과 맞춰, 질병·형질별 위험도와 근거 논문, 관련 의약품·한약재를 보여 줍니다.</p>
+  <dl class="kv">
+    <div><dt>소속</dt><dd>비전인사이드</dd></div>
+    <div><dt>기간</dt><dd>2022.08 – 2023.09</dd></div>
+    <div><dt>맡은 일</dt><dd>파이프라인 · 백엔드 · 화면 구현, 한국–캐나다 두 팀 사이 기술 창구</dd></div>
+    <div><dt>공개 코드</dt><dd><a data-goatcounter-click="github-bio_fastapi" href="https://github.com/zoocasso/bio_fastapi" target="_blank" rel="noopener">bio_fastapi ↗</a></dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <figure class="pgm wide even" aria-label="데이터 흐름: 사용자 유전체 파일과 공개 데이터 네 곳이 변이 호출·적재·SQL 조인·API를 거쳐 리포트 화면이 된다">
+    <div class="pgm-grid">
+      <div class="pgm-side">
+        <p class="pgm-h">들어오는 것</p>
+        <div class="pgm-box other"><b>사용자 유전체 파일</b><span>VCF · 칩 파일, 또는 시퀀싱 원본(FASTQ)</span></div>
+        <div class="pgm-box other"><b>공개 데이터 네 곳</b><span>dbSNP · GWAS Catalog · 1000 Genomes · UniProt</span></div>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-main">
+        <p class="pgm-h mine">제가 만든 부분</p>
+        <ol class="pgm-steps four">
+          <li><i>입력</i><b>변이 호출 · 파일 읽기</b><span>시퀀싱 원본에서 변이를 찾고(GATK 등), 파일 형식을 하나로 정리</span></li>
+          <li><i>적재</i><b>MySQL</b><span>큰 공개 데이터를 염색체 단위로 나눠 적재</span></li>
+          <li><i>주석</i><b>SQL 조인 4단계</b><span>위치·염기 또는 변이 ID로 공개 데이터를 붙이고 위험도 점수 계산</span></li>
+          <li><i>서빙</i><b>FastAPI · 화면</b><span>JSON API와 화면. Docker로 사내 운영 서버에 배포</span></li>
+        </ol>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-side">
+        <p class="pgm-h">나가는 것</p>
+        <div class="pgm-box out"><b>리포트 화면</b><span>질병·형질별 위험도, 근거 논문, 의약품·한약재. 내부 IP로만 접근</span></div>
+      </div>
+    </div>
+    <figcaption>빨간 틀 안이 제가 구현한 부분입니다.</figcaption>
+  </figure>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>공개 데이터 네 곳을 잇는 순서</h2><p class="lead">올라온 변이에 공개 데이터를 차례로 붙입니다. 단계마다 표를 하나 만들고, 다음 단계가 그 표를 읽습니다.</p></div>
+  <div>
+    <ol class="chain">
+      <li class="chain-h" aria-hidden="true"><span></span><span>공개 데이터</span><span>잇는 기준</span><span>붙는 정보</span></li>
+      <li><span class="mono">1</span><b>dbSNP</b><span>위치 · 염기</span><span>변이 ID(rsID)</span></li>
+      <li><span class="mono">2</span><b>GWAS Catalog</b><span>변이 ID · 염기</span><span>질병·형질, 효과 크기, 근거 논문 → 위험도 점수</span></li>
+      <li><span class="mono">3</span><b>1000 Genomes</b><span>위치 · 염기</span><span>26개 집단별 빈도</span></li>
+      <li><span class="mono">4</span><b>UniProt</b><span>변이 ID · 염기</span><span>유전자 이름, 아미노산 변화</span></li>
+    </ol>
+    <p class="chain-note">위험도는 GWAS 논문의 효과 크기(오즈비)를 정해진 규칙으로 바꾼 점수라, 점수마다 근거 논문을 따라갈 수 있습니다. 기계학습 예측이 아닙니다. 집단별 빈도도 공개 통계와 비교한 것이며, 개인의 조상을 추정하지 않습니다.</p>
+  </div>
+</div></section>
+
+<div class="stage"><div class="in">
+  <p class="stage-h">서비스 화면 (2023 · 다시 그림)</p>
+  <div class="walk" id="walk">
+    <ol class="walk-list">
+      <li><button type="button" data-i="0" aria-pressed="true"><span class="mono">1</span>파일 올리기</button></li>
+      <li><button type="button" data-i="1" aria-pressed="false"><span class="mono">2</span>질병·형질 목록</button></li>
+      <li><button type="button" data-i="2" aria-pressed="false"><span class="mono">3</span>항목 개요</button></li>
+      <li><button type="button" data-i="3" aria-pressed="false"><span class="mono">4</span>근거 논문</button></li>
+      <li><button type="button" data-i="4" aria-pressed="false"><span class="mono">5</span>집단별 빈도</button></li>
+      <li><button type="button" data-i="5" aria-pressed="false"><span class="mono">6</span>한약재 문헌</button></li>
+    </ol>
+    <div class="walk-view">
+      <figure data-i="0" class="on"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="파일 올리기 화면을 다시 그린 그림"><div class="rs-up"><b>Upload VCF file</b><span class="rs-file"><span class="rs-btn">파일 선택</span><span class="rs-dim">선택된 파일 없음</span></span><span class="rs-btn me">제출</span></div><div class="rs-up"><b>Upload array file</b><span class="rs-file"><span class="rs-btn">파일 선택</span><span class="rs-dim">선택된 파일 없음</span></span><span class="rs-btn me">제출</span></div><p class="rs-h">User list</p><div class="rs-users"><span class="rs-chip">SRR062634</span><span class="rs-chip off">이름 · 뺌</span></div></div></div><figcaption><b><span class="mono">1</span> 파일 올리기</b>VCF나 칩 파일을 올리면 분석이 돌고, 아래 목록에 그 사람의 버튼이 생깁니다.<a class="rs-orig" href="/img/s01-upload.png" target="_blank" rel="noopener">2023 원래 화면 ↗</a></figcaption></figure>
+      <figure data-i="1"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="질병·형질 목록 화면을 다시 그린 그림"><div class="rs-search"><span class="rs-k">DISEASE_TRAIT</span><span class="rs-in">검색</span></div><ul class="rs-list"><li>Bone mineral density (hip)</li><li>Lipoprotein-associated phospholipase A2 activity and mass</li><li>C-reactive protein</li><li>Blood pressure</li><li>Endometriosis</li><li>Lentiform nucleus volume</li><li>Life threatening arrhythmia</li><li>IgE grass sensitization</li><li>Airflow obstruction</li><li>Axial length</li><li>Multiple sclerosis</li><li>Smoking behavior</li></ul><p class="rs-pager"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Next</span><span>Last</span></p></div></div><figcaption><b><span class="mono">2</span> 질병·형질 목록</b>그 사람의 변이와 이어진 질병·형질이 목록으로 나옵니다. 위 칸에 입력해 찾을 수 있습니다.<a class="rs-orig" href="/img/s02-list.png" target="_blank" rel="noopener">2023 원래 화면 ↗</a></figcaption></figure>
+      <figure data-i="2"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="항목 개요 화면을 다시 그린 그림"><p class="rs-tabs"><b>Overview</b><span>Scientific Detail</span></p><p class="rs-title">Asthma</p><p class="rs-sum">What is asthma? Asthma is a chronic (long-term) lung disease. …</p><p class="rs-h">변이별 위험도</p><table class="rs-t mask-cols"><thead><tr><th>SNP</th><th>risk_score · risk_level</th></tr></thead><tbody><tr><td><span class="m">rs20541</span></td><td><span class="rs-mask">개인 결과 · 뺌</span></td></tr><tr><td><span class="m">rs3894194</span></td><td><span class="rs-mask">개인 결과 · 뺌</span></td></tr><tr><td><span class="m">rs2305479</span></td><td><span class="rs-mask">개인 결과 · 뺌</span></td></tr><tr><td><span class="m">rs12123821</span></td><td><span class="rs-mask">개인 결과 · 뺌</span></td></tr><tr><td><span class="m">rs4129267</span></td><td><span class="rs-mask">개인 결과 · 뺌</span></td></tr></tbody></table><div class="rs-two"><div><p class="rs-h">MedlinePlus</p><ul class="rs-mini"><li>Lung Function Tests</li><li>Spirometry for Asthma: When You Need the Test — and Why</li><li>Inhaled Asthma Medications</li><li>Asthma Management Guidelines and Your Care</li></ul></div><div><p class="rs-h">관련 한약재</p><ul class="rs-mini"><li>관동화 · Farfarae Flos</li><li>나복자 · Raphani Semen</li><li>마황 · Ephedrae Herba</li><li>사간 · Belamcandae Rhizoma</li><li>행인 · Armeniacae Semen</li></ul></div></div></div></div><figcaption><b><span class="mono">3</span> 항목 개요</b>항목 설명, 변이별 위험도, 참고 자료, 관련 한약재와 의약품을 한 화면에 모았습니다.<a class="rs-orig" href="/img/s03-overview.png" target="_blank" rel="noopener">2023 원래 화면 ↗</a></figcaption></figure>
+      <figure data-i="3"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="근거 논문 화면을 다시 그린 그림"><p class="rs-tabs"><span>Overview</span><b>Scientific Detail</b></p><p class="rs-title">Asthma</p><table class="rs-t "><thead><tr><th>SNP</th><th>아미노산 변화</th><th>유전자</th><th>종류</th></tr></thead><tbody><tr><td><span class="m">rs20541</span></td><td><span class="m">p.Gln144Arg</span></td><td>IL13</td><td>missense</td></tr><tr><td><span class="m">rs3894194</span></td><td><span class="m">p.Arg18Gln</span></td><td>GSDMA</td><td>missense</td></tr><tr><td><span class="m">rs2305479</span></td><td><span class="m">p.Gly282Arg 외 3</span></td><td>GSDMB</td><td>missense</td></tr><tr><td><span class="m">rs12123821</span></td><td><span class="m"></span></td><td></td><td>intron</td></tr></tbody></table><p class="rs-h">근거 논문 <span class="rs-dim">PubMed</span></p><table class="rs-t refs"><thead><tr><th>PMID</th><th>저자</th><th>학술지</th><th>제목</th></tr></thead><tbody><tr><td><span class="m">29273806</span></td><td>Demenais F</td><td>Nat Genet</td><td>Multiancestry association study identifies new asthma risk loci …</td></tr><tr><td><span class="m">20860503</span></td><td>Moffatt MF</td><td>N Engl J Med</td><td>A large-scale, consortium-based genomewide association study of asthma.</td></tr><tr><td><span class="m">30929738</span></td><td>Ferreira MAR</td><td>Am J Hum Genet</td><td>Genetic Architectures of Childhood- and Adult-Onset Asthma Are Partly Distinct.</td></tr><tr><td><span class="m">17611496</span></td><td>Moffatt MF</td><td>Nature</td><td>Genetic variants regulating ORMDL3 expression contribute to the risk of childhood asthma.</td></tr></tbody></table></div></div><figcaption><b><span class="mono">4</span> 근거 논문</b>변이마다 유전자, 아미노산 변화, 근거가 된 논문 목록을 보여 줍니다.<a class="rs-orig" href="/img/s06-detail-table.png" target="_blank" rel="noopener">2023 원래 화면 ↗</a></figcaption></figure>
+      <figure data-i="4"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="집단별 빈도 화면을 다시 그린 그림"><p class="rs-h">1000 Genomes · 집단별 비율</p><ul class="rs-pop"><li><span class="m">ACB</span><span class="rs-sp">AFR</span><span class="rs-pn">African Caribbean</span><span class="rs-bar"><i style="width:80%"></i></span><span class="m v">80%</span></li><li><span class="m">ASW</span><span class="rs-sp">AFR</span><span class="rs-pn">African Ancestry SW</span><span class="rs-bar"><i style="width:81%"></i></span><span class="m v">81%</span></li><li><span class="m">BEB</span><span class="rs-sp">SAS</span><span class="rs-pn">Bengali</span><span class="rs-bar"><i style="width:74%"></i></span><span class="m v">74%</span></li><li><span class="m">CDX</span><span class="rs-sp">EAS</span><span class="rs-pn">Dai Chinese</span><span class="rs-bar"><i style="width:59%"></i></span><span class="m v">59%</span></li><li><span class="m">CEU</span><span class="rs-sp">EUR</span><span class="rs-pn">CEPH</span><span class="rs-bar"><i style="width:77%"></i></span><span class="m v">77%</span></li><li><span class="m">CHB</span><span class="rs-sp">EAS</span><span class="rs-pn">Han Chinese</span><span class="rs-bar"><i style="width:67%"></i></span><span class="m v">67%</span></li><li><span class="m">CHS</span><span class="rs-sp">EAS</span><span class="rs-pn">Southern Han Chinese</span><span class="rs-bar"><i style="width:60%"></i></span><span class="m v">60%</span></li><li><span class="m">CLM</span><span class="rs-sp">AMR</span><span class="rs-pn">Colombian</span><span class="rs-bar"><i style="width:69%"></i></span><span class="m v">69%</span></li><li><span class="m">ESN</span><span class="rs-sp">AFR</span><span class="rs-pn">Esan</span><span class="rs-bar"><i style="width:79%"></i></span><span class="m v">79%</span></li><li><span class="m">FIN</span><span class="rs-sp">EUR</span><span class="rs-pn">Finnish</span><span class="rs-bar"><i style="width:66%"></i></span><span class="m v">66%</span></li><li><span class="m">GBR</span><span class="rs-sp">EUR</span><span class="rs-pn">British</span><span class="rs-bar"><i style="width:84%"></i></span><span class="m v">84%</span></li><li><span class="m">GIH</span><span class="rs-sp">SAS</span><span class="rs-pn">Gujarati</span><span class="rs-bar"><i style="width:79%"></i></span><span class="m v">79%</span></li><li><span class="m">GWD</span><span class="rs-sp">AFR</span><span class="rs-pn">Gambian Mandinka</span><span class="rs-bar"><i style="width:80%"></i></span><span class="m v">80%</span></li></ul><p class="rs-pager"><span class="on">1</span><span>2</span><span>Next</span><span>Last</span><em class="rs-dim">26개 집단 중 첫 쪽</em></p></div></div><figcaption><b><span class="mono">5</span> 집단별 빈도</b>같은 변이가 1000 Genomes 26개 집단에서 각각 얼마나 흔한지 봅니다.<a class="rs-orig" href="/img/s04-populations.png" target="_blank" rel="noopener">2023 원래 화면 ↗</a></figcaption></figure>
+      <figure data-i="5"><div class="walk-img rs"><div class="rs-screen" role="img" aria-label="한약재 문헌 화면을 다시 그린 그림"><p class="rs-title">관동화 <span class="rs-dim">Farfarae Flos · TKM038</span></p><p class="rs-h">전임상 연구 <span class="rs-dim">OASIS</span></p><table class="rs-t "><thead><tr><th>대상</th><th>모델</th><th>효과</th></tr></thead><tbody><tr><td>항결핵</td><td><span class="m">in vitro</span> · <i>Mycobacterium tuberculosis</i></td><td>항 결핵 활성</td></tr></tbody></table><p class="rs-h">참고 문헌</p><ol class="rs-refs"><li>대한민국약전 제11개정</li><li>대만중약전</li><li>중국식물지, 77(1):93-4.</li><li>한약재감별도감 · 식품의약품안전청</li><li>동의보감</li></ol></div></div><figcaption><b><span class="mono">6</span> 한약재 문헌</b>한약재를 누르면 전임상 연구와 참고 문헌까지 따라갑니다.<a class="rs-orig" href="/img/s05-herb.png" target="_blank" rel="noopener">2023 원래 화면 ↗</a></figcaption></figure>
+    </div>
+  </div>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>만들고 운영하며 한 일</h2></div>
+  <div>
+    <dl class="ops">
+      <div><dt>적재</dt><dd>dbSNP와 1000 Genomes처럼 큰 공개 데이터는 염색체 단위로 나눠, pandas로 조금씩 MySQL에 넣었습니다. 조인도 염색체별 표 단위로 돌렸습니다.</dd></div>
+      <div><dt>배포</dt><dd>Docker 이미지를 직접 구축한 Harbor 레지스트리에 올려 IDC 운영 서버에 배포했습니다. 도메인과 HTTPS(Let's Encrypt)를 붙이고, 접근은 내부 IP로만 열었습니다. 같은 레지스트리로 Kubernetes 테스트 환경도 구성해 봤습니다.</dd></div>
+      <div><dt>화면 분리</dt><dd>서버가 직접 그리던 화면을 JSON API로 나눠, 프런트엔드가 따로 받아 쓰게 바꿨습니다(2023.09).</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>기술</h2></div>
+  <div><p class="body">Python · SQL · MySQL · pandas · SQLAlchemy · PyVCF · FastAPI · BWA · samtools · Picard · GATK · Docker · Harbor</p><p class="rl-code">공개 코드: <a data-goatcounter-click="github-bio_fastapi" href="https://github.com/zoocasso/bio_fastapi" target="_blank" rel="noopener">bio_fastapi ↗</a> 2026년에 테스트와 함께 다시 정리한 백엔드입니다.</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/kr/work/game-server/">← 이전<b>커뮤니티 리듬게임 서버</b></a>
+  <a href="/kr/#work" style="text-align:right">목차 →<b>작업과 연구</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+<script>
+(function(){
+  var w=document.getElementById('walk'); if(!w) return;
+  var bs=w.querySelectorAll('.walk-list button'), fs=w.querySelectorAll('.walk-view figure');
+  bs.forEach(function(b){ b.addEventListener('click', function(){
+    var i=b.getAttribute('data-i');
+    bs.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false'); });
+    fs.forEach(function(f){ f.classList.toggle('on', f.getAttribute('data-i')===i); });
+  }); });
+})();
+</script>
+</body>
+</html>
