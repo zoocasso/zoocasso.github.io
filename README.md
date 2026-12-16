@@ -52,3 +52,6 @@ each lens are kept. One white point and gamma 1/2.2 map the values to 8-bit (los
 `lytro-photo.webp` is the whole picture (central 8 × 8 of each lens averaged), and `lytro-eslf-zoom.webp`
 is a 32 × 24-lens crop of the lenslet image at 1:1. The archive states no licence. The data is credited
 wherever it is shown, and only crops are used, for a non-commercial demonstration.
+
+The 李 in the site icon (`src/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) is the glyph from
+Shippori Mincho ExtraBold (SIL Open Font License 1.1), converted to outlines.
