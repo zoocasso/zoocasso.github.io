@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。その位置で64枚が最もよく重なる距離を探します。">
+<meta name="description" content="レンズアレイカメラで撮った写真1枚の中を、マウスで見回せる実験室。1枚に収められた64の視点が、マウスに合わせて切り替わります。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>実験室 — イ・ヒョンジュ</title>
 <link rel="canonical" href="https://zoocasso.github.io/jp/research/lab/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="イ・ヒョンジュ">
 <meta property="og:title" content="実験室 — イ・ヒョンジュ">
-<meta property="og:description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。その位置で64枚が最もよく重なる距離を探します。">
+<meta property="og:description" content="レンズアレイカメラで撮った写真1枚の中を、マウスで見回せる実験室。1枚に収められた64の視点が、マウスに合わせて切り替わります。">
 <meta property="og:image" content="https://zoocasso.github.io/img/og-ja-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,52 +38,37 @@
 
 <header class="w-head">
   <p class="crumb mono"><a href="/jp/#work">仕事・研究</a> / <a href="/jp/research/lens-array/">レンズアレイ3D映像の研究</a> / 実験室</p>
-  <h1>撮影後でも、<span class="nw">クリックした</span>場所に焦点を合わせてみてください</h1>
-  <p class="what">レンズアレイカメラは1回の撮影で、少しずつ違う位置から見た写真を何枚も記録します。下の大きな写真は、そのうち64枚を重ねたものです。クリック（タップ）すると、その位置で64枚が最もよく重なる距離を探し、焦点を移します。</p>
+  <h1>写真1枚の中を見回してみてください</h1>
+  <p class="what">マウスを動かすと、写真の中の見る位置も一緒に動きます。レンズアレイカメラは1回の撮影で、少しずつ違う位置から見た写真64枚を同時に記録するためです。</p>
 </header>
 
 <div class="lf-band"><div class="in">
   <div class="lf" id="lab">
     <figure class="lf-main">
       <div class="lf-photo">
-        <canvas id="lf-cv" role="img" width="640" height="640" aria-label="レンズアレイの写真。クリックした場所に焦点が合います"></canvas>
-        <span class="lf-mode" id="lf-mode">64枚を重ねた写真</span>
-        <span class="lf-hint" id="lf-hint">草や標識をクリックしてみてください</span>
-        <span class="lf-ring" id="lf-ring" hidden></span>
+        <canvas id="lf-cv" role="img" width="1024" height="1024" aria-label="レンズアレイの写真1枚。マウスを動かすと見る位置も一緒に動きます"></canvas>
+        <span class="lf-hint low" id="lf-hint">写真の上でマウスを動かしてみてください</span>
       </div>
-      <div class="lf-focus">
-        <span>近く</span>
-        <input type="range" id="lf-range" min="0" max="1000" value="556" aria-label="焦点距離、近くから遠くへ">
-        <span>遠く</span>
-      </div>
-      <p class="lf-fallback" id="lf-fallback" hidden>このブラウザではWebGLが使えないため、焦点を変えられません。右の64枚はそのまま見られます。</p>
+      <p class="lf-fallback" id="lf-fallback" hidden>このブラウザではWebGLが使えないため、写真は動きません。右の64枚はそのまま見られます。</p>
     </figure>
     <aside class="lf-side">
       <h2>この1枚に収められた64枚</h2>
       <div class="lf-grid" id="lf-grid">
-        <img id="lf-atlas" src="/img/lytro-views-128.webp" width="1024" height="1024" alt="同じシーンを、8×8の少しずつ違う位置から見た小さな写真64枚">
-        <span class="lf-cell" id="lf-cell" hidden></span>
+        <img id="lf-atlas" src="/img/lytro-views-256.webp" width="2048" height="2048" alt="同じシーンを、8×8の少しずつ違う位置から見た小さな写真64枚">
+        <span class="lf-cell" id="lf-cell"></span>
       </div>
-      <p class="lf-tip">小さな写真にマウスを重ねると（スマートフォンではタップすると）、大きな写真の枠にその1枚だけが表示されます。隣の枠に移ると、手前の草が奥の標識より大きく動きます。近いものほど大きく動く、この差が距離を教えてくれます。</p>
+      <p class="lf-tip">赤い枠が、いま表示している1枚です。手前の草と奥の車は、互いに逆の向きに動きます。近いものと遠いものでは動く量が違い、この差から距離がわかります。</p>
     </aside>
   </div>
   <p class="lf-credit">写真：Stanford Lytro Light Field Archive、occlusions_26（Raj ほか, 2016） · 一部を切り出して非商用のデモに使用</p>
 </div></div>
 
 <section class="sec"><div class="in">
-  <div><h2>クリックすると起きること</h2></div>
-  <ol class="lf-how">
-    <li><b>64枚を少しずつずらして重ねます。</b> ずらした量に合う距離の物体だけがぴったり重なって鮮明になり、ほかはぼけます。近く・遠くのバーが、このずらす量です。</li>
-    <li><b>クリックした場所の周りで、64枚がどれだけずれているかを測ります。</b> ずらす量を37段階で変えながら測ります。</li>
-    <li><b>最もずれの小さい距離に焦点を移します。</b> 空や壁のように模様のない場所はどの距離でもほぼ同じになるため、距離を選びません。</li>
-  </ol>
-</div></section>
-
-<section class="sec"><div class="in">
-  <div><h2>私の研究とのつながり</h2></div>
+  <div><h2>この1枚を使った研究</h2></div>
   <ul class="rows">
-    <li><a class="k" href="/jp/research/lens-array/#papers">より鮮明に</a><span class="ar">→</span><span class="v">右の64枚は、1枚の大きさがレンズの数と同じため小さくなります。この解像度を高める方法（RIM）が、ICMV 2026 最優秀ポスター賞の論文です。</span></li>
-    <li><a class="k" href="/jp/research/lens-array/#next-step">進行中</a><span class="ar">→</span><span class="v">この実験室は、クリックした1か所の距離だけを求めます。修士論文では、写真の中の物体を先に検出し、物体の枠ごとに焦点を合わせ直して、物体ごとの深度を求めます。</span></li>
+    <li><a class="k" href="/jp/research/lens-array/#papers">より鮮明に</a><span class="ar">→</span><span class="v">64枚の1枚1枚は、レンズの数と同じ画素数しかないため小さくなります。この解像度を高める方法（RIM）が、ICMV 2026 最優秀ポスター賞の論文です。</span></li>
+    <li><a class="k" href="/jp/research/lens-array/">焦点を移す</a><span class="ar">→</span><span class="v">64枚を少しずつずらして重ねると、撮影後でも好きな距離に焦点を合わせられます。</span></li>
+    <li><a class="k" href="/jp/research/lens-array/#next-step">進行中</a><span class="ar">→</span><span class="v">修士論文では、写真の中の物体をまず検出し、物体ごとに距離を求めます。</span></li>
   </ul>
 </div></section>
 
@@ -95,94 +80,70 @@
 <script>
 (() => {
 'use strict';
-const N = 8, T = 128;                 // 8×8 views, each 128×128 px, in one 1024×1024 picture
-const M = 0.04;                       // crop a thin margin so shifted views never run off their tile
-const SMIN = -0.8, SMAX = 1.0;        // shift between neighbouring views, px: the front plant (-0.4) … sign (+0.2) … wall (+0.65)
+// look around inside one lens array photo: the 64 views sit in one 2048×2048 picture (8×8 tiles of 256 px);
+// the pointer picks a spot between views and the canvas blends the four nearest, so the viewpoint glides
+const N = 8, T = 256, M = 0.03;           // thin margin cropped so blending never reads a neighbouring tile
 const cv = document.getElementById('lf-cv'), atlas = document.getElementById('lf-atlas');
-const range = document.getElementById('lf-range'), mode = document.getElementById('lf-mode');
-const hint = document.getElementById('lf-hint'), ring = document.getElementById('lf-ring');
-const grid = document.getElementById('lf-grid'), cell = document.getElementById('lf-cell');
+const hint = document.getElementById('lf-hint'), grid = document.getElementById('lf-grid'), cell = document.getElementById('lf-cell');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const toS = (v) => SMIN + (SMAX - SMIN) * v / 1000, toV = (s) => Math.round((s - SMIN) / (SMAX - SMIN) * 1000);
-let s = toS(+range.value), target = s, one = null, lum = null, raf = 0;
+const touch = matchMedia('(hover: none)').matches;
+if (touch) hint.textContent = '写真を指でドラッグしてみてください';
+const C = (N - 1) / 2;
+let pos = [C, C], goal = [C, C], mode = 'auto', idleAt = 0, t0 = performance.now();
 
 const gl = cv.getContext('webgl', { antialias: false });
-if (!gl) { document.getElementById('lf-fallback').hidden = false; range.disabled = true; hint.hidden = true; return; }
+if (!gl) { document.getElementById('lf-fallback').hidden = false; hint.hidden = true; cell.hidden = true; return; }
 const VS = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
-const FS = `precision highp float; varying vec2 uv; uniform sampler2D t; uniform float s; uniform vec2 v; uniform float one;
+const FS = `precision highp float; varying vec2 uv; uniform sampler2D t; uniform vec2 v;
+vec3 tile(vec2 ij, vec2 q){ return texture2D(t, (ij + q) / ${N}.).rgb; }
 void main(){
-  vec2 p = uv * ${(1 - 2 * M).toFixed(3)} + ${M.toFixed(3)};
-  float h = .5 / ${T}.;
-  if (one > .5) { gl_FragColor = vec4(texture2D(t, (v + p) / ${N}.).rgb, 1.); return; }
-  vec3 c = vec3(0.);
-  for (int i = 0; i < ${N}; i++) for (int j = 0; j < ${N}; j++) {
-    vec2 q = clamp(p + vec2(float(j) - 3.5, float(i) - 3.5) * s / ${T}., h, 1. - h);
-    c += texture2D(t, (vec2(float(j), float(i)) + q) / ${N}.).rgb;
-  }
-  gl_FragColor = vec4(c / ${N * N}., 1.);
+  vec2 q = uv * ${(1 - 2 * M).toFixed(3)} + ${M.toFixed(3)};
+  vec2 a = floor(v), f = v - a, b = min(a + 1., ${N - 1}.);
+  vec3 c = mix(mix(tile(a, q), tile(vec2(b.x, a.y), q), f.x), mix(tile(vec2(a.x, b.y), q), tile(b, q), f.x), f.y);
+  gl_FragColor = vec4(c, 1.);
 }`;
 const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
 const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-const uS = gl.getUniformLocation(pr, 's'), uV = gl.getUniformLocation(pr, 'v'), uOne = gl.getUniformLocation(pr, 'one');
+const uV = gl.getUniformLocation(pr, 'v');
 
+let shown = '';
 function draw() {
   gl.viewport(0, 0, cv.width, cv.height);
-  gl.uniform1f(uS, s); gl.uniform1f(uOne, one ? 1 : 0); gl.uniform2f(uV, one ? one[0] : 0, one ? one[1] : 0);
+  gl.uniform2f(uV, pos[0], pos[1]);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  const j = Math.round(pos[0]), i = Math.round(pos[1]), k = j + ',' + i;     // the red cell: the view nearest to what is shown
+  if (k !== shown) { shown = k; cell.style.left = (j / N * 100) + '%'; cell.style.top = (i / N * 100) + '%'; }
 }
-// the focus glides to its new distance in a fixed time, however often the browser draws
-let from = s, t0 = 0;
-function tick(now) {
-  const k = still ? 1 : Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3);
-  s = from + (target - from) * e;
-  range.value = toV(s); draw();
-  raf = k < 1 ? requestAnimationFrame(tick) : 0;
-}
-const go = (t) => {
-  from = s; target = Math.max(SMIN, Math.min(SMAX, t)); t0 = performance.now();
-  if (!raf) raf = requestAnimationFrame(tick);
-};
-
-// brightness of every pixel of the 64 views, for finding the focus under a click
-function readLum() {
-  const c = document.createElement('canvas'); c.width = c.height = N * T;
-  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(atlas, 0, 0);
-  const d = x.getImageData(0, 0, N * T, N * T).data, L = new Float32Array(N * T * N * T);
-  for (let k = 0; k < L.length; k++) L[k] = 0.299 * d[4 * k] + 0.587 * d[4 * k + 1] + 0.114 * d[4 * k + 2];
-  return L;
-}
-function at(j, i, x, y) {                 // bilinear sample of view (j, i) at tile position (x, y)
-  x = Math.min(T - 1.001, Math.max(0, x)); y = Math.min(T - 1.001, Math.max(0, y));
-  const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, W = N * T, b = (i * T + y0) * W + j * T + x0;
-  return (lum[b] * (1 - fx) + lum[b + 1] * fx) * (1 - fy) + (lum[b + W] * (1 - fx) + lum[b + W + 1] * fx) * fy;
-}
-// how far the 64 views disagree around (u, v), for each of 37 shifts: spread of brightness across views
-const K = 36;
-function costsAt(u, v) {
-  const cx = (u * (1 - 2 * M) + M) * T, cy = (v * (1 - 2 * M) + M) * T, R = 5, out = [];
-  for (let k = 0; k <= K; k++) {
-    const t = SMIN + (SMAX - SMIN) * k / K;
-    let cost = 0;
-    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
-      let m = 0, m2 = 0;
-      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-        const g = at(j, i, cx + dx + (j - 3.5) * t, cy + dy + (i - 3.5) * t); m += g; m2 += g * g;
-      }
-      m /= N * N; cost += m2 / (N * N) - m * m;
-    }
-    out.push(cost);
+// on arrival (and after the pointer leaves for a while) the viewpoint circles on its own, so the photo is seen to move
+function frame(now) {
+  if (mode === 'auto' || (mode === 'idle' && now - idleAt > 1600)) {
+    if (mode === 'idle') { mode = 'auto'; }
+    const a = (now - t0) / 4200 * 2 * Math.PI;
+    goal = [C + 3.2 * Math.cos(a), C + 2.4 * Math.sin(a)];
   }
-  return out;
+  const k = mode === 'auto' ? 0.06 : 0.18;
+  pos = [pos[0] + (goal[0] - pos[0]) * k, pos[1] + (goal[1] - pos[1]) * k];
+  draw();
+  requestAnimationFrame(frame);
 }
-function focusAt(u, v) {
-  const c = costsAt(u, v);
-  let kb = 0; for (let k = 1; k <= K; k++) if (c[k] < c[kb]) kb = k;
-  const clear = Math.max(...c) > c[kb] * 1.15;      // flat areas (sky, wall) have no clear answer
-  return clear ? SMIN + (SMAX - SMIN) * kb / K : null;
+const clamp = (x) => Math.max(0, Math.min(N - 1, x));
+function aim(e, el) {
+  const r = el.getBoundingClientRect();
+  goal = [clamp((e.clientX - r.left) / r.width * N - .5), clamp((e.clientY - r.top) / r.height * N - .5)];
+  if (mode !== 'hand') { mode = 'hand'; hint.hidden = true; }
 }
+const rest = () => { mode = 'idle'; idleAt = performance.now(); t0 = performance.now() - Math.atan2((pos[1] - C) / 2.4, (pos[0] - C) / 3.2) / (2 * Math.PI) * 4200; };
+for (const el of [cv, grid]) {
+  el.addEventListener('pointermove', (e) => aim(e, el));
+  el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') el.setPointerCapture(e.pointerId); aim(e, el); });
+  el.addEventListener('pointerleave', rest);
+  el.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') rest(); });
+  el.addEventListener('pointercancel', rest);
+}
+cv.style.touchAction = 'pan-y'; grid.style.touchAction = 'pan-y';
 
 const tex = gl.createTexture();
 function start() {
@@ -190,39 +151,10 @@ function start() {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, atlas);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  draw();
+  if (still) { mode = 'hand'; draw(); cv.addEventListener('pointermove', () => requestAnimationFrame(draw)); return; }
+  requestAnimationFrame(frame);
 }
 if (atlas.complete && atlas.naturalWidth) start(); else atlas.addEventListener('load', start);
-
-cv.addEventListener('click', (e) => {
-  const r = cv.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
-  if (!lum) lum = readLum();
-  hint.hidden = true;
-  ring.hidden = false; ring.style.left = (u * 100) + '%'; ring.style.top = (v * 100) + '%';
-  ring.classList.remove('on'); void ring.offsetWidth; ring.classList.add('on');
-  const t = focusAt(u, v);
-  if (t !== null) go(t);
-  else { hint.textContent = 'ここは模様がなく、距離を求めにくい場所です。草や標識をクリックしてみてください'; hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { hint.hidden = true; }, 2600); }
-});
-let hintT = 0;
-range.addEventListener('input', () => { hint.hidden = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } target = s = toS(+range.value); draw(); });
-
-// pointing at one of the 64 small pictures (mouse, pen or finger) shows that view alone
-function pick(e) {
-  const r = atlas.getBoundingClientRect(), j = Math.floor((e.clientX - r.left) / r.width * N), i = Math.floor((e.clientY - r.top) / r.height * N);
-  if (j < 0 || i < 0 || j >= N || i >= N) return;
-  if (!one || one[0] !== j || one[1] !== i) {
-    one = [j, i]; draw();
-    cell.hidden = false; cell.style.left = (j / N * 100) + '%'; cell.style.top = (i / N * 100) + '%';
-    mode.textContent = `1枚だけ · 横 ${j + 1}番目、縦 ${i + 1}番目の位置`;
-  }
-}
-function unpick() { one = null; cell.hidden = true; mode.textContent = '64枚を重ねた写真'; draw(); }
-grid.addEventListener('pointermove', pick);
-grid.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') grid.setPointerCapture(e.pointerId); pick(e); });
-grid.addEventListener('pointerleave', unpick);
-grid.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') unpick(); });
-grid.style.touchAction = 'none';
 })();
 </script>
 <script src="/assets/lb.js"></script>

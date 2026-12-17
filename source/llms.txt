@@ -13,7 +13,7 @@
 - [커뮤니티 리듬게임 서버 (2023.08–2024.02)](work/game-server.html): 2인 팀에서 서버·DB·보안 담당(FastAPI, Docker, AWS EC2·RDS, Cloudflare). 코드: https://github.com/zoocasso/rhythm-game-server
 - [유전체 변이 리포트 (2022.08–2023.09)](work/genomics.html): 개인 유전체 파일(VCF·칩)을 dbSNP·GWAS Catalog·1000 Genomes·UniProt과 이어 위험도와 근거를 보여 주는 웹 서비스. 파이프라인·백엔드·프런트엔드 구현. 코드: https://github.com/zoocasso/bio_fastapi
 
-- [실험실](research/lab.html): 렌즈 배열 사진 한 장(Stanford Lytro 공개 데이터)에서 누른 곳으로 초점을 옮겨 보는 페이지. 옆에 그 한 장에 담긴 64개 시점을 보여 주고, 하나에 마우스를 올리면 그 시점만 크게 보임.
+- [실험실](research/lab.html): 렌즈 배열 사진 한 장(Stanford Lytro 공개 데이터) 속을 마우스로 둘러보는 페이지. 한 장에 담긴 64개 시점이 마우스를 따라 바뀌고, 옆 64장 격자에 지금 보이는 시점이 표시됨.
 
 ## 그 밖에
 - 공개 저장소: https://github.com/zoocasso (고정 저장소: bio_fastapi, rhythm-game-server, realtime-vision-xr-device(자료), origin-point-optimization-vcr, depth-estimation-using-vcr-algorithm-matlab)

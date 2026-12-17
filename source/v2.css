@@ -343,16 +343,9 @@ a:focus-visible { outline: 2px solid var(--me); outline-offset: 3px; }
 .lf { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 56px; align-items: start; }   /* photo at its own 640px; the 64 views take the rest */
 .lf-main { margin: 0; }
 .lf-photo { position: relative; background: #111; }
-.lf-photo canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; cursor: crosshair; }
-.lf-mode { position: absolute; left: 12px; top: 12px; padding: 3px 8px; background: rgba(0,0,0,.62); color: #fff; font-size: 12.5px; }
+.lf-photo canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; cursor: move; }
 .lf-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: calc(100% - 48px); padding: 10px 16px; background: var(--me); color: #fff; font-size: 14.5px; font-weight: 500; line-height: 1.5; text-align: center; pointer-events: none; box-shadow: 0 6px 18px -8px rgba(0,0,0,.5); }
-.lf-hint[hidden], .lf-ring[hidden], .lf-cell[hidden] { display: none; }
-.lf-ring { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
-.lf-ring.on { animation: lfring .9s ease-out forwards; }
-@keyframes lfring { from { transform: scale(1.6); opacity: 1; } to { transform: scale(1); opacity: .85; } }
-.lf-focus { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 12px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
-.lf-focus input { width: 100%; margin: 0; accent-color: var(--me); }
-.lf-focus span:last-child { text-align: right; }
+.lf-hint[hidden], .lf-cell[hidden] { display: none; }
 .lf-fallback { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); }
 .lf-credit { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
 .lf-side { max-width: 560px; }
@@ -531,12 +524,9 @@ a:focus-visible { outline: 2px solid var(--me); outline-offset: 3px; }
   .rstage .kv { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* lab: how-it-works list (12/14) */
+/* lab: look around (12/17) — the hint sits low so the moving photo stays in view */
+.lf-hint.low { top: auto; bottom: 18px; transform: translateX(-50%); }
 .lf-band > .in > .lf-credit { margin: 22px 0 0; }
-.lf-how { margin: 0; padding: 0; list-style: none; counter-reset: h; max-width: 760px; }
-.lf-how li { counter-increment: h; position: relative; padding: 0 0 18px 40px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
-.lf-how li::before { content: counter(h); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--me); color: #fff; font-size: 13px; font-weight: 600; text-align: center; line-height: 24px; }
-.lf-how b { color: var(--ink); font-weight: 600; }
 
 /* XR page: what runs inside the headset (12/14) */
 .dev { margin: 0; }
