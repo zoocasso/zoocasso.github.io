@@ -870,6 +870,13 @@ a.inl { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(-
 .bar .me { margin-right: 16px; }   /* keeps the name apart from the switch on narrow phones (JA name is wide) */
 @media (max-width: 400px) { .bar { padding-left: 16px; padding-right: 16px; } .bar nav { gap: 12px; } .bar .langs a, .bar .langs span { padding: 2px 3px; } .bar .me { margin-right: 10px; } }
 @media (max-width: 340px) { .bar nav { gap: 8px; } .bar nav > a { font-size: 13px; } .bar .me { margin-right: 6px; } }
+
+/* the 李 seal before the name (12/16), the same mark as the site icon; the name keeps the header's text line */
+.bar .me { display: inline-flex; align-items: baseline; gap: 10px; }
+.bar .me img { flex: none; align-self: center; width: 22px; height: 22px; }
+@media (max-width: 400px) { .bar .me { gap: 7px; } .bar .me img { width: 18px; height: 18px; } }
+@media (max-width: 370px) { html:lang(ja) .bar .me img { display: none; } }   /* narrow phones keep just the name: JA below 370px, */
+@media (max-width: 340px) { .bar .me img { display: none; } }                  /* every language below 340px */
 /* figure legend swatch (12/16): 「빨간 틀 = 제가 만든 부분」 on the work pages, same mark as the XR page */
 figcaption .k-mine { display: inline-block; width: 14px; height: 10px; margin-right: 8px; vertical-align: -1px; border: 1.5px solid var(--me); box-shadow: inset 2px 0 0 var(--me); }
 /* Japanese headings break at phrase boundaries where supported (Chrome/Edge); Safari keeps the default */
