@@ -531,19 +531,7 @@ a:focus-visible { outline: 2px solid var(--me); outline-offset: 3px; }
   .rstage .kv { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* lab: disagreement curve under the photo + how-it-works list (12/14) */
-.lf-curve { margin-top: 8px; }
-.lf-plot { position: relative; }
-.lf-empty { position: absolute; left: var(--inset); right: var(--inset); top: 0; height: 88px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--ink-4); pointer-events: none; }   /* until the first press, say what will appear */
-.lf-curve.drawn .lf-empty { display: none; }
-.lf-curve-h { margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--ink); }
-.lf-curve-h span { margin-left: 8px; font-weight: 400; color: var(--ink-3); }
-.lf-curve svg { display: block; width: calc(100% - 2 * var(--inset)); margin: 0 var(--inset); height: 88px; background: #fff; border-bottom: 1px solid #BDBDBD; overflow: visible; }
-.lf-main { --inset: 64px; }
-.lf-curve .cl { fill: none; stroke: var(--ink-2); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-.lf-curve .cm { stroke: var(--me); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-.lf-curve .cd { fill: var(--me); }
-.lf-curve-t { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-3); }
+/* lab: how-it-works list (12/14) */
 .lf-band > .in > .lf-credit { margin: 22px 0 0; }
 .lf-how { margin: 0; padding: 0; list-style: none; counter-reset: h; max-width: 760px; }
 .lf-how li { counter-increment: h; position: relative; padding: 0 0 18px 40px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }

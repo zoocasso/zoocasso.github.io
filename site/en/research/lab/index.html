@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="A lab for refocusing one lens array photo on the spot you click, with a graph of the search for the distance where the 64 views line up best.">
+<meta name="description" content="A lab for refocusing one lens array photo on the spot you click: it finds the distance where the 64 views line up best there.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab — Hyeongju Lee</title>
 <link rel="canonical" href="https://zoocasso.github.io/en/research/lab/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hyeongju Lee">
 <meta property="og:title" content="Lab — Hyeongju Lee">
-<meta property="og:description" content="A lab for refocusing one lens array photo on the spot you click, with a graph of the search for the distance where the 64 views line up best.">
+<meta property="og:description" content="A lab for refocusing one lens array photo on the spot you click: it finds the distance where the 64 views line up best there.">
 <meta property="og:image" content="https://zoocasso.github.io/img/og-en-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
 <header class="w-head">
   <p class="crumb mono"><a href="/en/#work">Work and research</a> / <a href="/en/research/lens-array/">Lens array 3D imaging research</a> / Lab</p>
   <h1>Refocus after the shot, wherever you click</h1>
-  <p class="what">One public photo taken with a lens array camera. Click the photo and it finds the distance where the 64 views line up best at that spot, then moves the focus there.</p>
+  <p class="what">A lens array camera records, in one shot, many small views from slightly different positions. The large photo below is 64 of them overlaid. Click it and it finds the distance where the 64 views line up best at that spot, then moves the focus there.</p>
 </header>
 
 <div class="lf-band"><div class="in">
@@ -55,11 +55,6 @@
         <span>Near</span>
         <input type="range" id="lf-range" min="0" max="1000" value="556" aria-label="Focus distance, near to far">
         <span>Far</span>
-      </div>
-      <div class="lf-curve" id="lf-curve">
-        <div class="lf-plot"><svg id="lf-svg" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true"></svg><span class="lf-empty" aria-hidden="true">Click the photo to draw the graph</span></div>
-        <p class="lf-curve-h">Graph: how far the 64 views disagree at the clicked spot <span>lower = better aligned · same horizontal axis as the slider</span></p>
-        <p class="lf-curve-t" id="lf-curve-t">On a click, it overlays the views at 37 distances and plots the result above.</p>
       </div>
       <p class="lf-fallback" id="lf-fallback" hidden>This browser cannot use WebGL, so the focus cannot change. The 64 views on the right still work.</p>
     </figure>
@@ -79,8 +74,8 @@
   <div><h2>What happens on a click</h2></div>
   <ol class="lf-how">
     <li><b>The 64 views are shifted slightly and overlaid.</b> Only objects at the distance that matches the shift line up and turn sharp; the rest blur. The near–far slider is this shift.</li>
-    <li><b>It measures how far the 64 views disagree around the clicked spot.</b> It does this at 37 shift steps and plots the result.</li>
-    <li><b>The focus moves to where they disagree least.</b> On plain areas such as sky or walls the graph is flat, so no distance is picked.</li>
+    <li><b>It measures how far the 64 views disagree around the clicked spot.</b> It does this at 37 shift steps.</li>
+    <li><b>The focus moves to where they disagree least.</b> On plain areas such as sky or walls every distance looks about the same, so no distance is picked.</li>
   </ol>
 </div></section>
 
@@ -182,31 +177,10 @@ function costsAt(u, v) {
   }
   return out;
 }
-// the curve under the photo: x = the same near…far scale as the slider, y = disagreement (low = views agree)
-const svg = document.getElementById('lf-svg'), curveT = document.getElementById('lf-curve-t');
-const NS = 'http://www.w3.org/2000/svg', VW = 560, VH = 96, PAD = 8;
-function drawCurve(c, kBest) {
-  const lo = Math.min(...c), hi = Math.max(...c), span = hi - lo || 1;
-  const X = (k) => k / K * VW, Y = (v) => VH - PAD - (v - lo) / span * (VH - 2 * PAD);   // low disagreement sits low: the valley is the answer
-  svg.innerHTML = '';
-  document.getElementById('lf-curve').classList.add('drawn');
-  const line = document.createElementNS(NS, 'polyline');
-  line.setAttribute('points', c.map((v, k) => X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join(' '));
-  line.setAttribute('class', 'cl'); svg.appendChild(line);
-  if (kBest !== null) {
-    const x = X(kBest), y = Y(c[kBest]);
-    const vl = document.createElementNS(NS, 'line');
-    vl.setAttribute('x1', x); vl.setAttribute('x2', x); vl.setAttribute('y1', 0); vl.setAttribute('y2', VH); vl.setAttribute('class', 'cm'); svg.appendChild(vl);
-    const d = document.createElementNS(NS, 'circle');
-    d.setAttribute('cx', x); d.setAttribute('cy', y); d.setAttribute('r', 4.5); d.setAttribute('class', 'cd'); svg.appendChild(d);
-  }
-}
 function focusAt(u, v) {
   const c = costsAt(u, v);
   let kb = 0; for (let k = 1; k <= K; k++) if (c[k] < c[kb]) kb = k;
   const clear = Math.max(...c) > c[kb] * 1.15;      // flat areas (sky, wall) have no clear answer
-  drawCurve(c, clear ? kb : null);
-  curveT.textContent = clear ? 'The red dot is the distance where the views disagree least. The focus moved there.' : 'The graph is almost flat: no texture here, so no distance was picked.';
   return clear ? SMIN + (SMAX - SMIN) * kb / K : null;
 }
 

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。64枚が最もよく重なる距離を探す過程をグラフで示します。">
+<meta name="description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。その位置で64枚が最もよく重なる距離を探します。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>実験室 — イ・ヒョンジュ</title>
 <link rel="canonical" href="https://zoocasso.github.io/jp/research/lab/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="イ・ヒョンジュ">
 <meta property="og:title" content="実験室 — イ・ヒョンジュ">
-<meta property="og:description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。64枚が最もよく重なる距離を探す過程をグラフで示します。">
+<meta property="og:description" content="レンズアレイカメラで撮った写真1枚で、クリックした場所に焦点を合わせてみる実験室。その位置で64枚が最もよく重なる距離を探します。">
 <meta property="og:image" content="https://zoocasso.github.io/img/og-ja-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
 <header class="w-head">
   <p class="crumb mono"><a href="/jp/#work">仕事・研究</a> / <a href="/jp/research/lens-array/">レンズアレイ3D映像の研究</a> / 実験室</p>
   <h1>撮影後でも、<span class="nw">クリックした</span>場所に焦点を合わせてみてください</h1>
-  <p class="what">レンズアレイカメラで撮った公開写真1枚です。写真をクリック（タップ）すると、その位置で64枚が最もよく重なる距離を探し、焦点を移します。</p>
+  <p class="what">レンズアレイカメラは1回の撮影で、少しずつ違う位置から見た写真を何枚も記録します。下の大きな写真は、そのうち64枚を重ねたものです。クリック（タップ）すると、その位置で64枚が最もよく重なる距離を探し、焦点を移します。</p>
 </header>
 
 <div class="lf-band"><div class="in">
@@ -55,11 +55,6 @@
         <span>近く</span>
         <input type="range" id="lf-range" min="0" max="1000" value="556" aria-label="焦点距離、近くから遠くへ">
         <span>遠く</span>
-      </div>
-      <div class="lf-curve" id="lf-curve">
-        <div class="lf-plot"><svg id="lf-svg" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true"></svg><span class="lf-empty" aria-hidden="true">写真をクリックすると、ここにグラフが描かれます</span></div>
-        <p class="lf-curve-h">グラフ：クリックした場所で64枚がずれる度合い <span>低いほどよく重なる · 横軸は上のバーと同じ</span></p>
-        <p class="lf-curve-t" id="lf-curve-t">写真をクリックすると、距離を37段階で変えながら重ねてみて、その結果を上に描きます。</p>
       </div>
       <p class="lf-fallback" id="lf-fallback" hidden>このブラウザではWebGLが使えないため、焦点を変えられません。右の64枚はそのまま見られます。</p>
     </figure>
@@ -79,8 +74,8 @@
   <div><h2>クリックすると起きること</h2></div>
   <ol class="lf-how">
     <li><b>64枚を少しずつずらして重ねます。</b> ずらした量に合う距離の物体だけがぴったり重なって鮮明になり、ほかはぼけます。近く・遠くのバーが、このずらす量です。</li>
-    <li><b>クリックした場所の周りで、64枚がどれだけずれているかを測ります。</b> ずらす量を37段階で変えながら測り、グラフに描きます。</li>
-    <li><b>最もずれの小さい距離に焦点を移します。</b> 空や壁のように模様のない場所はグラフが平らになるため、距離を選びません。</li>
+    <li><b>クリックした場所の周りで、64枚がどれだけずれているかを測ります。</b> ずらす量を37段階で変えながら測ります。</li>
+    <li><b>最もずれの小さい距離に焦点を移します。</b> 空や壁のように模様のない場所はどの距離でもほぼ同じになるため、距離を選びません。</li>
   </ol>
 </div></section>
 
@@ -182,31 +177,10 @@ function costsAt(u, v) {
   }
   return out;
 }
-// the curve under the photo: x = the same near…far scale as the slider, y = disagreement (low = views agree)
-const svg = document.getElementById('lf-svg'), curveT = document.getElementById('lf-curve-t');
-const NS = 'http://www.w3.org/2000/svg', VW = 560, VH = 96, PAD = 8;
-function drawCurve(c, kBest) {
-  const lo = Math.min(...c), hi = Math.max(...c), span = hi - lo || 1;
-  const X = (k) => k / K * VW, Y = (v) => VH - PAD - (v - lo) / span * (VH - 2 * PAD);   // low disagreement sits low: the valley is the answer
-  svg.innerHTML = '';
-  document.getElementById('lf-curve').classList.add('drawn');
-  const line = document.createElementNS(NS, 'polyline');
-  line.setAttribute('points', c.map((v, k) => X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join(' '));
-  line.setAttribute('class', 'cl'); svg.appendChild(line);
-  if (kBest !== null) {
-    const x = X(kBest), y = Y(c[kBest]);
-    const vl = document.createElementNS(NS, 'line');
-    vl.setAttribute('x1', x); vl.setAttribute('x2', x); vl.setAttribute('y1', 0); vl.setAttribute('y2', VH); vl.setAttribute('class', 'cm'); svg.appendChild(vl);
-    const d = document.createElementNS(NS, 'circle');
-    d.setAttribute('cx', x); d.setAttribute('cy', y); d.setAttribute('r', 4.5); d.setAttribute('class', 'cd'); svg.appendChild(d);
-  }
-}
 function focusAt(u, v) {
   const c = costsAt(u, v);
   let kb = 0; for (let k = 1; k <= K; k++) if (c[k] < c[kb]) kb = k;
   const clear = Math.max(...c) > c[kb] * 1.15;      // flat areas (sky, wall) have no clear answer
-  drawCurve(c, clear ? kb : null);
-  curveT.textContent = clear ? '赤い点が、最もずれの小さい距離です。焦点をその距離に移しました。' : 'グラフがほぼ平らです。模様がないため、距離を選びませんでした。';
   return clear ? SMIN + (SMAX - SMIN) * kb / K : null;
 }
 

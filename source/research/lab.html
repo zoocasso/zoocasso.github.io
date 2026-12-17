@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="렌즈 배열 카메라로 찍은 사진 한 장에서, 누른 곳으로 초점을 옮겨 보는 실험실. 64장이 가장 잘 겹치는 거리를 찾는 과정을 그래프로 보여 줍니다.">
+<meta name="description" content="렌즈 배열 카메라로 찍은 사진 한 장에서, 누른 곳으로 초점을 옮겨 보는 실험실. 그 자리에서 64장이 가장 잘 겹치는 거리를 찾습니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>실험실 — 이형주</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -19,7 +19,7 @@
 <header class="w-head">
   <p class="crumb mono"><a href="../index.html#work">작업·연구</a> / <a href="lens-array.html">렌즈 배열 3D 영상 연구</a> / 실험실</p>
   <h1>찍은 뒤에, 누른 곳으로 초점을 옮겨 보세요</h1>
-  <p class="what">렌즈 배열 카메라로 찍은 공개 사진 한 장입니다. 사진을 누르면, 그 자리에서 64장이 가장 잘 겹치는 거리를 찾아 초점을 옮깁니다.</p>
+  <p class="what">렌즈 배열 카메라는 한 번 찍을 때, 조금씩 다른 자리에서 본 사진 여러 장을 함께 담습니다. 아래 큰 사진은 그중 64장을 겹친 것입니다. 누르면, 그 자리에서 64장이 가장 잘 겹치는 거리를 찾아 초점을 옮깁니다.</p>
 </header>
 
 <div class="lf-band"><div class="in">
@@ -35,11 +35,6 @@
         <span>가까이</span>
         <input type="range" id="lf-range" min="0" max="1000" value="556" aria-label="초점 거리, 가까이에서 멀리">
         <span>멀리</span>
-      </div>
-      <div class="lf-curve" id="lf-curve">
-        <div class="lf-plot"><svg id="lf-svg" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true"></svg><span class="lf-empty" aria-hidden="true">사진을 누르면 여기에 그래프가 그려집니다</span></div>
-        <p class="lf-curve-h">그래프: 누른 곳에서 64장이 어긋나는 정도 <span>낮을수록 잘 겹침 · 가로축은 위 막대와 같음</span></p>
-        <p class="lf-curve-t" id="lf-curve-t">사진을 누르면, 거리를 37단계로 바꿔 가며 겹쳐 보고 그 결과를 위에 그립니다.</p>
       </div>
       <p class="lf-fallback" id="lf-fallback" hidden>이 브라우저에서는 WebGL을 쓸 수 없어 초점을 바꿀 수 없습니다. 오른쪽 64장은 그대로 볼 수 있습니다.</p>
     </figure>
@@ -59,8 +54,8 @@
   <div><h2>누르면 일어나는 일</h2></div>
   <ol class="lf-how">
     <li><b>64장을 조금씩 밀어서 겹칩니다.</b> 민 정도에 맞는 거리의 물체만 딱 겹쳐 또렷해지고, 나머지는 흐려집니다. 가까이·멀리 막대가 이 민 정도입니다.</li>
-    <li><b>누른 곳 주변에서 64장이 얼마나 어긋나는지 잽니다.</b> 민 정도를 37단계로 바꿔 가며 재고, 그래프로 그립니다.</li>
-    <li><b>가장 덜 어긋나는 곳으로 초점을 옮깁니다.</b> 하늘이나 벽처럼 무늬가 없는 곳은 그래프가 평평해서 거리를 고르지 않습니다.</li>
+    <li><b>누른 곳 주변에서 64장이 얼마나 어긋나는지 잽니다.</b> 민 정도를 37단계로 바꿔 가며 잽니다.</li>
+    <li><b>가장 덜 어긋나는 곳으로 초점을 옮깁니다.</b> 하늘이나 벽처럼 무늬가 없는 곳은 어느 거리에서나 비슷해서 거리를 고르지 않습니다.</li>
   </ol>
 </div></section>
 
@@ -163,31 +158,10 @@ function costsAt(u, v) {
   }
   return out;
 }
-// the curve under the photo: x = the same near…far scale as the slider, y = disagreement (low = views agree)
-const svg = document.getElementById('lf-svg'), curveT = document.getElementById('lf-curve-t');
-const NS = 'http://www.w3.org/2000/svg', VW = 560, VH = 96, PAD = 8;
-function drawCurve(c, kBest) {
-  const lo = Math.min(...c), hi = Math.max(...c), span = hi - lo || 1;
-  const X = (k) => k / K * VW, Y = (v) => VH - PAD - (v - lo) / span * (VH - 2 * PAD);   // low disagreement sits low: the valley is the answer
-  svg.innerHTML = '';
-  document.getElementById('lf-curve').classList.add('drawn');
-  const line = document.createElementNS(NS, 'polyline');
-  line.setAttribute('points', c.map((v, k) => X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join(' '));
-  line.setAttribute('class', 'cl'); svg.appendChild(line);
-  if (kBest !== null) {
-    const x = X(kBest), y = Y(c[kBest]);
-    const vl = document.createElementNS(NS, 'line');
-    vl.setAttribute('x1', x); vl.setAttribute('x2', x); vl.setAttribute('y1', 0); vl.setAttribute('y2', VH); vl.setAttribute('class', 'cm'); svg.appendChild(vl);
-    const d = document.createElementNS(NS, 'circle');
-    d.setAttribute('cx', x); d.setAttribute('cy', y); d.setAttribute('r', 4.5); d.setAttribute('class', 'cd'); svg.appendChild(d);
-  }
-}
 function focusAt(u, v) {
   const c = costsAt(u, v);
   let kb = 0; for (let k = 1; k <= K; k++) if (c[k] < c[kb]) kb = k;
   const clear = Math.max(...c) > c[kb] * 1.15;      // flat areas (sky, wall) have no clear answer
-  drawCurve(c, clear ? kb : null);
-  curveT.textContent = clear ? '빨간 점이 가장 덜 어긋나는 거리입니다. 초점을 그 거리로 옮겼습니다.' : '그래프가 거의 평평합니다. 무늬가 없어 거리를 고르지 않았습니다.';
   return clear ? SMIN + (SMAX - SMIN) * kb / K : null;
 }
 
