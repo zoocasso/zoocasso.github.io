@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="렌즈 배열 영상을 거리마다 겹쳐 복원한 단면의 화질을, 겹치는 기준점을 최적화해 높이고, 그 기준점을 재구성 81번 대신 계산 한 번으로 찾는 연구. ITC-CSCC 2026 구두 발표.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원점 최적화: 거리마다 복원한 단면을 더 선명하고 빠르게 — 이형주</title>
+<link rel="canonical" href="https://zoocasso.github.io/kr/research/origin-point/">
+<meta property="og:url" content="https://zoocasso.github.io/kr/research/origin-point/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/origin-point/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/origin-point/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/origin-point/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이형주">
+<meta property="og:title" content="원점 최적화: 거리마다 복원한 단면을 더 선명하고 빠르게 — 이형주">
+<meta property="og:description" content="렌즈 배열 영상을 거리마다 겹쳐 복원한 단면의 화질을, 겹치는 기준점을 최적화해 높이고, 그 기준점을 재구성 81번 대신 계산 한 번으로 찾는 연구. ITC-CSCC 2026 구두 발표.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ko-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="bar">
+  <a class="me" href="/kr/"><img src="/img/seal.svg" width="22" height="22" alt="">이형주</a>
+  <nav><span class="langs" role="group" aria-label="언어"><span aria-current="true" lang="ko" title="한국어">KR</span><a href="/jp/research/origin-point/" hreflang="ja" lang="ja" title="日本語">JP</a><a href="/en/research/origin-point/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_Resume_KR" class="cv" href="/files/HyeongjuLee_Resume_KR.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head split">
+  <p class="crumb mono"><a href="/kr/#work">작업·연구</a> / <a href="/kr/research/lens-array/">렌즈 배열 3D 영상 연구</a> / 원점 최적화</p>
+  <ol class="stp" aria-label="사진 한 장이 3D가 되기까지, 이 연구가 붙은 단계"><li><a href="/kr/research/irim/"><span>1</span>렌즈 배열 사진</a></li><li><a href="/kr/research/rim/"><span>2</span>방향별 사진 64장</a></li><li><a href="/kr/research/origin-point/" aria-current="page"><span>3</span>거리 지도</a></li><li><a href="/kr/research/object-depth/"><span>4</span>3D</a></li></ol>
+  <div class="w-t">
+  <h1>거리마다 복원한 단면을, 더 선명하고 빠르게</h1>
+  <p class="what">렌즈 배열 영상을 한 거리에 맞춰 겹치면 그 거리의 단면이 복원되고, 어느 영상을 기준점으로 잡느냐에 따라 화질이 달라집니다. 가장 좋은 기준점을 고르는 방법을 발표했고, 이어서 그 기준점을 반복 없이 바로 계산하게 했습니다.</p>
+  </div>
+  <dl class="kv">
+    <div><dt>발표</dt><dd><span class="nw">ITC-CSCC 2026 ·</span> <span class="nw">방콕 ·</span> <span class="nw">구두 ·</span> <span class="nw">1저자</span></dd></div>
+    <div><dt>이전 발표</dt><dd>ITC-CSCC 2025 외 1편</dd></div>
+    <div><dt>코드</dt><dd><a data-goatcounter-click="github-origin-point-optimization-vcr" href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a></dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <figure class="big-side">
+    <div class="rl-pair"><div><img src="/img/vcr-fixed.webp" width="640" height="640" alt="고정 기준점으로 재생한 해상도 차트. 가운데 작은 막대 묶음이 뭉개져 있다" data-full><p><b>고정 기준점</b></p></div><div><img src="/img/vcr-proposed.webp" width="640" height="640" alt="최적화한 기준점으로 재생한 해상도 차트. 같은 막대 묶음의 경계가 또렷하다" data-full><p><b class="me">최적화한 기준점</b></p></div></div>
+    <figcaption><b>더 선명하게</b><span>영상은 정수 화소 자리에만 놓을 수 있어 겹칠 때마다 반올림 오차가 생깁니다. 이 오차가 가장 작아지는 기준점을 고르면 막대의 경계가 또렷해집니다.</span><small>해상도 차트를 9×9 렌즈 배열 영상으로 재생한 결과 (ITC-CSCC 2026 논문 그림)</small></figcaption>
+  </figure>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>더 빠르게</h2><p class="lead">논문 실험에서 고른 기준점과 화질은 반복 방식과 같았습니다.</p></div>
+  <div>
+    <figure class="infig"><!--fig:origin--><svg class="sys wide" viewBox="0 0 1000 250" role="img" aria-label="반복 방식은 기준점 후보 81곳마다 단면을 재구성해 비교하고, 제안 방식은 카메라 설정값으로 기준점을 계산해 한 번만 재구성합니다" data-still="6"><text class="lbl hi" x="0" y="22">반복 방식</text><path class="cell" d="M0,40h19v19h-19zM23,40h19v19h-19zM46,40h19v19h-19zM69,40h19v19h-19zM92,40h19v19h-19zM115,40h19v19h-19zM138,40h19v19h-19zM161,40h19v19h-19zM184,40h19v19h-19zM0,63h19v19h-19zM23,63h19v19h-19zM46,63h19v19h-19zM69,63h19v19h-19zM92,63h19v19h-19zM115,63h19v19h-19zM138,63h19v19h-19zM161,63h19v19h-19zM184,63h19v19h-19zM0,86h19v19h-19zM23,86h19v19h-19zM46,86h19v19h-19zM69,86h19v19h-19zM92,86h19v19h-19zM115,86h19v19h-19zM138,86h19v19h-19zM161,86h19v19h-19zM184,86h19v19h-19zM0,109h19v19h-19zM23,109h19v19h-19zM46,109h19v19h-19zM69,109h19v19h-19zM92,109h19v19h-19zM115,109h19v19h-19zM138,109h19v19h-19zM161,109h19v19h-19zM184,109h19v19h-19zM0,132h19v19h-19zM23,132h19v19h-19zM46,132h19v19h-19zM69,132h19v19h-19zM92,132h19v19h-19zM115,132h19v19h-19zM138,132h19v19h-19zM161,132h19v19h-19zM184,132h19v19h-19zM0,155h19v19h-19zM23,155h19v19h-19zM46,155h19v19h-19zM69,155h19v19h-19zM92,155h19v19h-19zM115,155h19v19h-19zM138,155h19v19h-19zM161,155h19v19h-19zM184,155h19v19h-19zM0,178h19v19h-19zM23,178h19v19h-19zM46,178h19v19h-19zM69,178h19v19h-19zM92,178h19v19h-19zM115,178h19v19h-19zM138,178h19v19h-19zM161,178h19v19h-19zM184,178h19v19h-19zM0,201h19v19h-19zM23,201h19v19h-19zM46,201h19v19h-19zM69,201h19v19h-19zM92,201h19v19h-19zM115,201h19v19h-19zM138,201h19v19h-19zM161,201h19v19h-19zM184,201h19v19h-19zM0,224h19v19h-19zM23,224h19v19h-19zM46,224h19v19h-19zM69,224h19v19h-19zM92,224h19v19h-19zM115,224h19v19h-19zM138,224h19v19h-19zM161,224h19v19h-19zM184,224h19v19h-19z"/><g opacity="0"><path class="done" d="M0,40h19v19h-19zM23,40h19v19h-19zM46,40h19v19h-19zM69,40h19v19h-19zM92,40h19v19h-19zM115,40h19v19h-19zM138,40h19v19h-19zM161,40h19v19h-19zM184,40h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.1;0.101;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,63h19v19h-19zM23,63h19v19h-19zM46,63h19v19h-19zM69,63h19v19h-19zM92,63h19v19h-19zM115,63h19v19h-19zM138,63h19v19h-19zM161,63h19v19h-19zM184,63h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.2;0.201;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,86h19v19h-19zM23,86h19v19h-19zM46,86h19v19h-19zM69,86h19v19h-19zM92,86h19v19h-19zM115,86h19v19h-19zM138,86h19v19h-19zM161,86h19v19h-19zM184,86h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.3;0.301;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,109h19v19h-19zM23,109h19v19h-19zM46,109h19v19h-19zM69,109h19v19h-19zM92,109h19v19h-19zM115,109h19v19h-19zM138,109h19v19h-19zM161,109h19v19h-19zM184,109h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.4;0.401;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,132h19v19h-19zM23,132h19v19h-19zM46,132h19v19h-19zM69,132h19v19h-19zM92,132h19v19h-19zM115,132h19v19h-19zM138,132h19v19h-19zM161,132h19v19h-19zM184,132h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;0.501;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,155h19v19h-19zM23,155h19v19h-19zM46,155h19v19h-19zM69,155h19v19h-19zM92,155h19v19h-19zM115,155h19v19h-19zM138,155h19v19h-19zM161,155h19v19h-19zM184,155h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.6;0.601;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,178h19v19h-19zM23,178h19v19h-19zM46,178h19v19h-19zM69,178h19v19h-19zM92,178h19v19h-19zM115,178h19v19h-19zM138,178h19v19h-19zM161,178h19v19h-19zM184,178h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.7;0.701;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,201h19v19h-19zM23,201h19v19h-19zM46,201h19v19h-19zM69,201h19v19h-19zM92,201h19v19h-19zM115,201h19v19h-19zM138,201h19v19h-19zM161,201h19v19h-19zM184,201h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.8;0.801;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,224h19v19h-19zM23,224h19v19h-19zM46,224h19v19h-19zM69,224h19v19h-19zM92,224h19v19h-19zM115,224h19v19h-19zM138,224h19v19h-19zM161,224h19v19h-19zM184,224h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.9;0.901;0.97;0.971;1" values="0;0;1;1;0;0"/></g><rect class="cur" width="19" height="19" x="0" y="40"><animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.011;0.022;0.033;0.044;0.056;0.067;0.078;0.089;0.1;0.111;0.122;0.133;0.144;0.156;0.167;0.178;0.189;0.2;0.211;0.222;0.233;0.244;0.256;0.267;0.278;0.289;0.3;0.311;0.322;0.333;0.344;0.356;0.367;0.378;0.389;0.4;0.411;0.422;0.433;0.444;0.456;0.467;0.478;0.489;0.5;0.511;0.522;0.533;0.544;0.556;0.567;0.578;0.589;0.6;0.611;0.622;0.633;0.644;0.656;0.667;0.678;0.689;0.7;0.711;0.722;0.733;0.744;0.756;0.767;0.778;0.789;0.8;0.811;0.822;0.833;0.844;0.856;0.867;0.878;0.889" values="0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184"/><animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.011;0.022;0.033;0.044;0.056;0.067;0.078;0.089;0.1;0.111;0.122;0.133;0.144;0.156;0.167;0.178;0.189;0.2;0.211;0.222;0.233;0.244;0.256;0.267;0.278;0.289;0.3;0.311;0.322;0.333;0.344;0.356;0.367;0.378;0.389;0.4;0.411;0.422;0.433;0.444;0.456;0.467;0.478;0.489;0.5;0.511;0.522;0.533;0.544;0.556;0.567;0.578;0.589;0.6;0.611;0.622;0.633;0.644;0.656;0.667;0.678;0.689;0.7;0.711;0.722;0.733;0.744;0.756;0.767;0.778;0.789;0.8;0.811;0.822;0.833;0.844;0.856;0.867;0.878;0.889" values="40;40;40;40;40;40;40;40;40;63;63;63;63;63;63;63;63;63;86;86;86;86;86;86;86;86;86;109;109;109;109;109;109;109;109;109;132;132;132;132;132;132;132;132;132;155;155;155;155;155;155;155;155;155;178;178;178;178;178;178;178;178;178;201;201;201;201;201;201;201;201;201;224;224;224;224;224;224;224;224;224"/></rect><text class="t" x="232" y="126">재구성 81번</text><text class="s" x="232" y="151">후보마다 단면을 만들어</text><text class="s" x="232" y="171">화질을 비교</text><text class="tag" x="490" y="22">제안 방식</text><rect class="mine fillw" x="490" y="98" width="134" height="88"/><text class="t c" x="557" y="137">카메라 설정값</text><text class="s c" x="557" y="160">으로 계산</text><path class="wire" d="M624,142 H676" id="o1"/><circle r="5" class="tok" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.05;1"><mpath href="#o1"/></animateMotion><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.01;0.011;0.05;0.051;1" values="0;0;1;1;0;0"/></circle><path class="cell" d="M684,40h19v19h-19zM707,40h19v19h-19zM730,40h19v19h-19zM753,40h19v19h-19zM776,40h19v19h-19zM799,40h19v19h-19zM822,40h19v19h-19zM845,40h19v19h-19zM868,40h19v19h-19zM684,63h19v19h-19zM707,63h19v19h-19zM730,63h19v19h-19zM753,63h19v19h-19zM776,63h19v19h-19zM799,63h19v19h-19zM822,63h19v19h-19zM845,63h19v19h-19zM868,63h19v19h-19zM684,86h19v19h-19zM707,86h19v19h-19zM730,86h19v19h-19zM753,86h19v19h-19zM776,86h19v19h-19zM799,86h19v19h-19zM822,86h19v19h-19zM845,86h19v19h-19zM868,86h19v19h-19zM684,109h19v19h-19zM707,109h19v19h-19zM730,109h19v19h-19zM753,109h19v19h-19zM776,109h19v19h-19zM799,109h19v19h-19zM822,109h19v19h-19zM845,109h19v19h-19zM868,109h19v19h-19zM684,132h19v19h-19zM707,132h19v19h-19zM730,132h19v19h-19zM753,132h19v19h-19zM776,132h19v19h-19zM799,132h19v19h-19zM822,132h19v19h-19zM845,132h19v19h-19zM868,132h19v19h-19zM684,155h19v19h-19zM707,155h19v19h-19zM730,155h19v19h-19zM753,155h19v19h-19zM776,155h19v19h-19zM799,155h19v19h-19zM822,155h19v19h-19zM845,155h19v19h-19zM868,155h19v19h-19zM684,178h19v19h-19zM707,178h19v19h-19zM730,178h19v19h-19zM753,178h19v19h-19zM776,178h19v19h-19zM799,178h19v19h-19zM822,178h19v19h-19zM845,178h19v19h-19zM868,178h19v19h-19zM684,201h19v19h-19zM707,201h19v19h-19zM730,201h19v19h-19zM753,201h19v19h-19zM776,201h19v19h-19zM799,201h19v19h-19zM822,201h19v19h-19zM845,201h19v19h-19zM868,201h19v19h-19zM684,224h19v19h-19zM707,224h19v19h-19zM730,224h19v19h-19zM753,224h19v19h-19zM776,224h19v19h-19zM799,224h19v19h-19zM822,224h19v19h-19zM845,224h19v19h-19zM868,224h19v19h-19z"/><g opacity="0"><rect class="sqf" x="753" y="109" width="19" height="19"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.05;0.051;0.97;0.971;1" values="0;0;1;1;0;0"/></g><text class="t" x="912" y="147">재구성 <tspan class="hot">1번</tspan></text></svg><!--/fig--></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>거리마다의 단면</h2><p class="lead">같은 사진을 세 거리에 맞춰 겹친 결과입니다. 그 거리에 있는 것만 선명합니다.</p></div>
+  <div>
+    <figure class="infig rl-pair rl-3"><div><img src="/img/lab-slice-1.webp" width="512" height="352" alt="가까운 거리의 단면. 앞의 수화기가 선명하고 뒤는 흐리다" data-full><p><b>가까이</b></p></div><div><img src="/img/lab-slice-2.webp" width="512" height="352" alt="가운데 거리의 단면. 귤과 사탕 통이 선명하다" data-full><p><b>가운데</b></p></div><div><img src="/img/lab-slice-3.webp" width="512" height="352" alt="먼 거리의 단면. 뒤의 선글라스와 병이 선명하고 앞은 흐리다" data-full><p><b>멀리</b></p></div><figcaption>공개 데이터: Stanford Lytro Light Field Archive, general_43 (Raj 외, 2016)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>논문</h2></div>
+  <div>
+    <ul class="did c3">
+      <li><b>ITC-CSCC 2026 · 방콕 · 구두 발표</b><p lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><b>ITC-CSCC 2025 · 서울 · 포스터</b><p lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><b>Photonics Conference 2024 · 국내 · 포스터</b><p>원점 최적화를 이용한 체적 컴퓨터 재생의 이미지 향상 (학부 연구실)</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/kr/research/rim/">← 이전<b>RIM: 방향별 사진을 더 선명하게</b></a>
+  <a href="/kr/research/object-depth/" style="text-align:right">다음 →<b>물체와 물체별 거리 (학위논문)</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+</body>
+</html>

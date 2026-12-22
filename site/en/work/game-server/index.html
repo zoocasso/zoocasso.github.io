@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A play-record collection server for a community rhythm game. I built and ran the server, database and security with FastAPI, MySQL and Cloudflare, and in 2026 rewrote it, added tests, and open-sourced it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community rhythm game server — Hyeongju Lee</title>
+<link rel="canonical" href="https://zoocasso.github.io/en/work/game-server/">
+<meta property="og:url" content="https://zoocasso.github.io/en/work/game-server/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/work/game-server/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/work/game-server/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/work/game-server/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyeongju Lee">
+<meta property="og:title" content="Community rhythm game server — Hyeongju Lee">
+<meta property="og:description" content="A play-record collection server for a community rhythm game. I built and ran the server, database and security with FastAPI, MySQL and Cloudflare, and in 2026 rewrote it, added tests, and open-sourced it.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-en-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar">
+  <a class="me" href="/en/"><img src="/img/seal.svg" width="22" height="22" alt="">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="/kr/work/game-server/" hreflang="ko" lang="ko" title="한국어">KR</a><a href="/jp/work/game-server/" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_CV_EN" class="cv" href="/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head">
+  <p class="crumb mono"><a href="/en/#work">Work and research</a> / 04 · Community rhythm game server</p>
+  <h1>I ran the server for a rhythm game whose traffic surged with every update</h1>
+  <p class="what">A play-record collection server for a community rhythm game. I built the server, database and security, and ran it as a live service.</p>
+  <dl class="kv">
+    <div><dt>Type</dt><dd>Side project · team of two</dd></div>
+    <div><dt>In service</dt><dd>2023.08 – 2024.02</dd></div>
+    <div><dt>My part</dt><dd>Server · DB · security (design, deployment, operation)</dd></div>
+    <div><dt>Public code</dt><dd><a data-goatcounter-click="github-rhythm-game-server" href="https://github.com/zoocasso/rhythm-game-server" target="_blank" rel="noopener">rhythm-game-server ↗</a></dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <p class="stage-h">The live service (2023–2024)</p>
+  <figure class="pgm noright" aria-label="Service structure: play records from the game client pass through Cloudflare to a FastAPI server on AWS EC2 and are stored in MySQL on AWS RDS">
+    <div class="pgm-grid">
+      <div class="pgm-side">
+        <p class="pgm-h">Sender</p>
+        <div class="pgm-box other"><b>Game client</b><span>Sends play counts for the 8 charts of each song</span></div>
+      </div>
+      <div class="pgm-arrow" aria-hidden="true"></div>
+      <div class="pgm-main">
+        <p class="pgm-h mine">Built and run by me</p>
+        <ol class="pgm-steps">
+          <li><i>Front</i><b>Cloudflare</b><span>Proxy · WAF. Filters requests in front of a single server</span></li>
+          <li><i>API server</i><b>FastAPI</b><span>Deployed with Docker on AWS EC2. Receives, checks and stores records</span></li>
+          <li><i>Store</i><b>MySQL</b><span>AWS RDS. Play records by device, song and chart</span></li>
+        </ol>
+      </div>
+    </div>
+  </figure>
+  <div class="terms one">
+    <div class="term"><span class="c"># request sent by the game</span>
+<span class="k">POST</span> /insert_playcount
+{"device_id": "…",
+ "count_log": "{'playDatas': ['Sample Song*3*1*0*0*2*0*0*0']}"}
+
+<span class="c"># server response</span>
+{"saved": 8, "unknown_titles": [], "report_id": "…", "duplicate": false}</div>
+    <p class="cap">One line holds a song title and the play counts of its 8 charts. The released game uses this format as is, so it stayed unchanged whenever the server changed.</p>
+  </div>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>Added when I rewrote it as public code</h2><p class="lead">In 2026 I rewrote the server I had operated, added tests, and open-sourced it. All four were added then, each covered by tests that CI keeps running.</p></div>
+  <div class="fix">
+    <ul class="fix-list">
+      <li><b>Every request answered under load</b><p>Each request holds a DB connection only for the moment it is needed, so a burst of requests does not fail waiting for a connection. A concurrency test keeps checking this in CI.</p></li>
+      <li><b>Resends stored once</b><p>If the same report number arrives again, it is not stored and the answer is &ldquo;duplicate&rdquo;. Even two identical requests at the same moment leave only one record.</p></li>
+      <li><b>Song titles compared exactly</b><p>MySQL&#39;s default settings treat &ldquo;Song&rdquo; and &ldquo;SONG&rdquo;, or &ldquo;うた&rdquo; and &ldquo;ウタ&rdquo;, as the same song. Titles are now compared character for character.</p></li>
+      <li><b>Bad input rejected at once</b><p>The format is checked before anything is read, and bad input or oversized requests come back as errors.</p></li>
+    </ul>
+    <div class="fix-ci">
+      <div class="ci-row" role="table" aria-label="GitHub Actions run, 2026-11-30">
+        <p class="ci-h"># GitHub Actions · run on 2026-11-30</p>
+        <div role="row"><span role="cell">ruff check</span><b role="cell">All checks passed</b></div>
+        <div role="row"><span role="cell">pytest · SQLite</span><b role="cell">100 passed, 4 skipped</b></div>
+        <div role="row"><span role="cell">pytest · MySQL 8.0</span><b role="cell">104 passed</b></div>
+        <div role="row"><span role="cell">pytest · MySQL 8.4</span><b role="cell">104 passed</b></div>
+      </div>
+      <p class="cap">CI record of the public repository. The 4 tests skipped on SQLite need MySQL to run.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div><h2>Stack</h2></div>
+  <div><p class="body">Python · FastAPI · SQLAlchemy · MySQL · Docker · AWS EC2·RDS · Cloudflare · GitHub Actions</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/en/work/genomics/">← Previous<b>Genomic variant report</b></a>
+  <a href="/en/research/lens-array/" style="text-align:right">Next →<b>Lens array 3D imaging research</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+</body>
+</html>

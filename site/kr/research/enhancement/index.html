@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="어둡거나 안개 낀 영상을 또렷하게 만드는 방법을 대학원에서 처음부터 직접 개발하고 있습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저조도·안개 화질 개선 — 이형주</title>
+<link rel="canonical" href="https://zoocasso.github.io/kr/research/enhancement/">
+<meta property="og:url" content="https://zoocasso.github.io/kr/research/enhancement/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/enhancement/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/enhancement/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/enhancement/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이형주">
+<meta property="og:title" content="저조도·안개 화질 개선 — 이형주">
+<meta property="og:description" content="어둡거나 안개 낀 영상을 또렷하게 만드는 방법을 대학원에서 처음부터 직접 개발하고 있습니다.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ko-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="bar">
+  <a class="me" href="/kr/"><img src="/img/seal.svg" width="22" height="22" alt="">이형주</a>
+  <nav><span class="langs" role="group" aria-label="언어"><span aria-current="true" lang="ko" title="한국어">KR</span><a href="/jp/research/enhancement/" hreflang="ja" lang="ja" title="日本語">JP</a><a href="/en/research/enhancement/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_Resume_KR" class="cv" href="/files/HyeongjuLee_Resume_KR.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+
+<header class="w-head split">
+  <p class="crumb mono"><a href="/kr/#work">작업·연구</a> / 06 · 저조도·안개 화질 개선</p>
+  <div class="w-t">
+  <h1>어둡거나 안개 낀 영상을 또렷하게 만드는 방법을, 대학원에서 처음부터 직접 개발하고 있습니다</h1>
+  <p class="what"><a href="/kr/research/xr-headset/">학부 때 XR 작업</a>은 발표된 방법을 기기에 옮긴 것이고, 이 연구는 화질을 높이는 방법 자체를 새로 만듭니다.</p>
+  </div>
+  <dl class="kv">
+    <div><dt>소속</dt><dd>규슈공업대학교 대학원</dd></div>
+    <div><dt>기간</dt><dd>2025.04 – 현재</dd></div>
+    <div><dt>맡은 일</dt><dd>방법 개발 · 구현</dd></div>
+  </dl>
+</header>
+
+<div class="stage"><div class="in">
+  <p class="stage-h">공개 사진에 적용한 결과</p>
+  <div class="enx">
+    <figure class="ba">
+      <div class="ba-box" style="--x:38%">
+        <img class="ba-out" src="/img/enh-fog-1-out.webp" width="1600" height="1067" alt="같은 사진을 처리해 벤치와 잔디, 나무가 또렷해진 결과">
+        <img class="ba-in" src="/img/enh-fog-1-in.webp" width="1600" height="1067" alt="안개 낀 정원의 흰 벤치 사진">
+        <span class="ba-l">원본</span><span class="ba-r">결과</span>
+        <i class="ba-line" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="38" aria-label="원본과 결과를 나누는 위치">
+      </div>
+    </figure>
+    <div class="enx-pick" role="group" aria-label="사진 고르기">
+      <div>
+        <h3>안개</h3>
+        <ul>
+          <li><button type="button" aria-pressed="true" data-kind="안개" data-in="/img/enh-fog-1-in.webp" data-out="/img/enh-fog-1-out.webp" data-in-alt="안개 낀 정원의 흰 벤치 사진" data-out-alt="같은 사진을 처리해 벤치와 잔디, 나무가 또렷해진 결과"><img src="/img/enh-fog-1-th.webp" width="400" height="267" alt=""><span>벤치</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="안개" data-in="/img/enh-fog-5-in.webp" data-out="/img/enh-fog-5-out.webp" data-in-alt="안개 낀 항구에 배들이 정박한 사진" data-out-alt="같은 사진을 처리해 배와 돛대, 뒤쪽 건물이 또렷해진 결과"><img src="/img/enh-fog-5-th.webp" width="400" height="267" alt=""><span>항구</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="안개" data-in="/img/enh-fog-6-in.webp" data-out="/img/enh-fog-6-out.webp" data-in-alt="안개 낀 도로를 달리는 자동차 사진" data-out-alt="같은 사진을 처리해 나무와 난간, 젖은 도로가 또렷해진 결과"><img src="/img/enh-fog-6-th.webp" width="400" height="267" alt=""><span>도로</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="안개" data-in="/img/enh-fog-7-in.webp" data-out="/img/enh-fog-7-out.webp" data-in-alt="짙은 안개로 뿌옇게 보이는 실내 자전거 사진" data-out-alt="같은 사진을 처리해 자전거 바퀴살과 글자가 보이는 결과"><img src="/img/enh-fog-7-th.webp" width="400" height="267" alt=""><span>자전거</span></button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>어둠</h3>
+        <ul>
+          <li><button type="button" aria-pressed="false" data-kind="어둠" data-in="/img/enh-dark-in.webp" data-out="/img/enh-dark-out.webp" data-in-alt="거의 검게 보이는 어두운 실내 사진" data-out-alt="같은 사진을 처리해 사람과 장비가 보이는 결과"><img src="/img/enh-dark-th.webp" width="400" height="267" alt=""><span>작업실</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="어둠" data-in="/img/enh-dark-4-in.webp" data-out="/img/enh-dark-4-out.webp" data-in-alt="거의 검게 보이는 밤의 성당 사진" data-out-alt="같은 사진을 처리해 성당 벽과 창문, 뒤쪽 건물이 보이는 결과"><img src="/img/enh-dark-4-th.webp" width="400" height="267" alt=""><span>성당</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="어둠" data-in="/img/enh-dark-5-in.webp" data-out="/img/enh-dark-5-out.webp" data-in-alt="거의 검게 보이는 손 위의 기판 사진" data-out-alt="같은 사진을 처리해 손과 초록색 기판, 단자가 보이는 결과"><img src="/img/enh-dark-5-th.webp" width="400" height="267" alt=""><span>기판</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="어둠" data-in="/img/enh-dark-3-in.webp" data-out="/img/enh-dark-3-out.webp" data-in-alt="어두운 밤 광장 사진" data-out-alt="같은 사진을 처리해 건물과 바닥이 보이는 결과"><img src="/img/enh-dark-3-th.webp" width="400" height="267" alt=""><span>밤거리</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="enx-src">벤치 NH-HAZE (Ancuti et al., CVPRW 2020) · 자전거 Dense-Haze (Ancuti et al., ICIP 2019) · 항구 <a href="https://commons.wikimedia.org/wiki/File:RS009.jpg">RussellStone</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>) · 도로 <a href="https://commons.wikimedia.org/wiki/File:Fog_at_Snake_River_Bridge_(55628439688).jpg">Grand Teton NPS</a><br>어둠 SI-HDR (Hanji et al., SIGGRAPH 2022, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>) · 결과는 원본을 가공한 것</p>
+</div></div>
+
+<nav class="next"><div class="in">
+  <a href="/kr/research/lens-array/">← 이전<b>렌즈 배열 3D 영상 연구</b></a>
+  <a href="/kr/research/xr-headset/" style="text-align:right">다음 →<b>XR 헤드셋 영상 개선</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+<script>
+(function(){
+  var box = document.querySelector('.enx .ba-box'), r = box.querySelector('input'), vin = box.querySelector('.ba-in'), vout = box.querySelector('.ba-out');
+  var btns = [].slice.call(document.querySelectorAll('.enx-pick button')), cur = btns[0];
+  r.addEventListener('input', function(){ box.style.setProperty('--x', r.value + '%'); });
+  function get(b){ return b._p || (b._p = Promise.all([b.dataset.in, b.dataset.out].map(function(u){ var m = new Image(); m.src = u; return m.decode().catch(function(){}); }))); }
+  btns.forEach(function(b){
+    b.addEventListener('pointerenter', function(){ get(b); });
+    b.addEventListener('click', function(){
+      cur = b; btns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      get(b).then(function(){   // both halves change together, once both are ready
+        if (cur !== b) return;
+        vin.src = b.dataset.in; vin.alt = b.dataset.inAlt; vout.src = b.dataset.out; vout.alt = b.dataset.outAlt;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

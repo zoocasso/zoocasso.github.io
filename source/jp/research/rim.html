@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="レンズアレイの写真に収められた方向の情報を解像度に変え、方向ごとの写真をより鮮明にする方法（RIM）。ICMV 2026 最優秀ポスター賞。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIM：方向ごとの写真を、より鮮明に — イ・ヒョンジュ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar">
+  <a class="me" href="../index.html"><img src="../../img/seal.svg" width="22" height="22" alt="">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="../../research/rim.html" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="../../en/research/rim.html" hreflang="en" lang="en" title="English">EN</a></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_JP.pdf" target="_blank" rel="noopener">職務経歴書 ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / <a href="lens-array.html">レンズアレイ3D映像の研究</a> / RIM</p>
+  <ol class="stp" aria-label="写真1枚が3Dになるまで：この研究がある段階"><li><a href="irim.html"><span>1</span>レンズアレイの写真</a></li><li><a href="rim.html" aria-current="page"><span>2</span>方向ごとの写真64枚</a></li><li><a href="origin-point.html"><span>3</span>距離マップ</a></li><li><a href="object-depth.html"><span>4</span>3D</a></li></ol>
+  <h1>方向の情報を解像度に変え、方向ごとの写真をより鮮明に</h1>
+  <p class="what">レンズアレイカメラは1枚に複数の方向を収める代わりに、方向ごとの写真1枚の解像度が低くなります。画素を捨てたり重ねたりせず1対1で並べ直し、方向の情報を解像度に変える方法（RIM）を作りました。学習は使わず、光学的な計算だけで行います。</p>
+  <dl class="kv">
+    <div><dt>学会</dt><dd>ICMV 2026 · ブダペスト</dd></div>
+    <div><dt>発表</dt><dd>ポスター · 筆頭著者</dd></div>
+    <div><dt>受賞</dt><dd>最優秀ポスター賞</dd></div>
+    <div><dt>コード</dt><dd><a href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">公開 ↗</a></dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>結果</h2></div>
+  <div>
+    <p class="rl-res">公開されているLytroの7シーンで、画質と物体検出の性能をともに高めました。</p>
+    <figure class="rl-fig"><img src="../../img/rim-usaf-panels.webp" alt="解像度チャートを3通りで示した図。左はつぶれており、中央の提案手法は右の基準画像に近い" data-full><figcaption>合成した解像度チャート。左：レンズ1つが写した小さな像。中央：提案手法で作った方向ごとの写真。右：同じ方向の基準画像。（ICMV 2026 論文の図）</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>論文</h2></div>
+  <div>
+    <ul class="pp">
+      <li><p class="pp-v">ICMV 2026 · ブダペスト · ポスター <em>最優秀ポスター賞</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>コード</h2></div>
+  <div>
+    <p class="rl-code"><a href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">ray-based-inverse-mapping ↗</a> RIMとiRIMを、テスト付きで整理して公開しました。</p>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="irim.html">← 前へ<b>iRIM：複数台のカメラの写真を、レンズアレイの写真に</b></a>
+  <a href="origin-point.html" style="text-align:right">次へ →<b>原点最適化：距離ごとに再構成した断面を、より鮮明に</b></a>
+</div></nav>
+<script src="../../lb.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# 이형주 (Hyeongju Lee)
+
+> 데이터 엔지니어 · 3D 영상 연구. 실무 2년 5개월(비전인사이드, 2022.07–2024.11). 규슈공업대학교 석사과정, 2027년 3월 졸업 예정. 연락: zoocasso1590@gmail.com
+
+이 파일은 사람용 사이트와 같은 사실을 기계가 읽기 쉽게 모은 것입니다. 숨긴 내용은 없습니다. 항목은 홈 목차와 같은 순서입니다.
+
+## 작업과 연구
+- [히타치 공동연구 (2025.04–)](work/hitachi.html): 규슈공대 연구실 지원연구원(파트타임)으로 참여. 머신비전 카메라 제어부터 학습용 데이터셋 전처리까지 Python 파이프라인과 PyQt GUI로 다시 작성. 2026년 9~10월 네덜란드 현지 실험실에 배포, 히타치 담당자가 직접 사용. 공동연구 기밀이라 코드·데이터 비공개.
+- [KISTI 발주 과제 (2022.08–2024.11)](work/kisti.html): KISTI 발주 공공 R&D 플랫폼에서 비전인사이드 쪽 데이터 엔지니어로 수집·적재·서빙 전담. 분석 모델 3개 개발, FastAPI·관리 화면. 후속 본사업 계약으로 이어짐.
+- [유전체 변이 리포트 (2022.08–2023.09)](work/genomics.html): 개인 유전체 파일(VCF·칩)을 dbSNP·GWAS Catalog·1000 Genomes·UniProt과 이어 위험도와 근거를 보여 주는 웹 서비스. 파이프라인·백엔드·프런트엔드 구현. 코드: https://github.com/zoocasso/bio_fastapi
+- [커뮤니티 리듬게임 서버 (2023.08–2024.02)](work/game-server.html): 2인 팀에서 서버·DB·보안 담당(FastAPI, Docker, AWS EC2·RDS, Cloudflare). 코드: https://github.com/zoocasso/rhythm-game-server
+- [렌즈 배열 3D 영상 연구 (2025–)](research/lens-array.html): ICMV 2026 최우수 포스터상. 1저자 논문 4편(ICMV 2026, ICCAS 2026, ITC-CSCC 2026, ITC-CSCC 2025). 진행 중: 물체와 물체별 깊이를 함께 찾는 연구(석사 학위논문·저널 투고 준비 중).
+  - 메인 페이지는 사진 한 장이 3D가 되기까지 네 단계(렌즈 배열 사진 → 방향별 사진 64장 → 거리 지도 → 3D)를 공개 데이터(Stanford Lytro Light Field Archive, general_43)로 보여 주고, 단계마다 해당 연구로 이어짐. 거리 지도 단계에서는 누른 곳의 거리에 맞춰 겹친 단면을 볼 수 있음(미리 계산한 이미지·영상).
+  - [iRIM](research/irim.html): 일반 카메라 여러 대의 사진을 가상의 렌즈 배열 영상으로 다시 배치하는 방법. ICCAS 2026 1저자. 3D 그래픽 장면으로 검증, 실제 렌즈 배열 디스플레이 실험.
+  - [RIM](research/rim.html): 렌즈 배열 사진의 방향 정보를 해상도로 바꿔 방향별 사진을 더 선명하게 하는 방법. 학습 없이 광학 계산만 사용. ICMV 2026 최우수 포스터상. 코드: https://github.com/zoocasso/ray-based-inverse-mapping
+  - [원점 최적화](research/origin-point.html): 거리마다 복원한 단면의 화질을 겹치는 기준점 최적화로 높이고, 가장 좋은 기준점을 재구성을 되풀이하지 않고 카메라 설정값으로 바로 계산함. ITC-CSCC 2026(구두)·ITC-CSCC 2025·Photonics Conference 2024. 코드: https://github.com/zoocasso/origin-point-optimization-vcr
+  - [물체별 거리 (학위논문)](research/object-depth.html): 전처리된 렌즈 배열 영상에서 물체를 한 번 찾고 그 상자 안에서만 초점을 다시 맞춰, 물체별 깊이를 데스크톱 GPU로 실시간 추정. 저널 투고 준비 중.
+- [저조도·안개 화질 개선 (2025.04–, 대학원)](research/enhancement.html): 어둡거나 안개 낀 영상을 또렷하게 만드는 방법을 처음부터 직접 개발 중. 공개 사진(NH-HAZE, Dense-Haze, SI-HDR 등)에 적용한 결과만 공개.
+- [XR 헤드셋 영상 개선 (2024.11, 학부 연구실)](research/xr-headset.html): 발표된 안개·저조도 개선 방법을 C++/OpenCV로 다시 구현해 Android 네이티브 플러그인(arm64)으로 빌드하고 Unity 앱에 연동, Metalens 2 헤드셋 안에서 카메라 영상을 실시간으로 처리해 메이커톤 본선 무대에서 시연. 팀 3DOS(학부 연구실 5명 등록)에서 개발·발표·무대 시연 담당. 자료: https://github.com/zoocasso/realtime-vision-xr-device
+
+
+## 그 밖에
+- 공개 저장소: https://github.com/zoocasso (고정 저장소: bio_fastapi, rhythm-game-server, ray-based-inverse-mapping, origin-point-optimization-vcr, realtime-vision-xr-device(자료), zoocasso.github.io)
+- 회사 DB·배치 운영 (2022–2024, 비전인사이드 과제 전반): MySQL 키·인덱스·조인 설계, 쿼리 최적화, 백업·복원, 모니터링, 수집·집계·백업 배치의 작성과 운영.
+## 이력
+- 규슈공업대학교 대학원 정보창성공학전공 석사과정 (2025.04–2027.03, 2027년 3월 졸업 예정)
+- 비전인사이드 데이터 엔지니어, 대리 (2022.07–2024.11), 병역 필(산업기능요원)
+- 한경국립대학교 전기전자제어공학과 학사 (2018.03–2025.02)
+- SQLD (2023.10) · 일본어 비즈니스 회화 · 영어 일상 회화
+- 로타리 요네야마 기념장학회 장학생 (2026)
+
+## 기술
+Python, SQL, MySQL, pandas, Selenium, FastAPI, Docker, Linux, AWS EC2·RDS, PyTorch, scikit-learn, OpenCV, CuPy, Java, Spring, C++, MATLAB

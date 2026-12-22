@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="レンズアレイカメラで撮った写真1枚が3Dになるまでの4つの段階と、段階ごとにより鮮明に、より速くした研究。ICMV 2026 最優秀ポスター賞、国際会議の筆頭著者論文4本。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レンズアレイ3D映像の研究 — イ・ヒョンジュ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar">
+  <a class="me" href="../index.html"><img src="../../img/seal.svg" width="22" height="22" alt="">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="../../research/lens-array.html" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="../../en/research/lens-array.html" hreflang="en" lang="en" title="English">EN</a></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_JP.pdf" target="_blank" rel="noopener">職務経歴書 ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / 05 · レンズアレイ3D映像の研究</p>
+  <h1>レンズアレイで撮った写真1枚から、より鮮明に、より速く3D映像を再構成します</h1>
+  <p class="what">レンズアレイカメラは、1枚の写真に複数の方向から見た像をまとめて記録します。この1枚が3Dになるまでには4つの段階があり、段階ごとに私の研究があります。</p>
+  <dl class="kv">
+    <div><dt>所属</dt><dd>九州工業大学大学院 修士課程</dd></div>
+    <div><dt>期間</dt><dd>2025.04 – 現在</dd></div>
+    <div><dt>論文</dt><dd>国際会議 筆頭著者論文4本</dd></div>
+    <div><dt>受賞</dt><dd>ICMV 2026 最優秀ポスター賞</dd></div>
+  </dl>
+</header>
+<div class="lf-band" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
+  <h2 class="fl-h">写真1枚が3Dになるまで</h2>
+  <ol class="fl" id="flow">
+    <li id="s1">
+      <div class="fl-t"><span class="fl-n">1</span><h2>レンズアレイの写真</h2><p>約18万個の小さなレンズが一度に撮影します。拡大すると、レンズごとに小さな像が見えます。</p></div>
+      <a class="fl-r" href="irim.html"><span class="k">私の研究 · iRIM</span><b>複数台のカメラの写真を、レンズアレイの写真に</b><span class="s">メガネなしで見る3Dディスプレイに表示できます。</span><span class="v"><span>ICCAS 2026 · ポスター</span><span class="go">詳しく →</span></span></a>
+      <div class="fl-lens">
+        <figure><div class="fl-at"><img src="../../img/lab-lens-whole.webp" width="1024" height="704" alt="レンズアレイカメラで撮った机の上の写真全体。電話機、みかん、サングラス、ミントの缶が写っている"><span class="fl-box" style="left:48.83%;top:49.72%;width:4.69%;height:4.55%"></span></div><figcaption>全体</figcaption></figure>
+        <figure><img class="px" src="../../img/lab-lens-zoom.webp" width="336" height="224" alt="赤い枠を拡大した様子。丸いレンズがびっしり並び、レンズごとにミントの缶の赤い縁の一部が小さく写っている"><figcaption>赤い枠の拡大</figcaption></figure>
+      </div>
+    </li>
+    <li id="s2">
+      <div class="fl-t"><span class="fl-n">2</span><h2>方向ごとの写真64枚</h2><p>レンズごとに同じ位置を集めると、少しずつ違う方向から見た写真64枚になります。めくってみると、近くのものと遠くのものが違う動きをします。</p></div>
+      <a class="fl-r" href="rim.html"><span class="k">私の研究 · RIM</span><b>64枚の1枚1枚を、より鮮明に</b><span class="s">画素を捨てずに並べ直し、方向の情報を解像度に変えます。</span><span class="v"><span>ICMV 2026 · <em>最優秀ポスター賞</em></span><span class="go">詳しく →</span></span></a>
+      <figure class="fl-m"><video muted loop playsinline preload="none" poster="../../img/lab-views.webp" src="../../img/lab-views.mp4" aria-label="64枚を順にめくる映像。近くの電話機と遠くの背景が違う動きをし、右上の8×8のマスに今見えている1枚が示される"></video></figure>
+    </li>
+    <li id="s3">
+      <div class="fl-t"><span class="fl-n">3</span><h2>距離マップ</h2><p>方向ごとの写真をある距離に合わせて重ねると、その距離にあるものだけがくっきり重なります。96段階の距離ごとに重ねてみて、点ごとに最もよく重なる距離を選ぶと距離マップになります。模様がなく測りにくい所は、同じ物体の近くの点から埋めます。</p><p class="fl-try">写真か距離マップをクリックしてみてください。その距離に合わせて重ねます。</p></div>
+      <a class="fl-r" href="origin-point.html"><span class="k">私の研究 · 原点最適化</span><b>距離ごとに再構成した断面を、より鮮明に</b><span class="s">重ねる基準点によって断面の画質が変わります。最適な基準点を1回の計算で求めます。</span><span class="v"><span>ITC-CSCC 2026 ほか2本</span><span class="go">詳しく →</span></span></a>
+      <div class="fl-pair fl-focus" id="focus">
+        <figure><div class="fl-at"><img src="../../img/lab-photo.webp" width="1024" height="704" alt="64枚のうちの1枚"><canvas class="fx" width="512" height="352" aria-hidden="true"></canvas></div><figcaption>その距離で再構成した断面</figcaption></figure>
+        <figure><div class="fl-at"><img src="../../img/lab-depth.webp" width="1024" height="704" alt="距離マップ。手前の電話機は明るく、みかんとミントの缶は中間、奥の背景は暗い"><canvas class="fx" width="512" height="352" aria-hidden="true"></canvas></div><figcaption>距離マップ · 明るいほど近い · 赤い所が今重ねている距離</figcaption></figure>
+        <label class="fl-sl"><span>近く</span><input type="range" min="0" max="31" step="0.01" value="14" aria-label="重ねる距離"><span>遠く</span></label>
+      </div>
+    </li>
+    <li id="s4"><span id="next-step" class="anchor-alias"></span>
+      <div class="fl-t"><span class="fl-n">4</span><h2>3D</h2><p>点ごとに求めた距離だけ立ち上げると、写真1枚が3Dになります。</p></div>
+      <a class="fl-r" href="object-depth.html"><span class="k">進行中 · 修士論文</span><b>物体を見つけ、物体ごとの距離を</b><span class="s">前処理したレンズアレイ画像から、物体ごとの深度をデスクトップGPUでリアルタイムに推定します。</span><span class="v"><span>論文誌への投稿を準備中</span><span class="go">詳しく →</span></span></a>
+      <figure class="fl-m" id="turn"><video muted loop playsinline preload="none" poster="../../img/lab-3d.webp" src="../../img/lab-3d.mp4" aria-label="平らな写真が距離に応じて立ち上がって3Dになり、左右に回って手前と奥の物体が分かれて見える映像"></video></figure>
+    </li>
+  </ol>
+  <p class="lf-credit">写真：Stanford Lytro Light Field Archive、general_43（Raj ほか, 2016）· 一部を切り出して非商用のデモに使用</p>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>技術</h2></div>
+  <div><p class="body">Python · NumPy · CuPy · PyTorch · OpenCV · MATLAB · Blender</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="../work/game-server.html">← 前へ<b>コミュニティのリズムゲーム用サーバー</b></a>
+  <a href="enhancement.html" style="text-align:right">次へ →<b>低照度・霧の画質改善</b></a>
+</div></nav>
+<script>
+(() => {
+'use strict';
+// steps appear in order as they come into view; the two videos play only while on screen
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps = document.querySelectorAll('#flow > li'), vids = document.querySelectorAll('#flow video');
+if (still || !('IntersectionObserver' in window)) { vids.forEach((v) => (v.controls = true)); return; }
+document.getElementById('flow').classList.add('rv');
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } }), { threshold: 0.25 });
+steps.forEach((li) => seen.observe(li));
+const play = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => (e.target.controls = true)); else e.target.pause(); }), { threshold: 0.4 });
+vids.forEach((v) => play.observe(v));
+})();
+</script>
+<script>
+(() => {
+'use strict';
+// ③ the photo overlapped at 32 distances (computed beforehand, one image); pressing a point overlaps at that point's distance
+const box = document.getElementById('focus');
+if (!box) return;
+const [cp, cd] = box.querySelectorAll('canvas'), range = box.querySelector('input'), imgD = box.querySelectorAll('img')[1];
+const K = 32, FW = 512, FH = 352, xp = cp.getContext('2d'), xd = cd.getContext('2d');
+let sheet = null, gray = null, fmap = null, cur = +range.value, pt = null, tw = null, user = false;
+// frame k overlaps where the distance map shows x = k/(K-1); the map's grey value is 255 * (0.96 - 0.86 * x^0.8)
+const frameOf = (g) => Math.max(0, Math.min(K - 1, Math.pow(Math.max(0, (0.96 - g / 255) / 0.86), 1.25) * (K - 1)));
+function ring(x, p) { x.beginPath(); x.arc(p[0], p[1], 9, 0, 2 * Math.PI); x.lineWidth = 2.5; x.strokeStyle = '#fff'; x.stroke(); x.lineWidth = 1.5; x.strokeStyle = '#A4243B'; x.stroke(); }
+function draw() {
+  if (!sheet || !fmap) return;
+  const k0 = Math.floor(cur), k1 = Math.min(K - 1, k0 + 1), w = cur - k0, at = (k) => [(k % 4) * FW, Math.floor(k / 4) * FH];
+  xp.globalAlpha = 1; xp.drawImage(sheet, ...at(k0), FW, FH, 0, 0, FW, FH);
+  if (w > 0.01) { xp.globalAlpha = w; xp.drawImage(sheet, ...at(k1), FW, FH, 0, 0, FW, FH); xp.globalAlpha = 1; }
+  const o = xd.createImageData(FW, FH), d = o.data;
+  for (let i = 0, j = 0; i < fmap.length; i++, j += 4) {
+    const g = gray[i], a = Math.max(0, 1 - Math.abs(fmap[i] - cur) / 1.6);
+    d[j] = g + (164 - g) * a; d[j + 1] = g + (36 - g) * a; d[j + 2] = g + (59 - g) * a; d[j + 3] = 255;
+  }
+  xd.putImageData(o, 0, 0);
+  if (pt) { ring(xp, pt); ring(xd, pt); }
+  range.value = cur;
+}
+function go(to, ms) {   // ease the overlap distance to frame `to`
+  const from = cur, t0 = performance.now(), me = { to }; tw = me;
+  const step = (now) => { if (tw !== me) return; const e = Math.min(1, (now - t0) / ms), s = e * e * (3 - 2 * e);
+    cur = from + (to - from) * s; draw(); if (e < 1) requestAnimationFrame(step); else tw = null; };
+  requestAnimationFrame(step);
+}
+function press(e) {
+  if (!fmap) return; user = true;
+  const r = e.currentTarget.getBoundingClientRect(), x = Math.round((e.clientX - r.left) / r.width * FW), y = Math.round((e.clientY - r.top) / r.height * FH);
+  const v = [];
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const yy = Math.min(FH - 1, Math.max(0, y + dy)), xx = Math.min(FW - 1, Math.max(0, x + dx)); v.push(fmap[yy * FW + xx]); }
+  v.sort((a, b) => a - b); pt = [x, y]; go(v[v.length >> 1], 700);
+}
+[cp, cd].forEach((c) => c.addEventListener('click', press));
+range.addEventListener('input', () => { user = true; tw = null; pt = null; cur = +range.value; draw(); });
+function start() {
+  const off = document.createElement('canvas'); off.width = FW; off.height = FH;
+  const ox = off.getContext('2d', { willReadFrequently: true }); ox.drawImage(imgD, 0, 0, FW, FH);
+  const px = ox.getImageData(0, 0, FW, FH).data; gray = new Uint8ClampedArray(FW * FH); fmap = new Float32Array(FW * FH);
+  for (let i = 0; i < gray.length; i++) { gray[i] = px[i * 4]; fmap[i] = frameOf(px[i * 4]); }
+  const s = new Image(); s.src = '../../img/lab-focus.webp';
+  s.decode().then(() => { sheet = s; box.classList.add('on'); draw();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {   // once, a slow sweep near -> far -> middle shows what it does
+      setTimeout(() => { if (!user) go(1, 1400); }, 300); setTimeout(() => { if (!user) go(30, 2600); }, 1900); setTimeout(() => { if (!user) go(14, 1600); }, 4700);
+    } });
+}
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); imgD.complete ? start() : imgD.addEventListener('load', start, { once: true }); } }, { threshold: 0.35 }).observe(box);
+})();
+</script>
+<script src="../../lb.js"></script>
+</body>
+</html>

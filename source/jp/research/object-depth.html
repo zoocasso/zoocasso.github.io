@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="前処理したレンズアレイ画像で物体を一度だけ検出し、その枠の中だけで焦点を合わせ直して、物体ごとの深度をデスクトップGPUでリアルタイムに推定する研究。修士論文、論文誌への投稿を準備中。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レンズアレイ画像から物体と物体ごとの距離を求める（修士論文） — イ・ヒョンジュ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar">
+  <a class="me" href="../index.html"><img src="../../img/seal.svg" width="22" height="22" alt="">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="../../research/object-depth.html" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="../../en/research/object-depth.html" hreflang="en" lang="en" title="English">EN</a></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_JP.pdf" target="_blank" rel="noopener">職務経歴書 ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / <a href="lens-array.html">レンズアレイ3D映像の研究</a> / 物体ごとの距離（修士論文）</p>
+  <ol class="stp" aria-label="写真1枚が3Dになるまで：この研究がある段階"><li><a href="irim.html"><span>1</span>レンズアレイの写真</a></li><li><a href="rim.html"><span>2</span>方向ごとの写真64枚</a></li><li><a href="origin-point.html"><span>3</span>距離マップ</a></li><li><a href="object-depth.html" aria-current="page"><span>4</span>3D</a></li></ol>
+  <h1>レンズアレイ画像から、物体の検出と物体ごとの深度推定を同時に行う</h1>
+  <p class="what">前処理したレンズアレイ画像から、物体を検出し、物体ごとの深度をデスクトップGPUでリアルタイムに推定します。距離ごとに焦点を合わせて何度も探す代わりに、物体を一度だけ検出し、その枠の中だけで焦点を合わせ直します。</p>
+  <dl class="kv">
+    <div><dt>区分</dt><dd>修士論文</dd></div>
+    <div><dt>状況</dt><dd>進行中 · 論文誌への投稿を準備中</dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>これまで</h2></div>
+  <div>
+    <figure class="rl-fig rl-gif"><img src="../../img/research-refocus-ja.gif" alt="レンズアレイの写真1枚で、焦点が近くから遠くへ移った後、物体ごとに枠と深度の値が表示される" data-full><figcaption>1枚の写真で焦点を動かした後、物体ごとに枠と深度を表示します。公開データ：Stanford Lytro Light Field Archive、occlusions_25（Raj ほか, 2016）</figcaption></figure>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="origin-point.html">← 前へ<b>原点最適化：距離ごとに再構成した断面を、より鮮明に</b></a>
+  <a href="lens-array.html" style="text-align:right">次へ →<b>レンズアレイ3D映像の研究</b></a>
+</div></nav>
+<script src="../../lb.js"></script>
+</body>
+</html>

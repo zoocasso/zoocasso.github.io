@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="How one lens array photo becomes 3D in four steps, and my research that makes those steps sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens array 3D imaging research — Hyeongju Lee</title>
+<link rel="canonical" href="https://zoocasso.github.io/en/research/lens-array/">
+<meta property="og:url" content="https://zoocasso.github.io/en/research/lens-array/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/lens-array/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/lens-array/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/lens-array/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyeongju Lee">
+<meta property="og:title" content="Lens array 3D imaging research — Hyeongju Lee">
+<meta property="og:description" content="How one lens array photo becomes 3D in four steps, and my research that makes those steps sharper and faster. ICMV 2026 Best Poster Award and four first-author international conference papers.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-en-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar">
+  <a class="me" href="/en/"><img src="/img/seal.svg" width="22" height="22" alt="">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="/kr/research/lens-array/" hreflang="ko" lang="ko" title="한국어">KR</a><a href="/jp/research/lens-array/" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_CV_EN" class="cv" href="/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="/en/#work">Work and research</a> / 05 · Lens array 3D imaging research</p>
+  <h1>I reconstruct 3D images from a single lens array photo — sharper and faster</h1>
+  <p class="what">A lens array camera records a scene from many directions in a single photo. That photo becomes 3D in four steps, and I have research on each step.</p>
+  <dl class="kv">
+    <div><dt>Affiliation</dt><dd>Master's program, Kyushu Institute of Technology</dd></div>
+    <div><dt>Period</dt><dd>2025.04 – present</dd></div>
+    <div><dt>Papers</dt><dd>4 first-author international conference papers</dd></div>
+    <div><dt>Award</dt><dd>ICMV 2026 Best Poster Award</dd></div>
+  </dl>
+</header>
+<div class="lf-band" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
+  <h2 class="fl-h">From one photo to 3D</h2>
+  <ol class="fl" id="flow">
+    <li id="s1">
+      <div class="fl-t"><span class="fl-n">1</span><h2>Lens array photo</h2><p>About 180,000 tiny lenses capture the scene at once. Zoom in, and each lens holds a small picture of its own.</p></div>
+      <a class="fl-r" href="/en/research/irim/"><span class="k">My research · iRIM</span><b>Turning photos from several cameras into a lens array photo</b><span class="s">So they can be shown on a glasses-free 3D display.</span><span class="v"><span>ICCAS 2026 · poster</span><span class="go">Details →</span></span></a>
+      <div class="fl-lens">
+        <figure><div class="fl-at"><img src="/img/lab-lens-whole.webp" width="1024" height="704" alt="The whole lens array photo of a desk: a phone, an orange, sunglasses and a mint tin"><span class="fl-box" style="left:48.83%;top:49.72%;width:4.69%;height:4.55%"></span></div><figcaption>Whole photo</figcaption></figure>
+        <figure><img class="px" src="/img/lab-lens-zoom.webp" width="336" height="224" alt="The red box enlarged: round lenses packed tightly, each holding a small piece of the mint tin's red rim"><figcaption>Red box, enlarged</figcaption></figure>
+      </div>
+    </li>
+    <li id="s2">
+      <div class="fl-t"><span class="fl-n">2</span><h2>64 views</h2><p>Taking the same spot under every lens gives 64 views, each from a slightly different direction. Flip through them, and near and far things move differently.</p></div>
+      <a class="fl-r" href="/en/research/rim/"><span class="k">My research · RIM</span><b>Making each of the 64 views sharper</b><span class="s">It rearranges the pixels without dropping any, turning angular information into resolution.</span><span class="v"><span>ICMV 2026 · <em>Best Poster Award</em></span><span class="go">Details →</span></span></a>
+      <figure class="fl-m"><video muted loop playsinline preload="none" poster="/img/lab-views.webp" src="/img/lab-views.mp4" aria-label="Flipping through the 64 views: the near phone and the far background move differently, and the 8×8 grid at the top right marks the current view"></video></figure>
+    </li>
+    <li id="s3">
+      <div class="fl-t"><span class="fl-n">3</span><h2>Depth map</h2><p>Overlay the views for one distance, and only what sits at that distance lines up sharply. Overlaying at each of 96 distances and picking, for every point, the distance that lines up best gives a depth map. Plain areas with no texture to measure are filled from nearby points on the same object.</p><p class="fl-try">Click the photo or the depth map to overlay at that distance.</p></div>
+      <a class="fl-r" href="/en/research/origin-point/"><span class="k">My research · Origin point optimization</span><b>Sharper slices reconstructed at each distance</b><span class="s">Slice quality depends on the origin point the views are overlaid around. I find the best one in a single calculation.</span><span class="v"><span>ITC-CSCC 2026 and 2 more</span><span class="go">Details →</span></span></a>
+      <div class="fl-pair fl-focus" id="focus">
+        <figure><div class="fl-at"><img src="/img/lab-photo.webp" width="1024" height="704" alt="One of the 64 views"><canvas class="fx" width="512" height="352" aria-hidden="true"></canvas></div><figcaption>The slice reconstructed at that distance</figcaption></figure>
+        <figure><div class="fl-at"><img src="/img/lab-depth.webp" width="1024" height="704" alt="Depth map: the near phone is bright, the orange and mint tin are mid-grey, the background is dark"><canvas class="fx" width="512" height="352" aria-hidden="true"></canvas></div><figcaption>Depth map · brighter is nearer · red marks the current distance</figcaption></figure>
+        <label class="fl-sl"><span>Near</span><input type="range" min="0" max="31" step="0.01" value="14" aria-label="Overlay distance"><span>Far</span></label>
+      </div>
+    </li>
+    <li id="s4"><span id="next-step" class="anchor-alias"></span>
+      <div class="fl-t"><span class="fl-n">4</span><h2>3D</h2><p>Raise every point by its distance, and one photo becomes 3D.</p></div>
+      <a class="fl-r" href="/en/research/object-depth/"><span class="k">In progress · master's thesis</span><b>Finding objects, and each one's distance</b><span class="s">From preprocessed lens array images, it estimates the depth of each object in real time on a desktop GPU.</span><span class="v"><span>Journal submission in preparation</span><span class="go">Details →</span></span></a>
+      <figure class="fl-m" id="turn"><video muted loop playsinline preload="none" poster="/img/lab-3d.webp" src="/img/lab-3d.mp4" aria-label="The flat photo rises by distance into 3D and turns left and right, showing near and far objects apart"></video></figure>
+    </li>
+  </ol>
+  <p class="lf-credit">Photo: Stanford Lytro Light Field Archive, general_43 (Raj et al., 2016) · cropped, used for a non-commercial demo</p>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>Stack</h2></div>
+  <div><p class="body">Python · NumPy · CuPy · PyTorch · OpenCV · MATLAB · Blender</p></div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/en/work/game-server/">← Previous<b>Community rhythm game server</b></a>
+  <a href="/en/research/enhancement/" style="text-align:right">Next →<b>Low-light and fog enhancement</b></a>
+</div></nav>
+<script>
+(() => {
+'use strict';
+// steps appear in order as they come into view; the two videos play only while on screen
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps = document.querySelectorAll('#flow > li'), vids = document.querySelectorAll('#flow video');
+if (still || !('IntersectionObserver' in window)) { vids.forEach((v) => (v.controls = true)); return; }
+document.getElementById('flow').classList.add('rv');
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } }), { threshold: 0.25 });
+steps.forEach((li) => seen.observe(li));
+const play = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => (e.target.controls = true)); else e.target.pause(); }), { threshold: 0.4 });
+vids.forEach((v) => play.observe(v));
+})();
+</script>
+<script>
+(() => {
+'use strict';
+// ③ the photo overlapped at 32 distances (computed beforehand, one image); pressing a point overlaps at that point's distance
+const box = document.getElementById('focus');
+if (!box) return;
+const [cp, cd] = box.querySelectorAll('canvas'), range = box.querySelector('input'), imgD = box.querySelectorAll('img')[1];
+const K = 32, FW = 512, FH = 352, xp = cp.getContext('2d'), xd = cd.getContext('2d');
+let sheet = null, gray = null, fmap = null, cur = +range.value, pt = null, tw = null, user = false;
+// frame k overlaps where the distance map shows x = k/(K-1); the map's grey value is 255 * (0.96 - 0.86 * x^0.8)
+const frameOf = (g) => Math.max(0, Math.min(K - 1, Math.pow(Math.max(0, (0.96 - g / 255) / 0.86), 1.25) * (K - 1)));
+function ring(x, p) { x.beginPath(); x.arc(p[0], p[1], 9, 0, 2 * Math.PI); x.lineWidth = 2.5; x.strokeStyle = '#fff'; x.stroke(); x.lineWidth = 1.5; x.strokeStyle = '#A4243B'; x.stroke(); }
+function draw() {
+  if (!sheet || !fmap) return;
+  const k0 = Math.floor(cur), k1 = Math.min(K - 1, k0 + 1), w = cur - k0, at = (k) => [(k % 4) * FW, Math.floor(k / 4) * FH];
+  xp.globalAlpha = 1; xp.drawImage(sheet, ...at(k0), FW, FH, 0, 0, FW, FH);
+  if (w > 0.01) { xp.globalAlpha = w; xp.drawImage(sheet, ...at(k1), FW, FH, 0, 0, FW, FH); xp.globalAlpha = 1; }
+  const o = xd.createImageData(FW, FH), d = o.data;
+  for (let i = 0, j = 0; i < fmap.length; i++, j += 4) {
+    const g = gray[i], a = Math.max(0, 1 - Math.abs(fmap[i] - cur) / 1.6);
+    d[j] = g + (164 - g) * a; d[j + 1] = g + (36 - g) * a; d[j + 2] = g + (59 - g) * a; d[j + 3] = 255;
+  }
+  xd.putImageData(o, 0, 0);
+  if (pt) { ring(xp, pt); ring(xd, pt); }
+  range.value = cur;
+}
+function go(to, ms) {   // ease the overlap distance to frame `to`
+  const from = cur, t0 = performance.now(), me = { to }; tw = me;
+  const step = (now) => { if (tw !== me) return; const e = Math.min(1, (now - t0) / ms), s = e * e * (3 - 2 * e);
+    cur = from + (to - from) * s; draw(); if (e < 1) requestAnimationFrame(step); else tw = null; };
+  requestAnimationFrame(step);
+}
+function press(e) {
+  if (!fmap) return; user = true;
+  const r = e.currentTarget.getBoundingClientRect(), x = Math.round((e.clientX - r.left) / r.width * FW), y = Math.round((e.clientY - r.top) / r.height * FH);
+  const v = [];
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const yy = Math.min(FH - 1, Math.max(0, y + dy)), xx = Math.min(FW - 1, Math.max(0, x + dx)); v.push(fmap[yy * FW + xx]); }
+  v.sort((a, b) => a - b); pt = [x, y]; go(v[v.length >> 1], 700);
+}
+[cp, cd].forEach((c) => c.addEventListener('click', press));
+range.addEventListener('input', () => { user = true; tw = null; pt = null; cur = +range.value; draw(); });
+function start() {
+  const off = document.createElement('canvas'); off.width = FW; off.height = FH;
+  const ox = off.getContext('2d', { willReadFrequently: true }); ox.drawImage(imgD, 0, 0, FW, FH);
+  const px = ox.getImageData(0, 0, FW, FH).data; gray = new Uint8ClampedArray(FW * FH); fmap = new Float32Array(FW * FH);
+  for (let i = 0; i < gray.length; i++) { gray[i] = px[i * 4]; fmap[i] = frameOf(px[i * 4]); }
+  const s = new Image(); s.src = '/img/lab-focus.webp';
+  s.decode().then(() => { sheet = s; box.classList.add('on'); draw();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {   // once, a slow sweep near -> far -> middle shows what it does
+      setTimeout(() => { if (!user) go(1, 1400); }, 300); setTimeout(() => { if (!user) go(30, 2600); }, 1900); setTimeout(() => { if (!user) go(14, 1600); }, 4700);
+    } });
+}
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); imgD.complete ? start() : imgD.addEventListener('load', start, { once: true }); } }, { threshold: 0.35 }).observe(box);
+})();
+</script>
+<script src="/assets/lb.js"></script>
+</body>
+</html>

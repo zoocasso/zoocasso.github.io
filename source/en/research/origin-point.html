@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Optimizing the origin point that lens array images are overlaid around, to sharpen the slices reconstructed at each distance, and finding it in one calculation instead of 81 reconstructions. ITC-CSCC 2026 oral.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origin point optimization: sharper, faster slices at each distance — Hyeongju Lee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar">
+  <a class="me" href="../index.html"><img src="../../img/seal.svg" width="22" height="22" alt="">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="../../research/origin-point.html" hreflang="ko" lang="ko" title="한국어">KR</a><a href="../../jp/research/origin-point.html" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">Work and research</a> / <a href="lens-array.html">Lens array 3D imaging research</a> / Origin point optimization</p>
+  <ol class="stp" aria-label="From one photo to 3D: the step this research belongs to"><li><a href="irim.html"><span>1</span>Lens array photo</a></li><li><a href="rim.html"><span>2</span>64 views</a></li><li><a href="origin-point.html" aria-current="page"><span>3</span>Depth map</a></li><li><a href="object-depth.html"><span>4</span>3D</a></li></ol>
+  <h1>Sharper, faster slices reconstructed at each distance</h1>
+  <p class="what">Overlaying lens array images for one distance reconstructs the slice at that distance. Images can only be placed on whole pixels, so every position carries a rounding error, and which image serves as the origin point changes that error and the quality of the slice. In my undergraduate lab, I first presented a method that moves this point to raise image quality, and refined it in my master's program. Then I replaced the search for the best point, which repeated the reconstruction many times, with a direct calculation from the camera settings.</p>
+  <dl class="kv">
+    <div><dt>Conference</dt><dd>ITC-CSCC 2026 · Bangkok</dd></div>
+    <div><dt>Presentation</dt><dd>Oral · first author</dd></div>
+    <div><dt>Earlier</dt><dd>ITC-CSCC 2025 and 1 more</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">Public ↗</a></dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Slices at each distance</h2></div>
+  <div>
+    <figure class="rl-fig rl-pair rl-3"><div><img src="../../img/lab-slice-1.webp" width="512" height="352" alt="Slice at a near distance: the handset in front is sharp, the back is blurred" data-full><p><b>Near</b></p></div><div><img src="../../img/lab-slice-2.webp" width="512" height="352" alt="Slice at a middle distance: the orange and the mint tin are sharp" data-full><p><b>Middle</b></p></div><div><img src="../../img/lab-slice-3.webp" width="512" height="352" alt="Slice at a far distance: the sunglasses and the bottle at the back are sharp, the front is blurred" data-full><p><b>Far</b></p></div><figcaption>The same lens array photo overlaid for three distances. Only what sits at that distance is sharp. Public data: Stanford Lytro Light Field Archive, general_43 (Raj et al., 2016)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Sharper</h2></div>
+  <div>
+    <p class="rl-res">For a slice at the same distance, overlaying around the optimized origin point gives clearer bar-group edges than a fixed origin point.</p>
+    <figure class="rl-fig rl-pair"><div><img src="../../img/vcr-fixed.webp" width="640" height="640" alt="Resolution chart reconstructed with a fixed origin point: the small bar groups in the middle are smeared" data-full><p><b>Fixed origin point</b></p></div><div><img src="../../img/vcr-proposed.webp" width="640" height="640" alt="Resolution chart reconstructed with the optimized origin point: the same bar groups have clear edges" data-full><p><b>Optimized origin point</b></p></div><figcaption>1951 USAF resolution chart reconstructed from a 9×9 lens array image (ITC-CSCC 2026 paper, Fig. 6 (a) and (d))</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Faster</h2></div>
+  <div>
+    <div class="tries" role="img" aria-label="The previous method reconstructs 81 times, once per candidate point; the proposed method calculates the point and reconstructs once">
+      <div class="tr"><span class="tr-l">Previous</span><span class="tr-bar" id="tr81"></span><span class="tr-n">81 reconstructions</span></div>
+      <div class="tr me"><span class="tr-l">Proposed</span><span class="tr-bar"><i></i></span><span class="tr-n">Calculate, then reconstruct once</span></div>
+    </div>
+    <p class="rl-res">Reconstructions went from 81 to 1. In the paper's experiments, the chosen point and the image quality matched the iterative method.</p>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Papers</h2></div>
+  <div>
+    <ul class="pp">
+      <li><p class="pp-v">ITC-CSCC 2026 · Bangkok · oral</p><p class="pp-t" lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><p class="pp-v">ITC-CSCC 2025 · Seoul · poster</p><p class="pp-t" lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><p class="pp-v">Photonics Conference 2024 · Korea · poster (undergraduate lab)</p><p class="pp-t">Image enhancement of volumetric computational reconstruction using origin point optimization <span class="pp-o">(in Korean)</span></p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Code</h2></div>
+  <div>
+    <p class="rl-code"><a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a> The methods of both ITC-CSCC papers, published with tests.</p>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="rim.html">← Previous<b>RIM: sharper views</b></a>
+  <a href="object-depth.html" style="text-align:right">Next →<b>Objects and per-object depth (thesis)</b></a>
+</div></nav>
+<script>
+const t81 = document.getElementById('tr81'); if (t81) t81.innerHTML = '<i></i>'.repeat(81);
+</script>
+<script src="../../lb.js"></script>
+</body>
+</html>

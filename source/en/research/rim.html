@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A method (RIM) that turns the angular information in a lens array photo into resolution, making each view sharper. ICMV 2026 Best Poster Award.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIM: sharper views from a lens array photo — Hyeongju Lee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar">
+  <a class="me" href="../index.html"><img src="../../img/seal.svg" width="22" height="22" alt="">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="../../research/rim.html" hreflang="ko" lang="ko" title="한국어">KR</a><a href="../../jp/research/rim.html" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">Work and research</a> / <a href="lens-array.html">Lens array 3D imaging research</a> / RIM</p>
+  <ol class="stp" aria-label="From one photo to 3D: the step this research belongs to"><li><a href="irim.html"><span>1</span>Lens array photo</a></li><li><a href="rim.html" aria-current="page"><span>2</span>64 views</a></li><li><a href="origin-point.html"><span>3</span>Depth map</a></li><li><a href="object-depth.html"><span>4</span>3D</a></li></ol>
+  <h1>Turning angular information into resolution for sharper views</h1>
+  <p class="what">A lens array camera captures many directions in one shot, so each view has low resolution. I built a method (RIM) that rearranges the pixels one to one, with none dropped or overlapped, turning angular information into spatial resolution. It uses optics calculations only, with no training.</p>
+  <dl class="kv">
+    <div><dt>Conference</dt><dd>ICMV 2026 · Budapest</dd></div>
+    <div><dt>Presentation</dt><dd>Poster · first author</dd></div>
+    <div><dt>Award</dt><dd>Best Poster Award</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">Public ↗</a></dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Results</h2></div>
+  <div>
+    <p class="rl-res">On seven public Lytro scenes, it improved both image quality and object detection.</p>
+    <figure class="rl-fig"><img src="../../img/rim-usaf-panels.webp" alt="A resolution chart shown three ways: the left is smeared, and the proposed method in the middle is close to the reference on the right" data-full><figcaption>Synthetic resolution chart. Left: the small picture from one lens. Middle: a view made with the proposed method. Right: the reference image for the same direction. (Figure from the ICMV 2026 paper)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Paper</h2></div>
+  <div>
+    <ul class="pp">
+      <li><p class="pp-v">ICMV 2026 · Budapest · poster <em>Best Poster Award</em></p><p class="pp-t" lang="en">Angular-to-Spatial Information Redistribution via Ray-based Inverse Mapping</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Code</h2></div>
+  <div>
+    <p class="rl-code"><a href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">ray-based-inverse-mapping ↗</a> RIM and iRIM, published with tests.</p>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="irim.html">← Previous<b>iRIM: photos from several cameras into a lens array photo</b></a>
+  <a href="origin-point.html" style="text-align:right">Next →<b>Origin point optimization: sharper slices at each distance</b></a>
+</div></nav>
+<script src="../../lb.js"></script>
+</body>
+</html>

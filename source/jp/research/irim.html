@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="一般的なカメラ複数台で撮った写真を並べ直し、仮想のレンズアレイ画像を作る方法（iRIM）。ICCAS 2026 筆頭著者論文。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iRIM：複数台のカメラの写真を、レンズアレイの写真に — イ・ヒョンジュ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../../v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar">
+  <a class="me" href="../index.html"><img src="../../img/seal.svg" width="22" height="22" alt="">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="../../research/irim.html" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="../../en/research/irim.html" hreflang="en" lang="en" title="English">EN</a></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_JP.pdf" target="_blank" rel="noopener">職務経歴書 ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="../index.html#work">仕事・研究</a> / <a href="lens-array.html">レンズアレイ3D映像の研究</a> / iRIM</p>
+  <ol class="stp" aria-label="写真1枚が3Dになるまで：この研究がある段階"><li><a href="irim.html" aria-current="page"><span>1</span>レンズアレイの写真</a></li><li><a href="rim.html"><span>2</span>方向ごとの写真64枚</a></li><li><a href="origin-point.html"><span>3</span>距離マップ</a></li><li><a href="object-depth.html"><span>4</span>3D</a></li></ol>
+  <h1>複数台のカメラの写真を、レンズアレイの写真に</h1>
+  <p class="what">メガネなしで見る3次元ディスプレイ（レンズアレイディスプレイ）には、レンズアレイの写真と同じ形式の画像が必要です。複数の位置から撮った一般的な写真を並べ直し、仮想のレンズアレイ画像を作る方法（iRIM）を作りました。</p>
+  <dl class="kv">
+    <div><dt>学会</dt><dd>ICCAS 2026 · 札幌</dd></div>
+    <div><dt>発表</dt><dd>ポスター · 筆頭著者</dd></div>
+    <div><dt>検証</dt><dd>3DCGシーン、実際のディスプレイ</dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>結果</h2></div>
+  <div>
+    <p class="body">論文では3DCGで作ったシーンで検証し、その後、実際のレンズアレイディスプレイに表示する実験も行いました。</p>
+    <figure class="rl-fig rl-pair">
+      <div><img src="../../img/sai-camera.webp" alt="レンズアレイカメラで撮ったと仮定して作った、方向ごとの写真36枚。端のマスほど暗く欠ける" data-full><p><b>レンズアレイカメラで撮ったと仮定した場合</b>端の方向ほど、暗く欠けます。</p></div>
+      <div><img src="../../img/sai-irim.webp" alt="提案手法で作った、方向ごとの写真36枚。すべてのマスが均等に明るい" data-full><p><b>提案手法（iRIM）で作った場合</b>すべての方向が均等に収まります。</p></div>
+      <figcaption>同じ3DCGシーンの、方向ごとの写真36枚を並べたものです。（ICCAS 2026 論文の図）</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>論文</h2></div>
+  <div>
+    <ul class="pp">
+      <li><p class="pp-v">ICCAS 2026 · 札幌 · ポスター</p><p class="pp-t" lang="en">Virtual Lens Array Synthesis from Multi-View Images via iRIM</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>コード</h2></div>
+  <div>
+    <p class="rl-code"><a href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">ray-based-inverse-mapping ↗</a> RIMとiRIMを、テスト付きで整理して公開しました。</p>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="lens-array.html">← 前へ<b>レンズアレイ3D映像の研究</b></a>
+  <a href="rim.html" style="text-align:right">次へ →<b>RIM：方向ごとの写真を、より鮮明に</b></a>
+</div></nav>
+<script src="../../lb.js"></script>
+</body>
+</html>

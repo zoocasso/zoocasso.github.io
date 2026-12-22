@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="レンズアレイ画像を重ねる基準点を最適化して、距離ごとに再構成した断面の画質を高め、その基準点を再構成81回の代わりに1回の計算で求める研究。ITC-CSCC 2026 口頭発表。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原点最適化：距離ごとに再構成した断面を、より鮮明に、より速く — イ・ヒョンジュ</title>
+<link rel="canonical" href="https://zoocasso.github.io/jp/research/origin-point/">
+<meta property="og:url" content="https://zoocasso.github.io/jp/research/origin-point/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/origin-point/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/origin-point/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/origin-point/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="イ・ヒョンジュ">
+<meta property="og:title" content="原点最適化：距離ごとに再構成した断面を、より鮮明に、より速く — イ・ヒョンジュ">
+<meta property="og:description" content="レンズアレイ画像を重ねる基準点を最適化して、距離ごとに再構成した断面の画質を高め、その基準点を再構成81回の代わりに1回の計算で求める研究。ITC-CSCC 2026 口頭発表。">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-ja-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="bar">
+  <a class="me" href="/jp/"><img src="/img/seal.svg" width="22" height="22" alt="">イ・ヒョンジュ</a>
+  <nav><span class="langs" role="group" aria-label="言語"><a href="/kr/research/origin-point/" hreflang="ko" lang="ko" title="한국어">KR</a><span aria-current="true" lang="ja" title="日本語">JP</span><a href="/en/research/origin-point/" hreflang="en" lang="en" title="English">EN</a></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_CV_JP" class="cv" href="/files/HyeongjuLee_CV_JP.pdf" target="_blank" rel="noopener">職務経歴書 ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="/jp/#work">仕事・研究</a> / <a href="/jp/research/lens-array/">レンズアレイ3D映像の研究</a> / 原点最適化</p>
+  <ol class="stp" aria-label="写真1枚が3Dになるまで：この研究がある段階"><li><a href="/jp/research/irim/"><span>1</span>レンズアレイの写真</a></li><li><a href="/jp/research/rim/"><span>2</span>方向ごとの写真64枚</a></li><li><a href="/jp/research/origin-point/" aria-current="page"><span>3</span>距離マップ</a></li><li><a href="/jp/research/object-depth/"><span>4</span>3D</a></li></ol>
+  <h1>距離ごとに再構成した断面を、より鮮明に、より速く</h1>
+  <p class="what">レンズアレイ画像をある距離に合わせて重ねると、その距離の断面が再構成されます。画像は整数の画素位置にしか置けないため位置ごとに丸め誤差が生じ、どの画像を基準点にするかによって、この誤差と断面の画質が変わります。学部の研究室で、この基準点を動かして画質を高める方法を初めて発表し、修士課程で改良しました。その後、最適な基準点を求めるために再構成を何度も繰り返していた処理を、カメラの設定値から直接計算する方式に変えました。</p>
+  <dl class="kv">
+    <div><dt>学会</dt><dd>ITC-CSCC 2026 · バンコク</dd></div>
+    <div><dt>発表</dt><dd>口頭 · 筆頭著者</dd></div>
+    <div><dt>以前の発表</dt><dd>ITC-CSCC 2025 ほか1本</dd></div>
+    <div><dt>コード</dt><dd><a data-goatcounter-click="github-origin-point-optimization-vcr" href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">公開 ↗</a></dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>距離ごとの断面</h2></div>
+  <div>
+    <figure class="rl-fig rl-pair rl-3"><div><img src="/img/lab-slice-1.webp" width="512" height="352" alt="近い距離の断面。手前の受話器がくっきりし、奥はぼけている" data-full><p><b>近く</b></p></div><div><img src="/img/lab-slice-2.webp" width="512" height="352" alt="中間の距離の断面。みかんとミントの缶がくっきりしている" data-full><p><b>中間</b></p></div><div><img src="/img/lab-slice-3.webp" width="512" height="352" alt="遠い距離の断面。奥のサングラスとボトルがくっきりし、手前はぼけている" data-full><p><b>遠く</b></p></div><figcaption>同じレンズアレイの写真を3つの距離に合わせて重ね、再構成した断面。その距離にあるものだけがくっきり写ります。公開データ：Stanford Lytro Light Field Archive、general_43（Raj ほか, 2016）</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>より鮮明に</h2></div>
+  <div>
+    <p class="rl-res">同じ距離の断面を、固定した基準点より最適化した基準点で重ねると、線の組の境界がはっきりします。</p>
+    <figure class="rl-fig rl-pair"><div><img src="/img/vcr-fixed.webp" width="640" height="640" alt="固定した基準点で再生した解像度チャート。中央の小さな線の組がつぶれている" data-full><p><b>固定した基準点</b></p></div><div><img src="/img/vcr-proposed.webp" width="640" height="640" alt="最適化した基準点で再生した解像度チャート。同じ線の組の境界がはっきりしている" data-full><p><b>最適化した基準点</b></p></div><figcaption>1951 USAF解像度チャートを、9×9のレンズアレイ画像から再生した結果（ITC-CSCC 2026 論文の図6 (a)と(d)）</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>より速く</h2></div>
+  <div>
+    <div class="tries" role="img" aria-label="従来手法は基準点の候補ごとに再構成を81回行い、提案手法は計算で基準点を求めて再構成を1回行う">
+      <div class="tr"><span class="tr-l">従来手法</span><span class="tr-bar" id="tr81"></span><span class="tr-n">再構成81回</span></div>
+      <div class="tr me"><span class="tr-l">提案手法</span><span class="tr-bar"><i></i></span><span class="tr-n">計算後に再構成1回</span></div>
+    </div>
+    <p class="rl-res">再構成を81回から1回に減らしました。論文の実験では、選ばれた基準点と画質は繰り返し方式と同じでした。</p>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>論文</h2></div>
+  <div>
+    <ul class="pp">
+      <li><p class="pp-v">ITC-CSCC 2026 · バンコク · 口頭発表</p><p class="pp-t" lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><p class="pp-v">ITC-CSCC 2025 · ソウル · ポスター</p><p class="pp-t" lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><p class="pp-v">Photonics Conference 2024 · 韓国国内 · ポスター（学部の研究室）</p><p class="pp-t ko">原点最適化を用いたボリューム計算再構成の画質向上（韓国語論文）</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>コード</h2></div>
+  <div>
+    <p class="rl-code"><a data-goatcounter-click="github-origin-point-optimization-vcr" href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a> 二つのITC-CSCC論文の手法を、テスト付きで整理して公開しました。</p>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/jp/research/rim/">← 前へ<b>RIM：方向ごとの写真を、より鮮明に</b></a>
+  <a href="/jp/research/object-depth/" style="text-align:right">次へ →<b>物体と物体ごとの距離（修士論文）</b></a>
+</div></nav>
+<script>
+const t81 = document.getElementById('tr81'); if (t81) t81.innerHTML = '<i></i>'.repeat(81);
+</script>
+<script src="/assets/lb.js"></script>
+</body>
+</html>

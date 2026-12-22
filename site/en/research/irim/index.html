@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A method (iRIM) that rearranges photos from several ordinary cameras into a virtual lens array image. First-author ICCAS 2026 paper.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iRIM: photos from several cameras into a lens array photo — Hyeongju Lee</title>
+<link rel="canonical" href="https://zoocasso.github.io/en/research/irim/">
+<meta property="og:url" content="https://zoocasso.github.io/en/research/irim/">
+<link rel="alternate" hreflang="ko" href="https://zoocasso.github.io/kr/research/irim/">
+<link rel="alternate" hreflang="en" href="https://zoocasso.github.io/en/research/irim/">
+<link rel="alternate" hreflang="ja" href="https://zoocasso.github.io/jp/research/irim/">
+<link rel="alternate" hreflang="x-default" href="https://zoocasso.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyeongju Lee">
+<meta property="og:title" content="iRIM: photos from several cameras into a lens array photo — Hyeongju Lee">
+<meta property="og:description" content="A method (iRIM) that rearranges photos from several ordinary cameras into a virtual lens array image. First-author ICCAS 2026 paper.">
+<meta property="og:image" content="https://zoocasso.github.io/img/og-en-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://zoocasso.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar">
+  <a class="me" href="/en/"><img src="/img/seal.svg" width="22" height="22" alt="">Hyeongju Lee</a>
+  <nav><span class="langs" role="group" aria-label="Language"><a href="/kr/research/irim/" hreflang="ko" lang="ko" title="한국어">KR</a><a href="/jp/research/irim/" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a data-goatcounter-click="github" class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a data-goatcounter-click="pdf-HyeongjuLee_CV_EN" class="cv" href="/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
+</div>
+<span id="main" tabindex="-1" class="anchor-alias"></span>
+<header class="w-head">
+  <p class="crumb mono"><a href="/en/#work">Work and research</a> / <a href="/en/research/lens-array/">Lens array 3D imaging research</a> / iRIM</p>
+  <ol class="stp" aria-label="From one photo to 3D: the step this research belongs to"><li><a href="/en/research/irim/" aria-current="page"><span>1</span>Lens array photo</a></li><li><a href="/en/research/rim/"><span>2</span>64 views</a></li><li><a href="/en/research/origin-point/"><span>3</span>Depth map</a></li><li><a href="/en/research/object-depth/"><span>4</span>3D</a></li></ol>
+  <h1>Turning photos from several cameras into a lens array photo</h1>
+  <p class="what">A glasses-free 3D display (lens array display) needs images in the same format as a lens array photo. I built a method (iRIM) that rearranges ordinary photos taken from several positions into a virtual lens array image.</p>
+  <dl class="kv">
+    <div><dt>Conference</dt><dd>ICCAS 2026 · Sapporo</dd></div>
+    <div><dt>Presentation</dt><dd>Poster · first author</dd></div>
+    <div><dt>Validation</dt><dd>3D graphics scenes, a real display</dd></div>
+  </dl>
+</header>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Results</h2></div>
+  <div>
+    <p class="body">The paper validated it on 3D graphics scenes, and I later ran it on a real lens array display.</p>
+    <figure class="rl-fig rl-pair">
+      <div><img src="/img/sai-camera.webp" alt="36 views made as if shot with a lens array camera: the cells darken and clip toward the edges" data-full><p><b>As if shot with a lens array camera</b>Views toward the edges darken and clip.</p></div>
+      <div><img src="/img/sai-irim.webp" alt="36 views made with the proposed method: every cell is evenly bright" data-full><p><b>Made with the proposed method (iRIM)</b>Every direction comes through evenly.</p></div>
+      <figcaption>36 views of the same 3D graphics scene. (Figure from the ICCAS 2026 paper)</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Paper</h2></div>
+  <div>
+    <ul class="pp">
+      <li><p class="pp-v">ICCAS 2026 · Sapporo · poster</p><p class="pp-t" lang="en">Virtual Lens Array Synthesis from Multi-View Images via iRIM</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec rl"><div class="in">
+  <div><h2>Code</h2></div>
+  <div>
+    <p class="rl-code"><a data-goatcounter-click="github-ray-based-inverse-mapping" href="https://github.com/zoocasso/ray-based-inverse-mapping" target="_blank" rel="noopener">ray-based-inverse-mapping ↗</a> RIM and iRIM, published with tests.</p>
+  </div>
+</div></section>
+
+<nav class="next"><div class="in">
+  <a href="/en/research/lens-array/">← Previous<b>Lens array 3D imaging research</b></a>
+  <a href="/en/research/rim/" style="text-align:right">Next →<b>RIM: sharper views</b></a>
+</div></nav>
+<script src="/assets/lb.js"></script>
+</body>
+</html>
