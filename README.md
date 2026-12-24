@@ -24,7 +24,7 @@ Personal site of Hyeongju Lee (이형주), data engineer and 3D imaging research
 
 | Path | What it holds |
 |---|---|
-| `source/` | The page sources and `export_live.py`, which writes `site/`. `tools/` holds the export check and the scripts that generate some page parts and images. `work_figs.py` draws the moving diagrams on the Korean work and research pages. `export/` and `tools/sys_panes.json` are not committed |
+| `source/` | The page sources and `export_live.py`, which writes `site/`. `tools/` holds the export check and the scripts that generate some page parts and images. `work_figs.py` draws the moving diagrams on the work and research pages in the three languages (`fig_words.json` holds the English and Japanese words). `export/` and `tools/sys_panes.json` are not committed |
 | `site/` | The exported site, generated from `source/`: pages, `assets/` (`v2.css`, `lb.js`), `img/`, `sitemap.xml`, `llms.txt`. `routes.txt` lists the page addresses and is not published |
 | `src/files/` | The public CV and portfolio PDFs |
 | `src/` | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt` |
@@ -56,8 +56,8 @@ each point by its measured distance. The archive states no licence. The data is 
 shown, and only crops are used, for a non-commercial demonstration.
 
 The photos on the image enhancement page are public: the dark ones from SI-HDR (P. Hanji et al., SIGGRAPH 2022,
-CC BY 4.0), the foggy ones from NH-HAZE (C. O. Ancuti et al., CVPR Workshops 2020), Dense-Haze (C. O. Ancuti et al.,
-ICIP 2019) and O-HAZE (C. O. Ancuti et al., CVPR Workshops 2018), the harbour (`enh-fog-5-*`) from "RS009" by
+CC BY 4.0), the foggy ones from NH-HAZE (C. O. Ancuti et al., CVPR Workshops 2020) and Dense-Haze (C. O. Ancuti et al.,
+ICIP 2019), the harbour (`enh-fog-5-*`) from "RS009" by
 RussellStone (Wikimedia Commons, CC BY 4.0, cropped) and the road (`enh-fog-6-*`) from "Fog at Snake River Bridge" by
 Grand Teton NPS (public domain). The "result" images are processed versions of them.
 

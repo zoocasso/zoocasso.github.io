@@ -1,0 +1,610 @@
+{
+"머신비전 카메라 여러 대": [
+"Machine-vision cameras",
+"マシンビジョンカメラ複数台"
+],
+"샘플과 기준 판정": [
+"Samples and labels",
+"サンプルと基準判定"
+],
+"학습 데이터의 정답": [
+"Ground truth for training",
+"学習データの正解"
+],
+"제가 만든 프로그램": [
+"The program I built",
+"私が作ったプログラム"
+],
+"실행 파일 하나 · PyQt 화면": [
+"One executable · PyQt GUI",
+"実行ファイル1つ · PyQt画面"
+],
+"<tspan class=\"b\">쓰는 사람</tspan>&#160;&#160;비개발자 연구원 · 네덜란드 현지 히타치 담당자": [
+"<tspan class=\"b\">Used by</tspan>&#160;&#160;non-developer researchers · Hitachi staff in the Netherlands",
+"<tspan class=\"b\">利用者</tspan>&#160;&#160;開発者ではない研究員 · オランダ現地の日立グループの担当者"
+],
+"카메라 제어 · 촬영": [
+"Control and capture",
+"カメラ制御 · 撮影"
+],
+"권장 SDK(PySpin)로 여러 대를": [
+"Several cameras, one setup,",
+"推奨SDK（PySpin）で複数台を"
+],
+"같은 조건에서 촬영": [
+"via the PySpin SDK",
+"同じ条件で撮影"
+],
+"측정 · 해석": [
+"Measure and analyze",
+"計測 · 解析"
+],
+"촬영 결과에서": [
+"Extracts the values needed",
+"撮影結果から"
+],
+"필요한 값을 추출": [
+"from each capture",
+"必要な値を抽出"
+],
+"데이터셋 전처리": [
+"Prepare the dataset",
+"データセット前処理"
+],
+"정제해": [
+"Cleans the data into",
+"学習用の形式に"
+],
+"학습용 형태로 정리": [
+"training format",
+"整える"
+],
+"학습용 데이터셋": [
+"Training dataset",
+"学習用データセット"
+],
+"샘플 이미지와": [
+"Sample images paired",
+"サンプル画像と"
+],
+"기준 판정을 묶은 것": [
+"with reference labels",
+"基準判定をまとめたもの"
+],
+"카메라 여러 대의 사진과 기준 판정이 제가 만든 실행 파일 하나로 들어가, 촬영과 측정·해석과 전처리를 차례로 거쳐 학습용 데이터셋으로 쌓입니다": [
+"Images from several cameras and the reference labels enter one executable I built, pass through capture, measurement and preprocessing, and build up a training dataset",
+"複数台のカメラの画像と基準判定が、私が作った実行ファイル1つに入り、撮影、計測・解析、前処理を順に経て学習用データセットになります"
+],
+"같은 입력": [
+"Same input",
+"同じ入力"
+],
+"기존 코드": [
+"Old code",
+"旧コード"
+],
+"새 코드": [
+"New code",
+"新コード"
+],
+"1단계": [
+"Stage 1",
+"段階1"
+],
+"2단계": [
+"Stage 2",
+"段階2"
+],
+"3단계": [
+"Stage 3",
+"段階3"
+],
+"교체됨": [
+"Replaced",
+"置換済み"
+],
+"값 비교": [
+"Compare values",
+"値を比較"
+],
+"맞으면 교체": [
+"Equal → replace",
+"一致で置換"
+],
+"같은 입력을 기존 코드와 새 코드에 넣어 값을 비교하고, 맞으면 한 단계씩 새 코드로 바꿨습니다": [
+"The same input goes to the old and new code, the values are compared, and each stage is replaced once they match",
+"同じ入力を新旧のコードに与えて値を比べ、一致した段階から新しいコードに置き換えました"
+],
+"공공 조달 데이터": [
+"Procurement data",
+"公共調達データ"
+],
+"조달청 공공데이터 API": [
+"Procurement Service API",
+"調達庁の公共データAPI"
+],
+"나라장터": [
+"KONEPS",
+"電子調達システム"
+],
+"쇼핑몰": [
+"Shopping sites",
+"ショッピングサイト"
+],
+"다나와": [
+"Danawa",
+"Danawa"
+],
+"아마존": [
+"Amazon",
+"Amazon"
+],
+"제가 맡은 범위 · 회사 쪽 데이터 엔지니어": [
+"My scope · contractor-side data engineer",
+"私の担当範囲 · 受注側のデータエンジニア"
+],
+"수집": [
+"Collect",
+"収集"
+],
+"크롤러 · API 수집기": [
+"Crawlers and APIs",
+"クローラー · API"
+],
+"출처마다 수집기를": [
+"A collector per source,",
+"データ元ごとに作り、"
+],
+"따로 만들어 정기 실행": [
+"run on a schedule",
+"定期的に実行"
+],
+"적재": [
+"Load",
+"蓄積"
+],
+"중앙 MySQL": [
+"Central MySQL",
+"中央のMySQL"
+],
+"형식이 다른 데이터를": [
+"Data in many formats,",
+"形式の異なるデータを"
+],
+"한곳에 정리": [
+"organized in one place",
+"一か所に整理"
+],
+"분석": [
+"Analyze",
+"分析"
+],
+"분석 모델 3개": [
+"3 analysis models",
+"分析モデル3つ"
+],
+"직접 개발": [
+"Built by me",
+"自ら開発"
+],
+"서빙": [
+"Serve",
+"API提供"
+],
+"FastAPI · 관리 화면": [
+"FastAPI · admin UI",
+"FastAPI · 管理画面"
+],
+"필터, 모델 순차 실행,": [
+"Filters, model runs,",
+"絞り込み、モデルの"
+],
+"엑셀 다운로드": [
+"Excel download",
+"順次実行、Excel出力"
+],
+"과제–기업 키워드": [
+"Project–company",
+"課題と企業の連結"
+],
+"가격대별 상품 군집": [
+"Price-range clusters",
+"価格帯別クラスタ"
+],
+"리뷰 품질 키워드": [
+"Review keywords",
+"レビューキーワード"
+],
+"KISTI 연구진": [
+"KISTI researchers",
+"KISTIの研究者"
+],
+"정기 기술 회의에서": [
+"I presented results at",
+"定例の技術会議で"
+],
+"결과를 직접 발표": [
+"regular technical meetings",
+"私が結果を報告"
+],
+"공공 조달 데이터와 쇼핑몰 데이터를 수집해 중앙 MySQL에 쌓고, 분석 모델 3개와 FastAPI 서비스를 거쳐 KISTI 연구진이 씁니다. 수집부터 서빙까지가 제가 맡은 범위입니다": [
+"Public procurement and shopping-site data are collected into a central MySQL database and reach KISTI researchers through three analysis models and a FastAPI service. My scope runs from collection to serving",
+"公共調達データとショッピングサイトのデータを集めて中央のMySQLに蓄積し、分析モデル3つとFastAPIのサービスを経てKISTIの研究者が使います。収集からAPI提供までが私の担当範囲です"
+],
+"과제": [
+"Projects",
+"課題"
+],
+"키워드": [
+"Keywords",
+"キーワード"
+],
+"기업": [
+"Companies",
+"企業"
+],
+"가격": [
+"Price",
+"価格"
+],
+"그림: 과제와 기업이 같은 키워드로 이어집니다": [
+"Illustration: projects and companies are linked by shared keywords",
+"図：研究課題と企業が同じキーワードで結び付きます"
+],
+"그림: 상품이 가격대별로 세 무리로 묶입니다": [
+"Illustration: products fall into three groups by price range",
+"図：商品が価格帯ごとに三つのクラスタに分かれます"
+],
+"<tspan class=\"hot\">조용해서</tspan> 밤에도 써요": [
+"<tspan class=\"hot\">Quiet</tspan> enough at night",
+"<tspan class=\"hot\">静かで</tspan>夜も使える"
+],
+"<tspan class=\"hot\">배터리가</tspan> 오래가요": [
+"<tspan class=\"hot\">Battery</tspan> lasts long",
+"<tspan class=\"hot\">バッテリー</tspan>が長持ち"
+],
+"<tspan class=\"hot\">무게가</tspan> 조금 아쉬워요": [
+"A little <tspan class=\"hot\">heavy</tspan>",
+"<tspan class=\"hot\">重さ</tspan>が少し残念"
+],
+"소음": [
+"Noise",
+"騒音"
+],
+"배터리": [
+"Battery",
+"バッテリー"
+],
+"무게": [
+"Weight",
+"重さ"
+],
+"매일 도는 배치로 갱신": [
+"Refreshed by a daily batch",
+"毎日のバッチで更新"
+],
+"예시 그림: 리뷰 문장에서 소음, 배터리, 무게 같은 품질 키워드를 뽑습니다": [
+"Example: quality keywords such as noise, battery and weight are extracted from review sentences",
+"例の図：レビュー文から騒音、バッテリー、重さなどの品質キーワードを抽出します"
+],
+"위치 · 염기로 연결": [
+"by position · allele",
+"位置 · 塩基で結合"
+],
+"변이 ID로 연결": [
+"by variant ID",
+"変異IDで結合"
+],
+"변이 ID": [
+"Variant ID",
+"変異ID"
+],
+"질병 · 형질": [
+"Disease · trait",
+"疾患 · 形質"
+],
+"집단별 빈도": [
+"Population frequency",
+"集団ごとの頻度"
+],
+"유전자 · 아미노산 변화": [
+"Gene · amino acid",
+"遺伝子 · アミノ酸変化"
+],
+"천식 (Asthma)": [
+"Asthma",
+"喘息（Asthma）"
+],
+"→ 위험도 점수": [
+"→ risk score",
+"→ リスクスコア"
+],
+"26개 집단별": [
+"26 populations",
+"26集団ごと"
+],
+"사용자 유전체 파일": [
+"User genome file",
+"ゲノムファイル"
+],
+"VCF · 칩": [
+"VCF · chip",
+"VCF · チップ"
+],
+"시퀀싱 원본(FASTQ)": [
+"Raw reads (FASTQ)",
+"生データ（FASTQ）"
+],
+"제가 만든 부분": [
+"Built by me",
+"私が作った部分"
+],
+"위치 · 염기": [
+"Position · allele",
+"位置 · 塩基"
+],
+"파일의": [
+"One variant",
+"ファイルの"
+],
+"변이 한 줄": [
+"in the file",
+"変異1行"
+],
+"공개 데이터 네 곳": [
+"Four public databases",
+"四つの公開データ"
+],
+"차례로 연결": [
+"joined one after another",
+"順に結合"
+],
+"리포트 화면": [
+"Report page",
+"レポート画面"
+],
+"질병별 위험도": [
+"Risk by disease",
+"疾患ごとのリスク"
+],
+"근거 논문": [
+"Source papers",
+"根拠論文"
+],
+"의약품 · 한약재": [
+"Drugs · herbs",
+"医薬品 · 生薬"
+],
+"내부 IP로만 접근": [
+"Internal IPs only",
+"内部IPのみ"
+],
+"사용자 파일의 변이 한 줄에 dbSNP의 변이 ID rs20541, GWAS Catalog의 천식과 위험도 점수, 1000 Genomes의 26개 집단별 빈도, UniProt의 유전자 IL13과 아미노산 변화 p.Gln144Arg가 차례로 붙어 리포트가 됩니다": [
+"One variant in the user file gains the dbSNP variant ID rs20541, asthma and a risk score from the GWAS Catalog, frequencies in 26 populations from 1000 Genomes, and the gene IL13 with the amino acid change p.Gln144Arg from UniProt, and becomes a report",
+"利用者のファイルの変異1行に、dbSNPの変異ID rs20541、GWAS Catalogの喘息とリスクスコア、1000 Genomesの26集団ごとの頻度、UniProtの遺伝子IL13とアミノ酸変化p.Gln144Argが順に付き、レポートになります"
+],
+"게임 클라이언트": [
+"Game client",
+"クライアント"
+],
+"곡마다 차트 8개의": [
+"Play counts for",
+"曲ごとに譜面8つの"
+],
+"플레이 횟수를 보냄": [
+"8 charts per song",
+"プレイ回数を送信"
+],
+"앞단": [
+"Front",
+"前段"
+],
+"프록시 · WAF": [
+"Proxy · WAF",
+"プロキシ · WAF"
+],
+"서버 앞에서 요청을 거름": [
+"Filters requests before the server",
+"サーバーの前でリクエストを選別"
+],
+"API 서버": [
+"API server",
+"APIサーバー"
+],
+"기록을 검사하고 저장": [
+"Checks and stores records",
+"記録を検査して保存"
+],
+"저장": [
+"Store",
+"保存"
+],
+"기기 · 곡 · 차트별 기록": [
+"By device · song · chart",
+"端末 · 曲 · 譜面ごとの記録"
+],
+"제가 만들고 운영한 부분": [
+"Built and run by me",
+"私が作り、運用した部分"
+],
+"일부 요청은 여기서 차단": [
+"Some requests are blocked here",
+"一部のリクエストはここで遮断"
+],
+"접속량": [
+"Traffic",
+"アクセス量"
+],
+"모양만 나타낸 그림": [
+"Shape only, not measured",
+"形だけを示した図"
+],
+"업데이트 날": [
+"Update day",
+"更新日"
+],
+"게임 클라이언트가 보낸 플레이 기록이 Cloudflare, FastAPI, MySQL을 거쳐 저장됩니다. 업데이트 날에는 접속이 몰리고 일부 요청은 Cloudflare에서 차단됩니다": [
+"Play records sent by the game client pass through Cloudflare and FastAPI and are stored in MySQL. Traffic surges on an update day, and Cloudflare blocks some requests",
+"ゲームクライアントが送ったプレイ記録は、Cloudflare、FastAPIを経てMySQLに保存されます。更新日にはアクセスが集中し、一部のリクエストはCloudflareで遮断されます"
+],
+"동시 요청 60개가 모두 응답을 받은 그림": [
+"60 simultaneous requests, all answered",
+"同時リクエスト60件すべてが応答を受けた図"
+],
+"카메라 여러 대의 사진": [
+"Photos from several cameras",
+"複数台のカメラの写真"
+],
+"위치마다 한 장": [
+"one per position",
+"位置ごとに1枚"
+],
+"가상의 렌즈 배열 영상": [
+"Virtual lens array image",
+"仮想のレンズアレイ画像"
+],
+"3D 디스플레이용": [
+"for 3D displays",
+"3Dディスプレイ用"
+],
+"사진 한 장이": [
+"Each photo fills",
+"写真1枚が"
+],
+"렌즈마다 한 칸씩 채움": [
+"one pixel under every lens",
+"レンズごとに1マスずつ埋める"
+],
+"모든 방향이 빠짐없이 담김": [
+"Every direction is kept",
+"すべての方向が欠けずに収まる"
+],
+"렌즈 배열 사진": [
+"Lens array photo",
+"レンズアレイの写真"
+],
+"렌즈마다 작은 그림": [
+"a small picture per lens",
+"レンズごとに小さな像"
+],
+"방향별 사진": [
+"Views by direction",
+"方向ごとの写真"
+],
+"화소 수는 그대로": [
+"same pixel count",
+"画素数はそのまま"
+],
+"렌즈마다 같은 자리의 화소를 모아": [
+"The same pixel of every lens",
+"レンズごとに同じ位置の画素を集め"
+],
+"방향 하나의 사진으로": [
+"makes the view of one direction",
+"方向1つの写真に"
+],
+"버리거나 겹치는 화소 없이 1:1": [
+"One to one: none dropped or overlapped",
+"捨てず、重ねず、1対1"
+],
+"렌즈 하나": [
+"One lens",
+"レンズ1つ"
+],
+"여러 카메라의 사진에서 화소를 한 칸씩 옮겨 렌즈마다 채우면 가상의 렌즈 배열 영상이 됩니다": [
+"Moving pixels from the photos of several cameras into place under every lens makes a virtual lens array image",
+"複数のカメラの写真から画素を1マスずつ移してレンズごとに埋めると、仮想のレンズアレイ画像になります"
+],
+"렌즈마다 같은 자리에 있는 화소를 모으면 방향별 사진이 됩니다. 화소는 하나도 버리거나 겹치지 않습니다": [
+"Collecting the pixel at the same position under every lens gives one view per direction. No pixel is dropped or overlapped",
+"レンズごとに同じ位置の画素を集めると、方向ごとの写真になります。画素は一つも捨てず、重ねません"
+],
+"반복 방식": [
+"Iterative method",
+"繰り返し方式"
+],
+"재구성 81번": [
+"81 reconstructions",
+"再構成81回"
+],
+"후보마다 단면을 만들어": [
+"A slice for each candidate,",
+"候補ごとに断面を作り"
+],
+"화질을 비교": [
+"compared by quality",
+"画質を比較"
+],
+"제안 방식": [
+"Proposed method",
+"提案手法"
+],
+"카메라 설정값": [
+"Computed from",
+"カメラの設定値"
+],
+"으로 계산": [
+"camera settings",
+"から計算"
+],
+"재구성 <tspan class=\"hot\">1번</tspan>": [
+"Just <tspan class=\"hot\">once</tspan>",
+"再構成<tspan class=\"hot\">1回</tspan>"
+],
+"반복 방식은 기준점 후보 81곳마다 단면을 재구성해 비교하고, 제안 방식은 카메라 설정값으로 기준점을 계산해 한 번만 재구성합니다": [
+"The iterative method reconstructs and compares a slice for each of 81 candidate points; the proposed method computes the point from the camera settings and reconstructs once",
+"繰り返し方式は基準点の候補81か所ごとに断面を再構成して比べ、提案手法はカメラの設定値から基準点を計算して一度だけ再構成します"
+],
+"입력": [
+"Input",
+"入力"
+],
+"데스크톱 GPU에서 실시간": [
+"In real time on a desktop GPU",
+"デスクトップGPUでリアルタイム"
+],
+"렌즈 배열 영상": [
+"Lens array image",
+"レンズアレイ画像"
+],
+"전처리를 마친 영상": [
+"already preprocessed",
+"前処理済みの画像"
+],
+"<tspan class=\"tag\">1</tspan>&#160;&#160;물체 검출": [
+"<tspan class=\"tag\">1</tspan>&#160;&#160;Object detection",
+"<tspan class=\"tag\">1</tspan>&#160;&#160;物体検出"
+],
+"처음에 한 번만": [
+"once, at the start",
+"最初に一度だけ"
+],
+"<tspan class=\"tag\">2</tspan>&#160;&#160;상자 안에서만 초점 이동": [
+"<tspan class=\"tag\">2</tspan>&#160;&#160;Refocus inside each box only",
+"<tspan class=\"tag\">2</tspan>&#160;&#160;枠の中だけで焦点を移動"
+],
+"가장 또렷한 거리를 고름": [
+"picks the sharpest distance",
+"最も鮮明な距離を選ぶ"
+],
+"가까이": [
+"Near",
+"近く"
+],
+"멀리": [
+"Far",
+"遠く"
+],
+"<tspan class=\"tag\">3</tspan>&#160;&#160;물체마다 깊이": [
+"<tspan class=\"tag\">3</tspan>&#160;&#160;Depth of each object",
+"<tspan class=\"tag\">3</tspan>&#160;&#160;物体ごとの深度"
+],
+"앞뒤로 어디쯤 있는지": [
+"where each one sits, front to back",
+"前後のどのあたりにあるか"
+],
+"전처리한 렌즈 배열 영상에서 물체를 한 번 찾고, 상자 안에서만 초점을 옮겨 가장 또렷한 거리를 골라 물체마다 깊이를 구합니다": [
+"Objects are detected once in a preprocessed lens array image; refocusing only inside each box finds the sharpest distance and gives a depth for each object",
+"前処理したレンズアレイ画像から物体を一度だけ検出し、枠の中だけで焦点を移して最も鮮明な距離を選び、物体ごとの深度を求めます"
+]
+}

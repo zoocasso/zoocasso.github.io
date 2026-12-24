@@ -15,15 +15,18 @@
   <nav><span class="langs" role="group" aria-label="Language"><a href="../../research/lens-array.html" hreflang="ko" lang="ko" title="한국어">KR</a><a href="../../jp/research/lens-array.html" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
 </div>
 <span id="main" tabindex="-1" class="anchor-alias"></span>
-<header class="w-head">
+<header class="w-head split">
   <p class="crumb mono"><a href="../index.html#work">Work and research</a> / 05 · Lens array 3D imaging research</p>
+  <div class="w-t">
   <h1>I reconstruct 3D images from a single lens array photo — sharper and faster</h1>
   <p class="what">A lens array camera records a scene from many directions in a single photo. That photo becomes 3D in four steps, and I have research on each step.</p>
+  </div>
   <dl class="kv">
     <div><dt>Affiliation</dt><dd>Master's program, Kyushu Institute of Technology</dd></div>
     <div><dt>Period</dt><dd>2025.04 – present</dd></div>
     <div><dt>Papers</dt><dd>4 first-author international conference papers</dd></div>
     <div><dt>Award</dt><dd>ICMV 2026 Best Poster Award</dd></div>
+    <div><dt>Stack</dt><dd><span class="nw">Python ·</span> <span class="nw">NumPy ·</span> <span class="nw">CuPy ·</span> <span class="nw">PyTorch ·</span> <span class="nw">OpenCV ·</span> <span class="nw">MATLAB ·</span> <span class="nw">Blender</span></dd></div>
   </dl>
 </header>
 <div class="lf-band" id="papers"><span id="pubs" class="anchor-alias"></span><div class="in">
@@ -43,7 +46,7 @@
       <figure class="fl-m"><video muted loop playsinline preload="none" poster="../../img/lab-views.webp" src="../../img/lab-views.mp4" aria-label="Flipping through the 64 views: the near phone and the far background move differently, and the 8×8 grid at the top right marks the current view"></video></figure>
     </li>
     <li id="s3">
-      <div class="fl-t"><span class="fl-n">3</span><h2>Depth map</h2><p>Overlay the views for one distance, and only what sits at that distance lines up sharply. Overlaying at each of 96 distances and picking, for every point, the distance that lines up best gives a depth map. Plain areas with no texture to measure are filled from nearby points on the same object.</p><p class="fl-try">Click the photo or the depth map to overlay at that distance.</p></div>
+      <div class="fl-t"><span class="fl-n">3</span><h2>Depth map</h2><p>Overlay the views for one distance, and only what sits at that distance is sharp. Stepping through 96 distances and keeping the sharpest one for every point gives a depth map.</p><p class="fl-try">Click the photo or the depth map to overlay at that distance.</p></div>
       <a class="fl-r" href="origin-point.html"><span class="k">My research · Origin point optimization</span><b>Sharper slices reconstructed at each distance</b><span class="s">Slice quality depends on the origin point the views are overlaid around. I find the best one in a single calculation.</span><span class="v"><span>ITC-CSCC 2026 and 2 more</span><span class="go">Details →</span></span></a>
       <div class="fl-pair fl-focus" id="focus">
         <figure><div class="fl-at"><img src="../../img/lab-photo.webp" width="1024" height="704" alt="One of the 64 views"><canvas class="fx" width="512" height="352" aria-hidden="true"></canvas></div><figcaption>The slice reconstructed at that distance</figcaption></figure>
@@ -59,11 +62,6 @@
   </ol>
   <p class="lf-credit">Photo: Stanford Lytro Light Field Archive, general_43 (Raj et al., 2016) · cropped, used for a non-commercial demo</p>
 </div></div>
-
-<section class="sec"><div class="in">
-  <div><h2>Stack</h2></div>
-  <div><p class="body">Python · NumPy · CuPy · PyTorch · OpenCV · MATLAB · Blender</p></div>
-</div></section>
 
 <nav class="next"><div class="in">
   <a href="../work/game-server.html">← Previous<b>Community rhythm game server</b></a>

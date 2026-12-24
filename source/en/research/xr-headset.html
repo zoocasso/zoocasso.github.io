@@ -16,15 +16,19 @@
 </div>
 <span id="main" tabindex="-1" class="anchor-alias"></span>
 
-<header class="w-head">
+<header class="w-head split">
   <p class="crumb mono"><a href="../index.html#work">Work and research</a> / 07 · XR headset image enhancement</p>
+  <div class="w-t">
   <h1>I turned published fog and low-light methods into an app that runs inside an XR headset</h1>
   <p class="what">It processes the headset camera feed in real time inside the headset and shows it right away. I demonstrated it myself, wearing the headset, on the makerthon final stage.</p>
+  </div>
   <dl class="kv">
     <div><dt>Affiliation</dt><dd>Undergraduate lab · team 3DOS</dd></div>
     <div><dt>Event</dt><dd>2024 XR Device Content Makerthon, final</dd></div>
-    <div><dt>Presented</dt><dd>2024.11.22 · Pangyo</dd></div>
+    <div><dt>Presented</dt><dd>2024.11.22 · Pangyo, Korea</dd></div>
     <div><dt>Role</dt><dd>All development, the presentation and the stage demo</dd></div>
+    <div><dt>Stack</dt><dd><span class="nw">C++ ·</span> <span class="nw">OpenCV ·</span> <span class="nw">Android native plugin (arm64) ·</span> <span class="nw">Unity (IL2CPP) ·</span> <span class="nw">Metalens 2</span></dd></div>
+    <div><dt>Materials</dt><dd><a href="https://github.com/zoocasso/realtime-vision-xr-device" target="_blank" rel="noopener">realtime-vision-xr-device ↗</a></dd></div>
   </dl>
 </header>
 
@@ -48,31 +52,19 @@
   </figure>
   <figure class="xr-demo">
     <img src="../../img/xr-demo-en.webp" width="720" height="559" loading="lazy" alt="Recorded inside the headset: a hand presses an app button and the dark room becomes visible, then the foggy water tank becomes clearer" data-full>
-    <figcaption><b>Running in real time inside the headset</b>Recorded while wearing the headset (left eye). App buttons turn on low-light restoration in a dark room and fog removal at a foggy water tank. Within the short event period, I got the processing running in real time on the headset itself.</figcaption>
+    <div class="xr-side"><figcaption><b>Running in real time inside the headset</b>Recorded while wearing the headset. App buttons turn on low-light restoration in a dark room and fog removal at a foggy water tank.</figcaption>
+    <div><img src="../../img/xr-on-stage.webp" alt="Presenting on the final stage in front of the title slide" data-full><p>Final stage, Pangyo Metaverse Hub</p></div></div>
   </figure>
 </div></div>
 
 <section class="sec"><div class="in">
-  <div><h2>Getting it onto the device</h2><p class="lead">Five members of the undergraduate lab registered as team 3DOS. I did all of the development, start to finish.</p></div>
-  <div class="port">
-    <ol class="port-steps">
-      <li><b>Reimplemented in C++</b>I reimplemented both methods in C++ with OpenCV.</li>
-      <li><b>Built for the headset</b>Compiled as an Android arm64-v8a native library (.so).</li>
-      <li><b>Connected to a Unity app</b>The IL2CPP-built app calls the plugin on every camera frame and shows the result on the headset displays.</li>
-      <li><b>Final-stage demo</b>Wearing the headset, I switched both corrections on and off with the buttons.</li>
-    </ol>
-    <figure class="port-photo"><img src="../../img/xr-on-stage.webp" alt="Presenting on the final stage in front of the title slide" data-full><figcaption>Final stage, Pangyo Metaverse Hub</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="sec"><div class="in">
-  <div><h2>What came next</h2></div>
-  <div><p class="body">In graduate school I continue the same fog and low-light topic, now building the method itself from scratch instead of porting published ones. <a class="inl" href="enhancement.html">Low-light and fog enhancement →</a></p></div>
-</div></section>
-
-<section class="sec"><div class="in">
-  <div><h2>Stack · materials</h2></div>
-  <div><p class="body">C++ · OpenCV · Android native plugin (arm64) · Unity (IL2CPP) · Metalens 2</p><p class="rl-code">Headset recordings and slides: <a href="https://github.com/zoocasso/realtime-vision-xr-device" target="_blank" rel="noopener">realtime-vision-xr-device ↗</a></p></div>
+  <div><h2>Getting it onto the device</h2><p class="lead">Five members of the undergraduate lab registered as a team, and I did all of the development, start to finish.</p></div>
+  <ol class="did c4 num">
+    <li><b>Reimplemented in C++</b><p>I rewrote both methods in C++ with OpenCV.</p></li>
+    <li><b>Built for the headset</b><p>Compiled as an Android arm64-v8a native library (.so).</p></li>
+    <li><b>Connected to a Unity app</b><p>The IL2CPP-built app calls the plugin on every camera frame and shows the result on the headset displays.</p></li>
+    <li><b>Demo on the final stage</b><p>Wearing the headset, I switched both corrections on and off with the buttons.</p></li>
+  </ol>
 </div></section>
 
 <nav class="next"><div class="in">

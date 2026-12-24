@@ -15,60 +15,49 @@
   <nav><span class="langs" role="group" aria-label="Language"><a href="../../research/origin-point.html" hreflang="ko" lang="ko" title="한국어">KR</a><a href="../../jp/research/origin-point.html" hreflang="ja" lang="ja" title="日本語">JP</a><span aria-current="true" lang="en" title="English">EN</span></span><a class="gh" href="https://github.com/zoocasso" target="_blank" rel="noopener">GitHub ↗</a><a class="cv" href="https://zoocasso.github.io/files/HyeongjuLee_CV_EN.pdf" target="_blank" rel="noopener">CV PDF ↗</a></nav>
 </div>
 <span id="main" tabindex="-1" class="anchor-alias"></span>
-<header class="w-head">
+<header class="w-head split">
   <p class="crumb mono"><a href="../index.html#work">Work and research</a> / <a href="lens-array.html">Lens array 3D imaging research</a> / Origin point optimization</p>
   <ol class="stp" aria-label="From one photo to 3D: the step this research belongs to"><li><a href="irim.html"><span>1</span>Lens array photo</a></li><li><a href="rim.html"><span>2</span>64 views</a></li><li><a href="origin-point.html" aria-current="page"><span>3</span>Depth map</a></li><li><a href="object-depth.html"><span>4</span>3D</a></li></ol>
+  <div class="w-t">
   <h1>Sharper, faster slices reconstructed at each distance</h1>
-  <p class="what">Overlaying lens array images for one distance reconstructs the slice at that distance. Images can only be placed on whole pixels, so every position carries a rounding error, and which image serves as the origin point changes that error and the quality of the slice. In my undergraduate lab, I first presented a method that moves this point to raise image quality, and refined it in my master's program. Then I replaced the search for the best point, which repeated the reconstruction many times, with a direct calculation from the camera settings.</p>
+  <p class="what">Overlaying lens array images for one distance reconstructs the slice at that distance, and its quality depends on which image serves as the origin point. I presented a method for choosing the best point, and then made it possible to calculate that point directly, without iteration.</p>
+  </div>
   <dl class="kv">
-    <div><dt>Conference</dt><dd>ITC-CSCC 2026 · Bangkok</dd></div>
-    <div><dt>Presentation</dt><dd>Oral · first author</dd></div>
+    <div><dt>Venue</dt><dd><span class="nw">ITC-CSCC 2026 ·</span> <span class="nw">Bangkok ·</span> <span class="nw">oral ·</span> <span class="nw">first author</span></dd></div>
     <div><dt>Earlier</dt><dd>ITC-CSCC 2025 and 1 more</dd></div>
-    <div><dt>Code</dt><dd><a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">Public ↗</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a></dd></div>
   </dl>
 </header>
 
-<section class="sec rl"><div class="in">
-  <div><h2>Slices at each distance</h2></div>
+<div class="stage"><div class="in">
+  <figure class="big-side">
+    <div class="rl-pair"><div><img src="../../img/vcr-fixed.webp" width="640" height="640" alt="Resolution chart reconstructed with a fixed origin point: the small bar groups in the middle are smeared" data-full><p><b>Fixed origin point</b></p></div><div><img src="../../img/vcr-proposed.webp" width="640" height="640" alt="Resolution chart reconstructed with the optimized origin point: the same bar groups have clear edges" data-full><p><b class="me">Optimized origin point</b></p></div></div>
+    <figcaption><b>Sharper</b><span>Images can only be placed on whole pixels, so every overlay adds a rounding error. Choosing the origin point that keeps this error smallest makes the edges of the bars clear.</span><small>Resolution chart reconstructed from 9×9 lens array images (figure from the ITC-CSCC 2026 paper)</small></figcaption>
+  </figure>
+</div></div>
+
+<section class="sec"><div class="in">
+  <div><h2>Faster</h2><p class="lead">In the paper&#39;s experiments, the chosen point and the image quality matched the iterative method.</p></div>
   <div>
-    <figure class="rl-fig rl-pair rl-3"><div><img src="../../img/lab-slice-1.webp" width="512" height="352" alt="Slice at a near distance: the handset in front is sharp, the back is blurred" data-full><p><b>Near</b></p></div><div><img src="../../img/lab-slice-2.webp" width="512" height="352" alt="Slice at a middle distance: the orange and the mint tin are sharp" data-full><p><b>Middle</b></p></div><div><img src="../../img/lab-slice-3.webp" width="512" height="352" alt="Slice at a far distance: the sunglasses and the bottle at the back are sharp, the front is blurred" data-full><p><b>Far</b></p></div><figcaption>The same lens array photo overlaid for three distances. Only what sits at that distance is sharp. Public data: Stanford Lytro Light Field Archive, general_43 (Raj et al., 2016)</figcaption></figure>
+    <figure class="infig"><!--fig:origin--><svg class="sys wide" viewBox="0 0 1000 250" data-phone="0 0 510 544" role="img" aria-label="The iterative method reconstructs and compares a slice for each of 81 candidate points; the proposed method computes the point from the camera settings and reconstructs once" data-still="6"><g class="mv" style="--x:0px;--y:0px"><text class="lbl hi" x="0" y="22">Iterative method</text><path class="cell" d="M0,40h19v19h-19zM23,40h19v19h-19zM46,40h19v19h-19zM69,40h19v19h-19zM92,40h19v19h-19zM115,40h19v19h-19zM138,40h19v19h-19zM161,40h19v19h-19zM184,40h19v19h-19zM0,63h19v19h-19zM23,63h19v19h-19zM46,63h19v19h-19zM69,63h19v19h-19zM92,63h19v19h-19zM115,63h19v19h-19zM138,63h19v19h-19zM161,63h19v19h-19zM184,63h19v19h-19zM0,86h19v19h-19zM23,86h19v19h-19zM46,86h19v19h-19zM69,86h19v19h-19zM92,86h19v19h-19zM115,86h19v19h-19zM138,86h19v19h-19zM161,86h19v19h-19zM184,86h19v19h-19zM0,109h19v19h-19zM23,109h19v19h-19zM46,109h19v19h-19zM69,109h19v19h-19zM92,109h19v19h-19zM115,109h19v19h-19zM138,109h19v19h-19zM161,109h19v19h-19zM184,109h19v19h-19zM0,132h19v19h-19zM23,132h19v19h-19zM46,132h19v19h-19zM69,132h19v19h-19zM92,132h19v19h-19zM115,132h19v19h-19zM138,132h19v19h-19zM161,132h19v19h-19zM184,132h19v19h-19zM0,155h19v19h-19zM23,155h19v19h-19zM46,155h19v19h-19zM69,155h19v19h-19zM92,155h19v19h-19zM115,155h19v19h-19zM138,155h19v19h-19zM161,155h19v19h-19zM184,155h19v19h-19zM0,178h19v19h-19zM23,178h19v19h-19zM46,178h19v19h-19zM69,178h19v19h-19zM92,178h19v19h-19zM115,178h19v19h-19zM138,178h19v19h-19zM161,178h19v19h-19zM184,178h19v19h-19zM0,201h19v19h-19zM23,201h19v19h-19zM46,201h19v19h-19zM69,201h19v19h-19zM92,201h19v19h-19zM115,201h19v19h-19zM138,201h19v19h-19zM161,201h19v19h-19zM184,201h19v19h-19zM0,224h19v19h-19zM23,224h19v19h-19zM46,224h19v19h-19zM69,224h19v19h-19zM92,224h19v19h-19zM115,224h19v19h-19zM138,224h19v19h-19zM161,224h19v19h-19zM184,224h19v19h-19z"/><g opacity="0"><path class="done" d="M0,40h19v19h-19zM23,40h19v19h-19zM46,40h19v19h-19zM69,40h19v19h-19zM92,40h19v19h-19zM115,40h19v19h-19zM138,40h19v19h-19zM161,40h19v19h-19zM184,40h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.1;0.101;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,63h19v19h-19zM23,63h19v19h-19zM46,63h19v19h-19zM69,63h19v19h-19zM92,63h19v19h-19zM115,63h19v19h-19zM138,63h19v19h-19zM161,63h19v19h-19zM184,63h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.2;0.201;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,86h19v19h-19zM23,86h19v19h-19zM46,86h19v19h-19zM69,86h19v19h-19zM92,86h19v19h-19zM115,86h19v19h-19zM138,86h19v19h-19zM161,86h19v19h-19zM184,86h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.3;0.301;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,109h19v19h-19zM23,109h19v19h-19zM46,109h19v19h-19zM69,109h19v19h-19zM92,109h19v19h-19zM115,109h19v19h-19zM138,109h19v19h-19zM161,109h19v19h-19zM184,109h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.4;0.401;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,132h19v19h-19zM23,132h19v19h-19zM46,132h19v19h-19zM69,132h19v19h-19zM92,132h19v19h-19zM115,132h19v19h-19zM138,132h19v19h-19zM161,132h19v19h-19zM184,132h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;0.501;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,155h19v19h-19zM23,155h19v19h-19zM46,155h19v19h-19zM69,155h19v19h-19zM92,155h19v19h-19zM115,155h19v19h-19zM138,155h19v19h-19zM161,155h19v19h-19zM184,155h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.6;0.601;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,178h19v19h-19zM23,178h19v19h-19zM46,178h19v19h-19zM69,178h19v19h-19zM92,178h19v19h-19zM115,178h19v19h-19zM138,178h19v19h-19zM161,178h19v19h-19zM184,178h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.7;0.701;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,201h19v19h-19zM23,201h19v19h-19zM46,201h19v19h-19zM69,201h19v19h-19zM92,201h19v19h-19zM115,201h19v19h-19zM138,201h19v19h-19zM161,201h19v19h-19zM184,201h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.8;0.801;0.97;0.971;1" values="0;0;1;1;0;0"/></g><g opacity="0"><path class="done" d="M0,224h19v19h-19zM23,224h19v19h-19zM46,224h19v19h-19zM69,224h19v19h-19zM92,224h19v19h-19zM115,224h19v19h-19zM138,224h19v19h-19zM161,224h19v19h-19zM184,224h19v19h-19z"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.9;0.901;0.97;0.971;1" values="0;0;1;1;0;0"/></g><rect class="cur" width="19" height="19" x="0" y="40"><animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.011;0.022;0.033;0.044;0.056;0.067;0.078;0.089;0.1;0.111;0.122;0.133;0.144;0.156;0.167;0.178;0.189;0.2;0.211;0.222;0.233;0.244;0.256;0.267;0.278;0.289;0.3;0.311;0.322;0.333;0.344;0.356;0.367;0.378;0.389;0.4;0.411;0.422;0.433;0.444;0.456;0.467;0.478;0.489;0.5;0.511;0.522;0.533;0.544;0.556;0.567;0.578;0.589;0.6;0.611;0.622;0.633;0.644;0.656;0.667;0.678;0.689;0.7;0.711;0.722;0.733;0.744;0.756;0.767;0.778;0.789;0.8;0.811;0.822;0.833;0.844;0.856;0.867;0.878;0.889" values="0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184;0;23;46;69;92;115;138;161;184"/><animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.011;0.022;0.033;0.044;0.056;0.067;0.078;0.089;0.1;0.111;0.122;0.133;0.144;0.156;0.167;0.178;0.189;0.2;0.211;0.222;0.233;0.244;0.256;0.267;0.278;0.289;0.3;0.311;0.322;0.333;0.344;0.356;0.367;0.378;0.389;0.4;0.411;0.422;0.433;0.444;0.456;0.467;0.478;0.489;0.5;0.511;0.522;0.533;0.544;0.556;0.567;0.578;0.589;0.6;0.611;0.622;0.633;0.644;0.656;0.667;0.678;0.689;0.7;0.711;0.722;0.733;0.744;0.756;0.767;0.778;0.789;0.8;0.811;0.822;0.833;0.844;0.856;0.867;0.878;0.889" values="40;40;40;40;40;40;40;40;40;63;63;63;63;63;63;63;63;63;86;86;86;86;86;86;86;86;86;109;109;109;109;109;109;109;109;109;132;132;132;132;132;132;132;132;132;155;155;155;155;155;155;155;155;155;178;178;178;178;178;178;178;178;178;201;201;201;201;201;201;201;201;201;224;224;224;224;224;224;224;224;224"/></rect><text class="t" x="232" y="126">81 reconstructions</text><text class="s" x="232" y="151">A slice for each candidate,</text><text class="s" x="232" y="171">compared by quality</text></g><g class="mv" style="--x:-488px;--y:292px"><text class="tag" x="490" y="22">Proposed method</text><rect class="mine fillw" x="490" y="98" width="134" height="88"/><text class="t c" x="557" y="137">Computed from</text><text class="s c" x="557" y="160">camera settings</text><path class="wire" d="M624,142 H676" id="o1"/><circle r="5" class="tok" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.05;1"><mpath href="#o1"/></animateMotion><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.01;0.011;0.05;0.051;1" values="0;0;1;1;0;0"/></circle><path class="cell" d="M684,40h19v19h-19zM707,40h19v19h-19zM730,40h19v19h-19zM753,40h19v19h-19zM776,40h19v19h-19zM799,40h19v19h-19zM822,40h19v19h-19zM845,40h19v19h-19zM868,40h19v19h-19zM684,63h19v19h-19zM707,63h19v19h-19zM730,63h19v19h-19zM753,63h19v19h-19zM776,63h19v19h-19zM799,63h19v19h-19zM822,63h19v19h-19zM845,63h19v19h-19zM868,63h19v19h-19zM684,86h19v19h-19zM707,86h19v19h-19zM730,86h19v19h-19zM753,86h19v19h-19zM776,86h19v19h-19zM799,86h19v19h-19zM822,86h19v19h-19zM845,86h19v19h-19zM868,86h19v19h-19zM684,109h19v19h-19zM707,109h19v19h-19zM730,109h19v19h-19zM753,109h19v19h-19zM776,109h19v19h-19zM799,109h19v19h-19zM822,109h19v19h-19zM845,109h19v19h-19zM868,109h19v19h-19zM684,132h19v19h-19zM707,132h19v19h-19zM730,132h19v19h-19zM753,132h19v19h-19zM776,132h19v19h-19zM799,132h19v19h-19zM822,132h19v19h-19zM845,132h19v19h-19zM868,132h19v19h-19zM684,155h19v19h-19zM707,155h19v19h-19zM730,155h19v19h-19zM753,155h19v19h-19zM776,155h19v19h-19zM799,155h19v19h-19zM822,155h19v19h-19zM845,155h19v19h-19zM868,155h19v19h-19zM684,178h19v19h-19zM707,178h19v19h-19zM730,178h19v19h-19zM753,178h19v19h-19zM776,178h19v19h-19zM799,178h19v19h-19zM822,178h19v19h-19zM845,178h19v19h-19zM868,178h19v19h-19zM684,201h19v19h-19zM707,201h19v19h-19zM730,201h19v19h-19zM753,201h19v19h-19zM776,201h19v19h-19zM799,201h19v19h-19zM822,201h19v19h-19zM845,201h19v19h-19zM868,201h19v19h-19zM684,224h19v19h-19zM707,224h19v19h-19zM730,224h19v19h-19zM753,224h19v19h-19zM776,224h19v19h-19zM799,224h19v19h-19zM822,224h19v19h-19zM845,224h19v19h-19zM868,224h19v19h-19z"/><g opacity="0"><rect class="sqf" x="753" y="109" width="19" height="19"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.05;0.051;0.97;0.971;1" values="0;0;1;1;0;0"/></g><text class="t" x="912" y="147">Just <tspan class="hot">once</tspan></text></g></svg><!--/fig--></figure>
   </div>
 </div></section>
 
-<section class="sec rl"><div class="in">
-  <div><h2>Sharper</h2></div>
+<section class="sec"><div class="in">
+  <div><h2>Slices at each distance</h2><p class="lead">The same photo overlaid for three distances. Only what sits at that distance is sharp.</p></div>
   <div>
-    <p class="rl-res">For a slice at the same distance, overlaying around the optimized origin point gives clearer bar-group edges than a fixed origin point.</p>
-    <figure class="rl-fig rl-pair"><div><img src="../../img/vcr-fixed.webp" width="640" height="640" alt="Resolution chart reconstructed with a fixed origin point: the small bar groups in the middle are smeared" data-full><p><b>Fixed origin point</b></p></div><div><img src="../../img/vcr-proposed.webp" width="640" height="640" alt="Resolution chart reconstructed with the optimized origin point: the same bar groups have clear edges" data-full><p><b>Optimized origin point</b></p></div><figcaption>1951 USAF resolution chart reconstructed from a 9×9 lens array image (ITC-CSCC 2026 paper, Fig. 6 (a) and (d))</figcaption></figure>
+    <figure class="infig rl-pair rl-3"><div><img src="../../img/lab-slice-1.webp" width="512" height="352" alt="Slice at a near distance: the handset in front is sharp, the back is blurred" data-full><p><b>Near</b></p></div><div><img src="../../img/lab-slice-2.webp" width="512" height="352" alt="Slice at a middle distance: the orange and the mint tin are sharp" data-full><p><b>Middle</b></p></div><div><img src="../../img/lab-slice-3.webp" width="512" height="352" alt="Slice at a far distance: the sunglasses and the bottle at the back are sharp, the front is blurred" data-full><p><b>Far</b></p></div><figcaption>Public data: Stanford Lytro Light Field Archive, general_43 (Raj et al., 2016)</figcaption></figure>
   </div>
 </div></section>
 
-<section class="sec rl"><div class="in">
-  <div><h2>Faster</h2></div>
-  <div>
-    <div class="tries" role="img" aria-label="The previous method reconstructs 81 times, once per candidate point; the proposed method calculates the point and reconstructs once">
-      <div class="tr"><span class="tr-l">Previous</span><span class="tr-bar" id="tr81"></span><span class="tr-n">81 reconstructions</span></div>
-      <div class="tr me"><span class="tr-l">Proposed</span><span class="tr-bar"><i></i></span><span class="tr-n">Calculate, then reconstruct once</span></div>
-    </div>
-    <p class="rl-res">Reconstructions went from 81 to 1. In the paper's experiments, the chosen point and the image quality matched the iterative method.</p>
-  </div>
-</div></section>
-
-<section class="sec rl"><div class="in">
+<section class="sec"><div class="in">
   <div><h2>Papers</h2></div>
   <div>
-    <ul class="pp">
-      <li><p class="pp-v">ITC-CSCC 2026 · Bangkok · oral</p><p class="pp-t" lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
-      <li><p class="pp-v">ITC-CSCC 2025 · Seoul · poster</p><p class="pp-t" lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
-      <li><p class="pp-v">Photonics Conference 2024 · Korea · poster (undergraduate lab)</p><p class="pp-t">Image enhancement of volumetric computational reconstruction using origin point optimization <span class="pp-o">(in Korean)</span></p></li>
+    <ul class="did c3">
+      <li><b>ITC-CSCC 2026 · Bangkok · oral</b><p lang="en">Accelerated Origin Point Optimization for Volumetric Computational Reconstruction</p></li>
+      <li><b>ITC-CSCC 2025 · Seoul · poster</b><p lang="en">Image Enhancement of Volumetric Computational Reconstruction Using Origin Point Optimization</p></li>
+      <li><b>Photonics Conference 2024 · Korea · poster</b><p>Image enhancement of volumetric computational reconstruction using origin point optimization (in Korean, undergraduate lab)</p></li>
     </ul>
-  </div>
-</div></section>
-
-<section class="sec rl"><div class="in">
-  <div><h2>Code</h2></div>
-  <div>
-    <p class="rl-code"><a href="https://github.com/zoocasso/origin-point-optimization-vcr" target="_blank" rel="noopener">origin-point-optimization-vcr ↗</a> The methods of both ITC-CSCC papers, published with tests.</p>
   </div>
 </div></section>
 
@@ -76,9 +65,6 @@
   <a href="rim.html">← Previous<b>RIM: sharper views</b></a>
   <a href="object-depth.html" style="text-align:right">Next →<b>Objects and per-object depth (thesis)</b></a>
 </div></nav>
-<script>
-const t81 = document.getElementById('tr81'); if (t81) t81.innerHTML = '<i></i>'.repeat(81);
-</script>
 <script src="../../lb.js"></script>
 </body>
 </html>

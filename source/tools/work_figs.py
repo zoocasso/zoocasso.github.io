@@ -1,10 +1,14 @@
-# draws the wide moving diagrams and small figures of the Korean work and research pages (12/22)
-import re, sys, math
+# draws the wide moving diagrams and small figures of the work and research pages in three languages (12/22, en/ja 12/24)
+# the Korean words sit in the drawings below; fig_words.json holds [English, Japanese] for each of them
+import re, sys, math, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
+WORDS = json.loads((ROOT / 'tools/fig_words.json').read_text(encoding='utf-8')); LANG = 'ko'
+def tr(s): return s if LANG == 'ko' or not re.search('[가-힣]', s) else WORDS[s][LANG == 'ja']
+def by(ko, en, ja): return dict(ko=ko, en=en, ja=ja)[LANG]
 
 def r(v): return f'{v:.3f}'.rstrip('0').rstrip('.')
-def T(x, y, s, cls='t'): return f'<text class="{cls}" x="{r(x)}" y="{r(y)}">{s}</text>'
+def T(x, y, s, cls='t'): return f'<text class="{cls}" x="{r(x)}" y="{r(y)}">{tr(s)}</text>'
 def box(x, y, w, h, cls='bx', rx=0): return f'<rect class="{cls}" x="{r(x)}" y="{r(y)}" width="{r(w)}" height="{r(h)}"' + (f' rx="{rx}"' if rx else '') + '/>'
 def P(d, cls='gl', i=''): return f'<path class="{cls}" d="{d.replace(" M", "M")}"' + (f' id="{i}"' if i else '') + '/>'
 
@@ -23,8 +27,11 @@ def tok(path, a, b, dur, cls='tok', stop=1, hold=0, sq=False):
     el = '<rect x="-6" y="-4.5" width="12" height="9" rx="1.5" ' if sq else '<circle r="5" '
     return (el + f'class="{cls}" opacity="0"><animateMotion dur="{r(dur)}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;{r(stop)};{r(stop)}" keyTimes="0;{r(a)};{r(b)};1"><mpath href="#{path}"/></animateMotion>'
             + anim('opacity', [(a, b + hold)], 1, 0, dur) + ('</rect>' if sq else '</circle>'))
-def svg(w, h, still, aria, body, cls='sys wide'):
-    return f'<svg class="{cls}" viewBox="0 0 {w} {h}" role="img" aria-label="{aria}" data-still="{r(still)}">{body}</svg>'
+def mv(x, y, *body): return f'<g class="mv" style="--x:{r(x)}px;--y:{r(y)}px">{"".join(body)}</g>'   # moves here on phones (lb.js switches the frame)
+def wd(*body): return f'<g class="wd">{"".join(body)}</g>'                                                     # wide layout only
+def down(*pts): return f'<g class="dn">{"".join(P(f"M{r(x)},{r(a)}V{r(b)}", "wire") for x, a, b in pts)}</g>'      # phone layout only: the lines between stacked parts
+def svg(w, h, still, aria, body, cls='sys wide', phone=''):
+    return f'<svg class="{cls}" viewBox="0 0 {w} {h}"' + (f' data-phone="0 0 {phone}"' if phone else '') + f' role="img" aria-label="{tr(aria)}" data-still="{r(still)}">{body}</svg>'
 def person(x, y, k=1.0): return P(f'M{r(x-9*k)},{r(y+17*k)} c0,{r(-13*k)} {r(18*k)},{r(-13*k)} {r(18*k)},0') + f'<circle class="gl" cx="{r(x)}" cy="{r(y-1*k)}" r="{r(5.5*k)}"/>'
 def photo(x, y, w, h): return box(x, y, w, h, 'ph') + P(f'M{r(x+4)},{r(y+h-4)} l{r(w*.24)},{r(-h*.42)} l{r(w*.17)},{r(h*.24)} l{r(w*.13)},{r(-h*.17)} l{r(w*.22)},{r(h*.35)}', 'gl me')
 def cyl(x, y, w, h): return f'<path class="gl solid" d="M{x-w},{y-h} v{2*h} a{w},{r(w*.34)} 0 0 0 {2*w},0 v{-2*h}"/><ellipse class="gl solid" cx="{x}" cy="{y-h}" rx="{w}" ry="{r(w*.34)}"/>'
@@ -38,7 +45,7 @@ def hitachi():
         b += [box(0, y, 66, 36, rx=4), box(10, y - 7, 18, 7, rx=1), f'<circle class="gl" cx="33" cy="{y+18}" r="11"/><circle class="gl" cx="33" cy="{y+18}" r="4.5"/>']
         b += [''.join(tok(f'h{i}', (k * S + .1) / D, (k * S + .95) / D, D, sq=True) for k in range(4))]
     b += [T(0, 236, '머신비전 카메라 여러 대'), T(0, 257, 'USB3', 's')]
-    b += [box(1, 292, 30, 38), P('M8,303 h16 M8,311 h16 M8,319 h9'), T(46, 308, '샘플과 기준 판정'), T(46, 328, '학습 데이터의 정답', 's'), P('M182,311 C222,311 214,262 262,262', 'wire', 'h9')]
+    b += [box(1, 292, 30, 38), P('M8,303 h16 M8,311 h16 M8,319 h9'), T(46, 308, '샘플과 기준 판정'), T(46, 328, '학습 데이터의 정답', 's'), P(f'M{by(182, 206, 200)},311 C{by(222, 238, 234)},311 214,262 262,262', 'wire', 'h9')]
     # program window
     b += [T(262, 26, '제가 만든 프로그램', 'tag'), box(262, 40, 768, 310, 'mine fillw'), box(262, 40, 768, 36, 'bar2'), box(262, 40, 768, 310, 'mine'),
           ''.join(f'<circle class="dot" cx="{x}" cy="58" r="4.5"/>' for x in (280, 295, 310)), T(330, 63, '실행 파일 하나 · PyQt 화면', 'lbl hi')]
@@ -71,9 +78,8 @@ def hitachi():
 
 def hitachi_swap():
     D, S = 11.0, 3.2
-    b = [T(0, 24, '기존 코드', 'lbl hi') if 0 else '']
-    b += [box(0, 92, 132, 56), T(66, 125, '같은 입력', 't c')]
-    b += [P('M132,120 C176,120 170,58 214,58', 'wire', 's0'), P('M132,120 C176,120 170,182 214,182', 'wire', 's1')]
+    b = []; q = []; z = [box(0, 92, 132, 56), T(66, 125, '같은 입력', 't c')]
+    w = [P('M132,120 C176,120 170,58 214,58', 'wire', 's0'), P('M132,120 C176,120 170,182 214,182', 'wire', 's1')]
     for lane, (y, name) in enumerate(((58, '기존 코드'), (182, '새 코드'))):
         b += [box(214, y - 44, 470, 88, 'bx' if lane == 0 else 'mine fillw'), T(234, y + 5, name, 't' if lane == 0 else 't me')]
         for k in range(3):
@@ -82,12 +88,13 @@ def hitachi_swap():
             b += [show(box(x, y - 26, 100, 52, 'act'), [((k * S + .3) / D, (k * S + 2.2) / D)], D)]
             if lane == 0: b += [show(box(x, y - 26, 100, 52, 'off') + T(x + 50, y + 5, '교체됨', 'lbl c'), [((k * S + 2.6) / D, .99)], D)]
             else: b += [show(box(x, y - 26, 100, 52, 'sqf') + T(x + 50, y + 5, f'{k+1}단계', 't inv c'), [((k * S + 2.6) / D, .99)], D)]
-    b += [P('M684,58 C730,58 720,120 760,120', 'wire', 's2'), P('M684,182 C730,182 720,120 760,120', 'wire', 's3')]
+    w += [P('M684,58 C730,58 720,120 760,120', 'wire', 's2'), P('M684,182 C730,182 720,120 760,120', 'wire', 's3')]
     for k in range(3):
-        b += [tok(p, (k * S + .1) / D, (k * S + .5) / D, D) for p in ('s0', 's1')] + [tok(p, (k * S + 1.4) / D, (k * S + 1.9) / D, D) for p in ('s2', 's3')]
-    b += ['<circle class="nd" cx="790" cy="120" r="29"/>', T(790, 128, '=', 'eq c'), show('<circle class="act" cx="790" cy="120" r="29"/>', [((k * S + 1.9) / D, (k * S + 2.8) / D) for k in range(3)], D), T(790, 176, '값 비교', 't c')]
-    b += [P('M819,120 L862,120', 'wire', 's4'), box(864, 92, 136, 56, 'bx hiL'), show(box(864, 92, 136, 56, 'act'), [((k * S + 2.5) / D, (k * S + 3.1) / D) for k in range(3)], D), T(932, 125, '맞으면 교체', 't c')]
-    return svg(1000, 240, 6.0, '같은 입력을 기존 코드와 새 코드에 넣어 값을 비교하고, 맞으면 한 단계씩 새 코드로 바꿨습니다', ''.join(b))
+        w += [tok(p, (k * S + .1) / D, (k * S + .5) / D, D) for p in ('s0', 's1')] + [tok(p, (k * S + 1.4) / D, (k * S + 1.9) / D, D) for p in ('s2', 's3')]
+    q += ['<circle class="nd" cx="790" cy="120" r="29"/>', T(790, 128, '=', 'eq c'), show('<circle class="act" cx="790" cy="120" r="29"/>', [((k * S + 1.9) / D, (k * S + 2.8) / D) for k in range(3)], D), T(790, 176, '값 비교', 't c')]
+    q += [P('M819,120 L862,120', 'wire', 's4'), box(864, 92, 136, 56, 'bx hiL'), show(box(864, 92, 136, 56, 'act'), [((k * S + 2.5) / D, (k * S + 3.1) / D) for k in range(3)], D), T(932, 125, '맞으면 교체', 't c')]
+    return svg(1000, 240, 6.0, '같은 입력을 기존 코드와 새 코드에 넣어 값을 비교하고, 맞으면 한 단계씩 새 코드로 바꿨습니다',
+               down((236, 57, 90), (236, 178, 214), (236, 302, 334)) + wd(*w) + mv(170, -91, *z) + mv(-213, 76, *b) + mv(-554, 244, *q), phone='472 424')
 
 # ------------------------------------------------ 2. KISTI
 def kisti():
@@ -152,7 +159,7 @@ def genomics():
         x = 390 + 180 * k; a = .08 + .2 * k; cx = x + 80
         b += [box(x, 4, 160, 66), T(x + 14, 30, n), T(x + 14, 52, key, 's'), show(box(x, 4, 160, 66, 'act'), [(a, a + .16)], D), P(f'M{cx},70 V{F}', 'wire', f'b{k+1}'), tok(f'b{k+1}', a + .01, a + .06, D)]
         b += [P(f'M{x},{F} V{F+116}', 'sep'), T(x + 14, F + 22, col, 'lbl hi'), show(''.join(T(x + 14, F + (66 if len(val) > 1 else 77) + 22 * i, v, 't v' + (' mono' if mono else '') + (' me' if '→' in v else '')) for i, v in enumerate(val)), [(a + .06, .985)], D)]
-    b += [box(248, F, 862, 116, 'mine'), T(0, 30, '공개 데이터 네 곳', 't'), T(0, 52, '차례로 연결', 's'), P('M150,37 H376', 'guide')]
+    b += [box(248, F, 862, 116, 'mine'), T(0, 30, '공개 데이터 네 곳', 't'), T(0, 52, '차례로 연결', 's'), P(f'M{by(150, 190, 150)},37 H376', 'guide')]
     b += [P(f'M1110,{F+58} L1160,{F+58}', 'wire', 'b9'), tok('b9', .84, .88, D)]
     y = F - 18
     b += [box(1162, y, 166, 152, 'mine fillw', 3), box(1162, y, 166, 24, 'bar2'), box(1162, y, 166, 152, 'mine', 3), ''.join(f'<circle class="dot" cx="{1174+10*k}" cy="{y+12}" r="3.2"/>' for k in range(3)), T(1212, y + 17, '리포트 화면', 'lbl hi')]
@@ -205,30 +212,32 @@ def lens_side(x0, y0, u, v): return group([(scene(i, j, u, v), x0 + i * (V * C +
 def view_side(x0, y0, u, v): return group([(scene(i, j, u, v), x0 + u * (N * C + 13.5) + i * C, y0 + v * (N * C + 13.5) + j * C) for i in range(N) for j in range(N)])
 def fade(body, a, dur, low): return f'<g opacity="{low}">{body}{anim("opacity", [(a, .97)], 1, low, dur)}</g>'
 def rearrange(inverse):
-    D, S, Y, Z = 12.0, 1.0, 44, 56; W = N * (V * C + 3) - 3; R0 = 1328 - W; L0 = 664 - 1.5 * Z; M = Y + W / 2 - 12; b = []
-    b += [P(f'M{W},{r(M)} H{r(L0)}', 'wire', 'r1'), P(f'M{r(L0+3*Z)},{r(M)} H{R0}', 'wire', 'r2')]
+    D, S, Y, Z = 12.0, 1.0, 44, 56; W = N * (V * C + 3) - 3; R0 = 1328 - W; L0 = 664 - 1.5 * Z; M = Y + W / 2 - 12; A = []; B = []; b = []; w = []
+    w += [P(f'M{W},{r(M)} H{r(L0)}', 'wire', 'r1'), P(f'M{r(L0+3*Z)},{r(M)} H{R0}', 'wire', 'r2')]
     b += [box(L0, M - 1.5 * Z, 3 * Z, 3 * Z, 'bx fillw')]
     for k in range(V * V):
         u, v = k % V, k // V; a, e = (k * S + .15) / D, (k * S + 1.1) / D
         src, dst = (view_side(0, Y, u, v), lens_side(R0, Y, u, v)) if inverse else (lens_side(0, Y, u, v), view_side(R0, Y, u, v))
-        b += [f'<g opacity=".3">{src}{anim("opacity", [(a, e), (9.6 * S / D, .97)], 1, .3, D)}</g>', fade(dst, (k * S + .8) / D, D, .1)]
+        A += [f'<g opacity=".3">{src}{anim("opacity", [(a, e), (9.6 * S / D, .97)], 1, .3, D)}</g>']; B += [fade(dst, (k * S + .8) / D, D, .1)]
         cell = box(L0 + Z * u, M + Z * (v - 1.5), Z, Z, 'sqf')
         b += [f'<g opacity="0">{cell}{anim("opacity", [(a, .97)] if inverse else [(a, e), (9.6 * S / D, .97)], .9, 0, D)}</g>']
-        b += [tok('r1', a, a + .4 / D, D, sq=True), tok('r2', a + .4 / D, a + .8 / D, D, sq=True)]
+        w += [tok('r1', a, a + .4 / D, D, sq=True), tok('r2', a + .4 / D, a + .8 / D, D, sq=True)]
     b += [P(''.join(f'M{r(L0+Z*k)},{r(M-1.5*Z)}v{3*Z}M{r(L0)},{r(M+Z*(k-1.5))}h{3*Z}' for k in (1, 2)), 'gap'), box(L0, M - 1.5 * Z, 3 * Z, 3 * Z, 'mine')]
     t = (('카메라 여러 대의 사진', '위치마다 한 장', '가상의 렌즈 배열 영상', '3D 디스플레이용', '사진 한 장이', '렌즈마다 한 칸씩 채움', '모든 방향이 빠짐없이 담김') if inverse else
          ('렌즈 배열 사진', '렌즈마다 작은 그림', '방향별 사진', '화소 수는 그대로', '렌즈마다 같은 자리의 화소를 모아', '방향 하나의 사진으로', '버리거나 겹치는 화소 없이 1:1'))
-    b += [T(0, 24, f'<tspan class="b">{t[0]}</tspan>&#160;&#160;<tspan class="sm">{t[1]}</tspan>'), T(R0, 24, f'<tspan class="b">{t[2]}</tspan>&#160;&#160;<tspan class="sm">{t[3]}</tspan>')]
+    t = [tr(x) for x in t]
+    A += [T(0, 24, f'<tspan class="b">{t[0]}</tspan>&#160;&#160;<tspan class="sm">{t[1]}</tspan>')]; B += [T(R0, 24, f'<tspan class="b">{t[2]}</tspan>&#160;&#160;<tspan class="sm">{t[3]}</tspan>')]
     b += [T(664, M - 1.5 * Z - 14, '렌즈 하나', 'lbl c'), T(664, M + 1.5 * Z + 32, t[4], 't c'), T(664, M + 1.5 * Z + 56, t[5], 't c'), T(664, M + 1.5 * Z + 80, t[6], 's c')]
     aria = ('여러 카메라의 사진에서 화소를 한 칸씩 옮겨 렌즈마다 채우면 가상의 렌즈 배열 영상이 됩니다' if inverse else '렌즈마다 같은 자리에 있는 화소를 모으면 방향별 사진이 됩니다. 화소는 하나도 버리거나 겹치지 않습니다')
-    return svg(1328, Y + W + 6, 11.2, aria, ''.join(b))
+    X = (440 - W) / 2; Q = Y + W + 44 - (M - 1.5 * Z - 28); E = Q + M + 1.5 * Z + 112   # phone: photo, one lens, result from top to bottom
+    return svg(1328, Y + W + 6, 11.2, aria, down((220, Y + W + 8, Y + W + 38), (220, E - 24, E + 2)) + wd(*w) + mv(X, 0, *A) + mv(220 - 664, Q, *b) + mv(X - R0, E, *B), phone=f'440 {r(E + Y + W + 6)}')
 def rim(): return rearrange(False)
 def irim(): return rearrange(True)
 
 def origin():                                          # 81 candidate reconstructions against one computed origin
     D, G = 12.0, 23
     def grid(x0): return P(''.join(f'M{x0+G*i},{40+G*j}h19v19h-19z' for j in range(9) for i in range(9)), 'cell')
-    b = [T(0, 22, '반복 방식', 'lbl hi'), grid(0)]
+    b = [T(0, 22, '반복 방식', 'lbl hi'), grid(0)]; z = []
     end = .9
     for j in range(9): b += [fade(P(''.join(f'M{G*i},{40+G*j}h19v19h-19z' for i in range(9)), 'done'), end * (j + 1) / 9, D, 0)]
     xs, ys, kt = [], [], []
@@ -236,10 +245,10 @@ def origin():                                          # 81 candidate reconstruc
     q = lambda n, v: f'<animate attributeName="{n}" dur="{r(D)}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{";".join(kt)}" values="{";".join(v)}"/>'
     b += [f'<rect class="cur" width="19" height="19" x="0" y="40">{q("x", xs)}{q("y", ys)}</rect>']
     b += [T(232, 126, '재구성 81번', 't'), T(232, 151, '후보마다 단면을 만들어', 's'), T(232, 171, '화질을 비교', 's')]
-    b += [T(490, 22, '제안 방식', 'tag'), box(490, 98, 134, 88, 'mine fillw'), T(557, 137, '카메라 설정값', 't c'), T(557, 160, '으로 계산', 's c'), P('M624,142 H676', 'wire', 'o1'), tok('o1', .01, .05, D)]
-    b += [grid(684), fade(box(684 + G * 3, 40 + G * 3, 19, 19, 'sqf'), .05, D, 0)]
-    b += [T(912, 147, '재구성 <tspan class="hot">1번</tspan>', 't')]
-    return svg(1000, 250, 6.0, '반복 방식은 기준점 후보 81곳마다 단면을 재구성해 비교하고, 제안 방식은 카메라 설정값으로 기준점을 계산해 한 번만 재구성합니다', ''.join(b))
+    z += [T(490, 22, '제안 방식', 'tag'), box(490, 98, 134, 88, 'mine fillw'), T(557, 137, '카메라 설정값', 't c'), T(557, 160, '으로 계산', 's c'), P('M624,142 H676', 'wire', 'o1'), tok('o1', .01, .05, D)]
+    z += [grid(684), fade(box(684 + G * 3, 40 + G * 3, 19, 19, 'sqf'), .05, D, 0)]
+    z += [T(912, 147, '재구성 <tspan class="hot">1번</tspan>', 't')]
+    return svg(1000, 250, 6.0, '반복 방식은 기준점 후보 81곳마다 단면을 재구성해 비교하고, 제안 방식은 카메라 설정값으로 기준점을 계산해 한 번만 재구성합니다', mv(0, 0, *b) + mv(-488, 292, *z), phone='510 544')
 
 def depth():                                           # one detection, then refocusing inside each box only
     D = 9.0; b = [T(0, 26, '입력', 'lbl hi'), T(330, 26, '데스크톱 GPU에서 실시간', 'tag'), box(330, 40, 998, 268, 'mine fillw')]
@@ -266,7 +275,8 @@ def depth():                                           # one detection, then ref
 FIGS = dict(hitachi=hitachi, swap=hitachi_swap, kisti=kisti, m1=model_link, m2=model_cluster, m3=model_review, genomics=genomics, game=game, crowd=crowd,
             rim=rim, irim=irim, origin=origin, depth=depth)
 if __name__ == '__main__':
-    for f in sorted([*ROOT.glob('work/*.html'), *ROOT.glob('research/*.html')]):
+    for LANG, d in (('ko', '.'), ('en', 'en'), ('ja', 'jp')):
+      for f in sorted([*(ROOT / d).glob('work/*.html'), *(ROOT / d).glob('research/*.html')]):
         s = f.read_text(encoding='utf-8')
         n = re.sub(r'<!--fig:(\w+)-->.*?<!--/fig-->', lambda m: f'<!--fig:{m[1]}-->{FIGS[m[1]]()}<!--/fig-->', s, flags=re.S)
-        if n != s: f.write_text(n, encoding='utf-8'); print('drawn', f.name)
+        if n != s: f.write_text(n, encoding='utf-8'); print('drawn', LANG, f.name)
