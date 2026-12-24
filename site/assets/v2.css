@@ -164,6 +164,7 @@ html { scroll-padding-top: 84px; }   /* anchors land below the header that follo
 .hist .when { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
 .hist .what { color: var(--ink-2); line-height: 1.55; }
 .hist .what b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.its > span { display: inline-block; text-wrap: balance; }   /* a new line starts between items, not inside a word */
 .hist .where { font-size: 13px; color: var(--ink-3); text-align: right; }
 
 /* keyboard focus */
