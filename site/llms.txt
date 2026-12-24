@@ -31,3 +31,5 @@
 
 ## 기술
 Python, SQL, MySQL, pandas, Selenium, FastAPI, Docker, Linux, AWS EC2·RDS, PyTorch, scikit-learn, OpenCV, CuPy, Java, Spring, C++, MATLAB
+
+AI 도구: Claude Code 등 AI 코딩 도구로 개발 (2025년부터), 개인 업무 자동화

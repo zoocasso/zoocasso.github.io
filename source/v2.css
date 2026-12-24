@@ -164,7 +164,7 @@ html { scroll-padding-top: 84px; }   /* anchors land below the header that follo
 .hist .when { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
 .hist .what { color: var(--ink-2); line-height: 1.55; }
 .hist .what b { color: var(--ink); font-weight: 600; margin-right: 4px; }
-.its > span { display: inline-block; text-wrap: balance; }   /* a new line starts between items, not inside a word */
+.its > span { display: inline-block; vertical-align: top; text-wrap: balance; }   /* a new line starts between items, not inside a word */
 .hist .where { font-size: 13px; color: var(--ink-3); text-align: right; }
 
 /* keyboard focus */
@@ -662,7 +662,7 @@ a:focus-visible { outline: 2px solid var(--me); outline-offset: 3px; }
 /* figure legend swatch (12/16): 「빨간 틀 = 제가 만든 부분」 on the work pages, same mark as the XR page */
 figcaption .k-mine { display: inline-block; width: 14px; height: 10px; margin-right: 8px; vertical-align: -1px; border: 1.5px solid var(--me); box-shadow: inset 2px 0 0 var(--me); }
 /* Japanese headings break at phrase boundaries where supported (Chrome/Edge); Safari keeps the default */
-html:lang(ja) h1, html:lang(ja) h2 { word-break: auto-phrase; text-wrap: balance; }
+html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) .its > span { word-break: auto-phrase; text-wrap: balance; }
 
 /* work pages: facts beside the title, wide moving drawings, even grids (12/22) */
 .w-head.split { display: grid; grid-template-columns: minmax(0, 1fr) 392px; column-gap: 72px; align-items: start; padding-bottom: 48px; }
