@@ -9,12 +9,12 @@
 - [KISTI 발주 과제 (2022.08–2024.11)](work/kisti.html): KISTI 발주 공공 R&D 플랫폼에서 비전인사이드 쪽 데이터 엔지니어로 수집·적재·서빙 전담. 분석 모델 3개 개발, FastAPI·관리 화면. 후속 본사업 계약으로 이어짐.
 - [유전체 변이 리포트 (2022.08–2023.09)](work/genomics.html): 개인 유전체 파일(VCF·칩)을 dbSNP·GWAS Catalog·1000 Genomes·UniProt과 이어 위험도와 근거를 보여 주는 웹 서비스. 파이프라인·백엔드·프런트엔드 구현. 코드: https://github.com/zoocasso/bio_fastapi
 - [커뮤니티 리듬게임 서버 (2023.08–2024.02)](work/game-server.html): 2인 팀에서 서버·DB·보안 담당(FastAPI, Docker, AWS EC2·RDS, Cloudflare). 코드: https://github.com/zoocasso/rhythm-game-server
-- [렌즈 배열 3D 영상 연구 (2025–)](research/lens-array.html): ICMV 2026 최우수 포스터상. 1저자 논문 4편(ICMV 2026, ICCAS 2026, ITC-CSCC 2026, ITC-CSCC 2025). 진행 중: 물체와 물체별 깊이를 함께 찾는 연구(석사 학위논문·저널 투고 준비 중).
+- [렌즈 배열 3D 영상 연구 (2025–)](research/lens-array.html): ICMV 2026 최우수 포스터상. 1저자 논문 4편(ICMV 2026, ICCAS 2026, ITC-CSCC 2026, ITC-CSCC 2025). 진행 중: 물체와 물체별 깊이를 함께 찾는 연구(저널 투고, 석사 학위논문 준비 중).
   - 메인 페이지는 사진 한 장이 3D가 되기까지 네 단계(렌즈 배열 사진 → 방향별 사진 64장 → 거리 지도 → 3D)를 공개 데이터(Stanford Lytro Light Field Archive, general_43)로 보여 주고, 단계마다 해당 연구로 이어짐. 거리 지도 단계에서는 누른 곳의 거리에 맞춰 겹친 단면을 볼 수 있음(미리 계산한 이미지·영상).
   - [iRIM](research/irim.html): 일반 카메라 여러 대의 사진을 가상의 렌즈 배열 영상으로 다시 배치하는 방법. ICCAS 2026 1저자. 3D 그래픽 장면으로 검증, 실제 렌즈 배열 디스플레이 실험.
   - [RIM](research/rim.html): 렌즈 배열 사진의 방향 정보를 해상도로 바꿔 방향별 사진을 더 선명하게 하는 방법. 학습 없이 광학 계산만 사용. ICMV 2026 최우수 포스터상. 코드: https://github.com/zoocasso/ray-based-inverse-mapping
   - [원점 최적화](research/origin-point.html): 거리마다 복원한 단면의 화질을 겹치는 기준점 최적화로 높이고, 가장 좋은 기준점을 재구성을 되풀이하지 않고 카메라 설정값으로 바로 계산함. ITC-CSCC 2026(구두)·ITC-CSCC 2025·Photonics Conference 2024. 코드: https://github.com/zoocasso/origin-point-optimization-vcr
-  - [물체별 거리 (학위논문)](research/object-depth.html): 전처리된 렌즈 배열 영상에서 물체를 한 번 찾고 그 상자 안에서만 초점을 다시 맞춰, 물체별 깊이를 데스크톱 GPU로 실시간 추정. 저널 투고 준비 중.
+  - [물체별 거리 (학위논문)](research/object-depth.html): 전처리된 렌즈 배열 영상에서 물체를 한 번 찾고 그 상자 안에서만 초점을 다시 맞춰, 물체별 깊이를 데스크톱 GPU로 실시간 추정. 저널 투고, 학위논문 준비 중.
 - [저조도·안개 화질 개선 (2025.04–, 대학원)](research/enhancement.html): 어둡거나 안개 낀 영상을 또렷하게 만드는 방법을 처음부터 직접 개발 중. 공개 사진(NH-HAZE, Dense-Haze, SI-HDR 등)에 적용한 결과만 공개.
 - [XR 헤드셋 영상 개선 (2024.11, 학부 연구실)](research/xr-headset.html): 발표된 안개·저조도 개선 방법을 C++/OpenCV로 다시 구현해 Android 네이티브 플러그인(arm64)으로 빌드하고 Unity 앱에 연동, Metalens 2 헤드셋 안에서 카메라 영상을 실시간으로 처리해 메이커톤 본선 무대에서 시연. 팀 3DOS(학부 연구실 5명 등록)에서 개발·발표·무대 시연 담당. 자료: https://github.com/zoocasso/realtime-vision-xr-device
 
